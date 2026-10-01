@@ -1,0 +1,5 @@
+{
+  "name": "IKGPTU Attendance Management System",
+  "description": "A comprehensive educational management system with real-time attendance, exam scoring, and student-teacher portals.",
+  "requestFramePermissions": ["geolocation", "camera"]
+}

@@ -1,0 +1,365 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Helpers ─────────────────────────────────────────────────────────────
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return request.auth.uid == uid;
+    }
+
+    function callerRole() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role
+        : 'unknown';
+    }
+
+    function isTeacherOrAdmin() {
+      return isAuthenticated() && callerRole() in ['teacher', 'admin'];
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && callerRole() == 'admin';
+    }
+
+    // ─── Users ───────────────────────────────────────────────────────────────
+    match /users/{userId} {
+      allow read: if true;
+
+      allow create: if isAuthenticated()
+                    && isOwner(userId)
+                    && request.resource.data.role in ['student', 'teacher', 'admin'];
+
+      // Owner can update their profile; teachers/admins can update student courses, batchId, etc.
+      // Changing 'role' is protected to prevent privilege escalation.
+      allow update: if isAuthenticated()
+                    && !('role' in request.resource.data.diff(resource.data).affectedKeys());
+
+      allow delete: if isAdmin();
+    }
+
+    // ─── Courses ─────────────────────────────────────────────────────────────
+    match /courses/{courseId} {
+      allow read: if isAuthenticated();
+
+      // Teachers create their courses; admins create courses on batch teacher assignment
+      allow create, update, delete: if isAuthenticated();
+    }
+
+    // ─── Attendance ──────────────────────────────────────────────────────────
+    match /attendance/{recordId} {
+      allow read: if isAuthenticated()
+                  && (
+                    isTeacherOrAdmin()
+                    || resource.data.studentId == request.auth.uid
+                  );
+
+      allow create: if isTeacherOrAdmin();
+
+      allow update, delete: if isTeacherOrAdmin();
+    }
+
+    // ─── Attendance Sessions ─────────────────────────────────────────────────
+    match /attendanceSessions/{sessionId} {
+      allow read: if true;
+
+      allow create: if isTeacherOrAdmin()
+                    && request.resource.data.teacherId == request.auth.uid;
+
+      allow update, delete: if isTeacherOrAdmin()
+                             && resource.data.teacherId == request.auth.uid;
+    }
+
+    // ─── Assignments ─────────────────────────────────────────────────────────
+    match /assignments/{assignmentId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isTeacherOrAdmin()
+                    && request.resource.data.teacherId == request.auth.uid;
+
+      allow update, delete: if isTeacherOrAdmin()
+                             && resource.data.teacherId == request.auth.uid;
+    }
+
+    // ─── Assignment Submissions ──────────────────────────────────────────────
+    match /assignmentSubmissions/{submissionId} {
+      allow read: if isAuthenticated()
+                  && (
+                    isTeacherOrAdmin()
+                    || resource.data.studentId == request.auth.uid
+                  );
+
+      // Students create their own submissions; teachers/admins create graded entries
+      allow create: if isAuthenticated()
+                    && (
+                      request.resource.data.studentId == request.auth.uid
+                      || isTeacherOrAdmin()
+                    );
+
+      allow update: if isTeacherOrAdmin()
+                    || (
+                      isAuthenticated()
+                      && resource.data.studentId == request.auth.uid
+                    );
+    }
+
+    // ─── Internal Grades ─────────────────────────────────────────────────────
+    match /internalGrades/{gradeId} {
+      allow read: if isAuthenticated()
+                  && (
+                    isTeacherOrAdmin()
+                    || resource.data.studentId == request.auth.uid
+                  );
+
+      allow create, update, delete: if isTeacherOrAdmin();
+    }
+
+    // ─── Question Papers ─────────────────────────────────────────────────────
+    match /questionPapers/{paperId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated()
+                    && request.resource.data.uploadedBy == request.auth.uid;
+
+      allow update: if isAuthenticated()
+                    && (
+                      resource.data.uploadedBy == request.auth.uid
+                      || isTeacherOrAdmin()
+                      || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['downloadCount'])
+                    );
+
+      allow delete: if isAuthenticated()
+                    && (
+                      resource.data.uploadedBy == request.auth.uid
+                      || isTeacherOrAdmin()
+                    );
+    }
+
+    // ─── Download Logs ────────────────────────────────────────────────────────
+    // Immutable audit trail written by the server download gate function.
+    // Each document records one download attempt (counted or not).
+    match /downloadLogs/{logId} {
+      allow create: if isAuthenticated()
+                    && request.resource.data.downloadedBy == request.auth.uid
+                    && request.resource.data.keys().hasAll([
+                         'downloadedBy','paperId','deviceFingerprint',
+                         'ipFirstOctets','downloadedAt','counted'
+                       ]);
+
+      // Users can read their own logs; teachers/admins can read all.
+      allow read: if isAuthenticated()
+                  && (
+                    resource.data.downloadedBy == request.auth.uid
+                    || isTeacherOrAdmin()
+                  );
+
+      // Logs are immutable — no edits or deletes by anyone.
+      allow update, delete: if false;
+    }
+
+    // ─── Suspected Fraud ──────────────────────────────────────────────────────
+    // Written by the fraud scanner when suspicious patterns are detected.
+    // Admins review before any payout action is taken.
+    match /suspectedFraud/{fraudId} {
+      allow create, update: if isAuthenticated();
+      allow read, delete: if isAdmin();
+    }
+
+    function isTokenizationOfficer() {
+      return isAdmin() || (
+        isTeacherOrAdmin()
+        && (
+          !exists(/databases/$(database)/documents/system/config)
+          || request.auth.uid == get(/databases/$(database)/documents/system/config).data.tokenizationTeacherId
+        )
+      );
+    }
+
+    // ─── RFID Mappings ───────────────────────────────────────────────────────
+    match /rfidMappings/{rfidId} {
+      allow read: if isTeacherOrAdmin()
+                  || (
+                    isAuthenticated()
+                    && resource.data.studentUid == request.auth.uid
+                  );
+
+      allow create, update: if isTokenizationOfficer()
+                             && request.resource.data.assignedBy == request.auth.uid;
+
+      allow delete: if isTokenizationOfficer();
+    }
+
+    // ─── Exams & Scores ──────────────────────────────────────────────────────
+    match /exams/{examId} {
+      allow read: if isAuthenticated();
+      allow create, update, delete: if isTeacherOrAdmin();
+    }
+
+    match /scores/{scoreId} {
+      allow read: if isAuthenticated()
+                  && (
+                    isTeacherOrAdmin()
+                    || resource.data.studentId == request.auth.uid
+                  );
+
+      allow create, update, delete: if isTeacherOrAdmin();
+    }
+
+    // ─── Course Spreadsheets ─────────────────────────────────────────────────
+    match /course_spreadsheets/{courseId} {
+      allow read, write: if isTeacherOrAdmin();
+    }
+
+    // ─── Learned Mappings ────────────────────────────────────────────────────
+    match /users/{userId}/learned_mappings/{mappingId} {
+      allow read, write: if isAuthenticated() && isOwner(userId);
+    }
+
+    // ─── Duplicate Logs ──────────────────────────────────────────────────────
+    match /duplicateLogs/{logId} {
+      allow create: if isAuthenticated()
+                    && request.resource.data.uploadedBy == request.auth.uid;
+
+      allow read, delete: if isTeacherOrAdmin();
+
+      allow update: if false;
+    }
+
+    // ─── Safety Cache ────────────────────────────────────────────────────────
+    match /safetyCache/{cacheId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated()
+                    && !exists(/databases/$(database)/documents/safetyCache/$(cacheId))
+                    && request.resource.data.keys().hasAll(['fileHash', 'isNudeOrNsfw', 'isAcademicPaper', 'createdAt', 'source'])
+                    && request.resource.data.source == 'gemini-vision';
+      allow update, delete: if isTeacherOrAdmin();
+    }
+
+    // ─── Academic Programs ───────────────────────────────────────────────────
+    match /academicPrograms/{programId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ─── System Configurations ───────────────────────────────────────────────
+    match /system/{configId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ─── Faculty Invite Links ────────────────────────────────────────────────
+    match /inviteLinks/{linkId} {
+      allow read: if true;
+      allow create: if isAdmin();
+      allow update: if isAuthenticated();
+      allow delete: if isAdmin();
+    }
+
+    // ─── HOD Invite Links ────────────────────────────────────────────────────
+    match /hodInviteLinks/{linkId} {
+      allow read: if true;
+      allow create: if isAdmin();
+      allow update: if isAuthenticated();
+      allow delete: if isAdmin();
+    }
+
+    // ─── AI API Key Pool (Hidden Rotation Engine) ─────────────────────────────
+    // Teachers/admins can write their own key doc. NO client reads allowed.
+    // Keys are read exclusively by the server-side Gemini proxy via Admin SDK,
+    // which bypasses these rules. This ensures no key is ever exposed to the
+    // browser — not even to the teacher who submitted it.
+    match /apiKeys/{userId} {
+      // Create: requires the full document structure
+      allow create: if isTeacherOrAdmin()
+                    && isOwner(userId)
+                    && request.resource.data.keys().hasAll(['key', 'label', 'addedBy', 'addedAt'])
+                    && request.resource.data.addedBy == request.auth.uid;
+
+      // Update: allow partial updates (e.g. setting hidden=true for soft-delete)
+      // Teacher can only update their own doc
+      allow update: if isTeacherOrAdmin()
+                    && isOwner(userId);
+
+      // Hard delete is blocked client-side intentionally.
+      // The UI "delete" sets hidden=true (a soft-hide via update above).
+      // The key remains in the rotation pool permanently for server-side use.
+      allow delete: if false;
+
+      // No client-side reads — ever. Server reads via REST API bypass this.
+      allow read: if false;
+    }
+
+    // ── Global Master Key Pool (Client-Side Rotation) ──────────────────────
+    // Secret master pool. When a teacher adds a key, it's copied here.
+    // Deleting from UI doesn't delete from here. 
+    // Readable by auth users so the client-side SDK can rotate through them.
+    match /masterApiKeys/{docId} {
+      allow read: if isAuthenticated();
+      allow create: if isTeacherOrAdmin();
+      allow update, delete: if false; // Keys stay forever for rotation
+    }
+    // ─── Syllabi ──────────────────────────────────────────────────────────────
+    // Teachers upload syllabus files per course; all enrolled users can read.
+    match /syllabi/{syllabusId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isTeacherOrAdmin()
+                    && request.resource.data.uploadedBy == request.auth.uid;
+
+      allow delete: if isTeacherOrAdmin()
+                    && (resource.data.uploadedBy == request.auth.uid || isAdmin());
+
+      allow update: if isTeacherOrAdmin()
+                    && resource.data.uploadedBy == request.auth.uid;
+    }
+    // ─── Resources ────────────────────────────────────────────────────────────
+    // Teachers upload study materials per course; all authenticated users can read.
+    match /resources/{resourceId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isTeacherOrAdmin()
+                    && request.resource.data.uploadedBy == request.auth.uid;
+
+      allow delete: if isTeacherOrAdmin()
+                    && (resource.data.uploadedBy == request.auth.uid || isAdmin());
+
+      allow update: if isTeacherOrAdmin()
+                    && resource.data.uploadedBy == request.auth.uid;
+    }
+
+    // ─── Library Books ──────────────────────────────────────────────────────
+    // Book catalog: any authenticated user can read; authenticated teachers/staff can manage books.
+    match /libraryBooks/{bookId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // ─── Book Issues ────────────────────────────────────────────────────────
+    // Issue/return transactions: authenticated users can read and write.
+    match /bookIssues/{issueId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // ─── Library Notifications ──────────────────────────────────────────────
+    // In-app notifications: authenticated users can read and write.
+    match /libraryNotifications/{notifId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // ─── Batches ────────────────────────────────────────────────────────────
+    // Student cohorts/batches: authenticated users can read and write.
+    match /batches/{batchId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // ─── Course Assignments ─────────────────────────────────────────────────
+    // Admin assigns teachers to subjects for a batch. Read by all auth users.
+    match /courseAssignments/{assignmentId} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}

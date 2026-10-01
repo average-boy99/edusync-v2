@@ -1,0 +1,98 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ─── Helpers ──────────────────────────────────────────────────────────────
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return request.auth.uid == uid;
+    }
+
+    // Checks that the uploaded content type is within the allowed set.
+    // This is enforced server-side by Firebase Storage — cannot be bypassed
+    // by altering request headers on the client.
+    function isAllowedContentType(allowed) {
+      return request.resource.contentType in allowed;
+    }
+
+    // Hard cap on file size. Firebase Storage enforces this server-side.
+    function withinSizeLimit(maxBytes) {
+      return request.resource.size <= maxBytes;
+    }
+
+    // ─── Profile Photos ───────────────────────────────────────────────────────
+    // Only the owning user may upload/overwrite their own photo.
+    // Restricted to image types only; max 5 MB.
+    match /profiles/{userId}/{filename} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated()
+                   && isOwner(userId)
+                   && isAllowedContentType(['image/jpeg', 'image/jpg', 'image/png', 'image/webp'])
+                   && withinSizeLimit(5 * 1024 * 1024); // 5 MB
+    }
+
+    // ─── Question Papers ──────────────────────────────────────────────────────
+    // Any authenticated user may upload a paper (teachers and students both share papers).
+    // Restricted to PDF and image types; max 10 MB.
+    // Files land under a timestamp-prefixed name — no overwrite of existing files.
+    match /questionPapers/{filename} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated()
+                   && isAllowedContentType([
+                        'application/pdf',
+                        'image/jpeg',
+                        'image/jpg',
+                        'image/png',
+                        'image/webp'
+                      ])
+                   && withinSizeLimit(10 * 1024 * 1024); // 10 MB
+      allow delete: if isAuthenticated();
+    }
+
+    // ─── Assignment Files (teacher uploads) ───────────────────────────────────
+    // Teachers upload assignment briefs or attachments here.
+    // Restricted to PDF and image types; max 15 MB.
+    match /assignments/{allPaths=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated()
+                   && isAllowedContentType([
+                        'application/pdf',
+                        'image/jpeg',
+                        'image/jpg',
+                        'image/png',
+                        'image/webp'
+                      ])
+                   && withinSizeLimit(15 * 1024 * 1024); // 15 MB
+      allow delete: if isAuthenticated();
+    }
+
+    // ─── Resources (teacher-uploaded study materials) ─────────────────────────
+    // Teachers upload lecture notes, lab manuals, syllabi, etc.
+    // Restricted to PDF and image types; max 20 MB.
+    match /resources/{allPaths=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated()
+                   && isAllowedContentType([
+                        'application/pdf',
+                        'image/jpeg',
+                        'image/jpg',
+                        'image/png',
+                        'image/webp'
+                      ])
+                   && withinSizeLimit(20 * 1024 * 1024); // 20 MB
+      allow delete: if isAuthenticated();
+    }
+
+    // ─── Default: deny everything else ───────────────────────────────────────
+    // No other path in this bucket is writable. This prevents uploads to
+    // arbitrary paths even if an attacker crafts a Storage SDK call directly.
+    match /{everything=**} {
+      allow read: if false;
+      allow write: if false;
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "IKGPTU IKGPTU Attendance System",
+  "short_name": "IKGPTU Attendance System",
+  "description": "IKGPTU Attendance & Academic Management System — track attendance, manage classrooms, and access question papers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "lang": "en",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "/ptu-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ptu-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
