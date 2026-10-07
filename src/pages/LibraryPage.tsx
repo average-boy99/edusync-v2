@@ -64,8 +64,9 @@ function getDaysLeft(dueDate: string): number {
  */
 function fuzzyScore(text: string, pattern: string): number {
   if (!pattern) return 1;
-  const t = text.toLowerCase();
-  const p = pattern.toLowerCase().trim();
+  const t = String(text ?? '').toLowerCase();
+  const p = String(pattern ?? '').toLowerCase().trim();
+  if (!t || !p) return 0;
   if (t.includes(p)) return 100 + (1 / (t.length + 1)); // exact substring gets top score
   let ti = 0, pi = 0, score = 0;
   while (ti < t.length && pi < p.length) {
@@ -245,9 +246,9 @@ function IssueBookTab({ profile, setToast }: { profile: UserProfile; setToast: a
     const available = books.filter(b => b.availableCopies > 0);
     if (!bookSearch.trim()) return available;
     return fuzzyFilter<LibraryBook>(available, bookSearch, (b: LibraryBook) => [
-      b.title,
-      b.sessionNumber,
-      ...b.authors,
+      b.title || '',
+      b.sessionNumber || '',
+      ...(b.authors || []),
     ]);
   }, [books, bookSearch]);
 
@@ -403,7 +404,7 @@ function IssueBookTab({ profile, setToast }: { profile: UserProfile; setToast: a
                   )}
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold text-neutral-900 truncate">{b.title}</p>
-                    <p className="text-[10px] text-neutral-500">{b.authors.join(', ')}</p>
+                    <p className="text-[10px] text-neutral-500">{(b.authors || []).join(', ')}</p>
                     <p className="text-[10px] text-neutral-400 font-mono">#{b.sessionNumber}</p>
                   </div>
                   <Badge className="bg-emerald-100 text-emerald-700 text-[10px] shrink-0">Available</Badge>
@@ -487,9 +488,9 @@ function IssueToTeacherTab({ profile, setToast }: { profile: UserProfile; setToa
     const available = books.filter(b => b.availableCopies > 0);
     if (!bookSearch.trim()) return available;
     return fuzzyFilter<LibraryBook>(available, bookSearch, (b: LibraryBook) => [
-      b.title,
-      b.sessionNumber,
-      ...b.authors,
+      b.title || '',
+      b.sessionNumber || '',
+      ...(b.authors || []),
     ]);
   }, [books, bookSearch]);
 
@@ -627,7 +628,7 @@ function IssueToTeacherTab({ profile, setToast }: { profile: UserProfile; setToa
                   )}
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold text-neutral-900 truncate">{b.title}</p>
-                    <p className="text-[10px] text-neutral-500">{b.authors.join(', ')}</p>
+                    <p className="text-[10px] text-neutral-500">{(b.authors || []).join(', ')}</p>
                     <p className="text-[10px] text-neutral-400 font-mono">#{b.sessionNumber}</p>
                   </div>
                   <Badge className="bg-emerald-100 text-emerald-700 text-[10px] shrink-0">Available</Badge>
@@ -707,9 +708,9 @@ function CatalogTab({ profile, setToast }: { profile: UserProfile; setToast: any
   const filtered = useMemo(() => {
     if (!search.trim()) return books;
     return fuzzyFilter<LibraryBook>(books, search, (b: LibraryBook) => [
-      b.title,
-      b.sessionNumber,
-      ...b.authors,
+      b.title || '',
+      b.sessionNumber || '',
+      ...(b.authors || []),
     ]);
   }, [books, search]);
 
@@ -741,7 +742,7 @@ function CatalogTab({ profile, setToast }: { profile: UserProfile; setToast: any
                     <div className="w-12 h-16 rounded-lg bg-neutral-100 flex items-center justify-center shrink-0"><BookOpen className="w-5 h-5 text-neutral-300" /></div>}
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold text-neutral-900 truncate">{b.title}</p>
-                    <p className="text-[10px] text-neutral-500 truncate">{b.authors.join(', ')}</p>
+                    <p className="text-[10px] text-neutral-500 truncate">{(b.authors || []).join(', ')}</p>
                     <p className="text-[10px] text-neutral-400 font-mono">#{b.sessionNumber}</p>
                     {(b.almiraNumber || b.shelfNumber) && <p className="text-[10px] text-neutral-400">Almira: {b.almiraNumber || '—'} · Shelf: {b.shelfNumber || '—'}</p>}
                     <Badge className={`mt-1 text-[10px] ${b.availableCopies > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>{b.availableCopies > 0 ? 'Available' : 'Issued'}</Badge>
@@ -1476,7 +1477,7 @@ function HistoryTab({ profile, setToast }: { profile: UserProfile; setToast: any
     const catalogData = books.map(b => ({
       'Session No': b.sessionNumber,
       Title: b.title,
-      Authors: b.authors.join(', '),
+      Authors: (b.authors || []).join(', '),
       'Almira No': b.almiraNumber || '',
       'Shelf No': b.shelfNumber || ''
     }));
@@ -1698,6 +1699,9 @@ function StudentView({ profile, setToast }: { profile: UserProfile; setToast: an
   const [allBooks, setAllBooks] = useState<LibraryBook[]>([]);
   const [bookSearch, setBookSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const PAGE_SIZE = 10;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const unsub1 = subscribeToNotifications(profile.uid, setNotifications);
@@ -1718,13 +1722,35 @@ function StudentView({ profile, setToast }: { profile: UserProfile; setToast: an
   const filteredBooks = useMemo(() => {
     if (!bookSearch.trim()) return allBooks;
     return fuzzyFilter<LibraryBook>(allBooks, bookSearch, (b: LibraryBook) => [
-      b.title,
-      b.sessionNumber,
+      b.title || '',
+      b.sessionNumber || '',
       b.almiraNumber || '',
       b.shelfNumber || '',
-      ...b.authors,
+      ...(b.authors || []),
     ]);
   }, [allBooks, bookSearch]);
+
+  // Reset visible count when search changes
+  useEffect(() => { setVisibleCount(PAGE_SIZE); }, [bookSearch]);
+
+  const booksToShow = filteredBooks.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredBooks.length;
+
+  // Infinite scroll — IntersectionObserver on sentinel div
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount(prev => Math.min(prev + PAGE_SIZE, filteredBooks.length));
+        }
+      },
+      { rootMargin: '200px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [filteredBooks.length]);
 
   if (loading) return <Spinner />;
 
@@ -1808,40 +1834,57 @@ function StudentView({ profile, setToast }: { profile: UserProfile; setToast: an
         {filteredBooks.length === 0 ? (
           <EmptyState icon={BookOpen} title="No books found" />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {filteredBooks.map(b => (
-              <Card key={b.id} className="border rounded-xl hover:shadow-sm transition-shadow">
-                <CardContent className="p-3">
-                  <div className="flex gap-3">
-                    {b.photos?.[0] ? <img src={b.photos[0]} className="w-12 h-16 rounded-lg object-cover shrink-0" alt="" /> :
-                      <div className="w-12 h-16 rounded-lg bg-neutral-100 flex items-center justify-center shrink-0"><BookOpen className="w-5 h-5 text-neutral-300" /></div>}
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold text-neutral-900 truncate">{b.title}</p>
-                      <p className="text-[10px] text-neutral-500 truncate">{b.authors.join(', ')}</p>
-                      <p className="text-[10px] text-neutral-400 font-mono">#{b.sessionNumber}</p>
+          <>
+            <p className="text-[11px] text-neutral-400 mb-1">
+              Showing {booksToShow.length} of {filteredBooks.length} book{filteredBooks.length !== 1 ? 's' : ''}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {booksToShow.map(b => (
+                <Card key={b.id} className="border rounded-xl hover:shadow-sm transition-shadow">
+                  <CardContent className="p-3">
+                    <div className="flex gap-3">
+                      {b.photos?.[0] ? <img src={b.photos[0]} className="w-12 h-16 rounded-lg object-cover shrink-0" alt="" /> :
+                        <div className="w-12 h-16 rounded-lg bg-neutral-100 flex items-center justify-center shrink-0"><BookOpen className="w-5 h-5 text-neutral-300" /></div>}
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-bold text-neutral-900 truncate">{b.title}</p>
+                        <p className="text-[10px] text-neutral-500 truncate">{(b.authors || []).join(', ')}</p>
+                        <p className="text-[10px] text-neutral-400 font-mono">#{b.sessionNumber}</p>
 
-                      {/* Almira & Shelf Badges */}
-                      <div className="mt-1 flex items-center gap-1.5 flex-wrap">
-                        {(b.almiraNumber || b.shelfNumber) ? (
-                          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-neutral-100 border border-neutral-200/80 text-[10px] text-neutral-700">
-                            <span>📍 Almira: <strong className="text-neutral-900 font-bold">{b.almiraNumber || '—'}</strong></span>
-                            <span className="text-neutral-300">·</span>
-                            <span>Shelf: <strong className="text-neutral-900 font-bold">{b.shelfNumber || '—'}</strong></span>
-                          </div>
-                        ) : (
-                          <span className="text-[10px] text-neutral-400">Location: —</span>
-                        )}
+                        {/* Almira & Shelf Badges */}
+                        <div className="mt-1 flex items-center gap-1.5 flex-wrap">
+                          {(b.almiraNumber || b.shelfNumber) ? (
+                            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-neutral-100 border border-neutral-200/80 text-[10px] text-neutral-700">
+                              <span>📍 Almira: <strong className="text-neutral-900 font-bold">{b.almiraNumber || '—'}</strong></span>
+                              <span className="text-neutral-300">·</span>
+                              <span>Shelf: <strong className="text-neutral-900 font-bold">{b.shelfNumber || '—'}</strong></span>
+                            </div>
+                          ) : (
+                            <span className="text-[10px] text-neutral-400">Location: —</span>
+                          )}
+                        </div>
+
+                        <Badge className={`mt-1.5 text-[10px] ${b.availableCopies > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
+                          {b.availableCopies > 0 ? '✅ Available' : '❌ Issued'}
+                        </Badge>
                       </div>
-
-                      <Badge className={`mt-1.5 text-[10px] ${b.availableCopies > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
-                        {b.availableCopies > 0 ? '✅ Available' : '❌ Issued'}
-                      </Badge>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            {/* Sentinel for infinite scroll + manual Load More button */}
+            {hasMore && (
+              <div ref={sentinelRef} className="flex justify-center pt-4 pb-2">
+                <button
+                  onClick={() => setVisibleCount(prev => Math.min(prev + PAGE_SIZE, filteredBooks.length))}
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary/10 text-primary text-sm font-bold hover:bg-primary/20 transition-colors"
+                >
+                  <ChevronDown className="w-4 h-4" />
+                  Load more ({filteredBooks.length - visibleCount} remaining)
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
 

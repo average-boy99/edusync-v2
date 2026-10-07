@@ -2,7 +2,7 @@
 # IKGPTU Attendance System Pro (EduSync) — Project Documentation Guide & Index
 
 > **Status:** Active Reference & Sitemapper  
-> **Last Updated:** 2026-09-25  
+> **Last Updated:** 2026-10-07  
 > This file serves as the primary master directory and navigational roadmap for all system documentation in the project.
 
 ---
@@ -87,7 +87,7 @@ All foundational project documentation files reside in the canonical [`docs/`](f
 ## 3. Maintenance Policy
 
 - **Single Canonical Location:** All documentation lives in `docs/` (`IKGPTU_Attendance_System-main/docs/`).
-- **Regular Synchronization:** Keep all 6 core files synchronized as the project advances. Never leave stale references or outdated API paths.
+- **Regular Synchronization:** Keep all 9 core files synchronized as the project advances. Never leave stale references or outdated API paths.
 - **Master Directory:** This file (`info.md`) remains in the project root to direct developers and AI assistants to the exact documentation files they need.
 
 ---
@@ -95,7 +95,7 @@ All foundational project documentation files reside in the canonical [`docs/`](f
 ## 4. Gemini AI Integration Map
 
 > **Model:** `gemini-2.5-flash` (all endpoints)  
-> **Last Updated:** 2026-09-24  
+> **Last Updated:** 2026-10-07  
 > Gemini is used across 6 files for vision analysis, content generation, and intelligent data mapping.
 
 ### 4.1 AI Usage Locations
@@ -110,6 +110,7 @@ All foundational project documentation files reside in the canonical [`docs/`](f
 | 6 | `src/lib/spreadsheetAI.ts` | Spreadsheet column header mapping | 9 few-shot examples + data-type disambiguation | ✅ Rule-based pattern matching |
 | 7 | `src/lib/schemeLearner.ts` | Grading scheme natural language → JSON | IKGPTU-specific + math validation | ✅ Local keyword extraction |
 | 8 | `api/v1/gemini/analyze.ts` | Central proxy server (serverless) | Pass-through with key rotation | Key rotation across 3 sources |
+| 9 | `src/pages/AIPage.tsx` / `geminiAIService.ts` | AI Study Copilot 3.0 (Solver, Derivations, 7-Day Plan, Chatbot) | Progressive solving, exam copy notebook, socratic practice | ✅ `clientMathEngine.ts` (0ms offline local solver) |
 
 ### 4.2 Prompt Engineering Techniques
 
@@ -550,6 +551,31 @@ Added interactive difficulty level selector to AI paper generation UI:
   - **Responsive Action Toolbar & Modals:** Converted solution action buttons (`Save Revision`, `Add Flashcard`, `Copy Sol`, `Ask Tutor Chatbot`) into a balanced 2-column mobile touch grid. Updated Question Paper modal to `max-h-[90vh]` with side-by-side `Solve` and `7-Day Plan` buttons.
   - **Navigation Bar Clearance:** Adjusted bottom padding to `pb-32 sm:pb-24` ensuring mobile floating navigation bars never obscure inputs or solution actions.
 
+#### 5.8.14 GitHub Sync — Fix Unsigned Cloudinary Uploads & Resources Tab (2026-10-07)
+**Commit:** `fbd7136` — `fix-unsigned-cloudinary-uploads-and-resources-tab`
+**Action:** Full repository reset to latest `origin/main` via `git reset --hard origin/main`.
+
+- **Multi-Account Cloudinary Signed Upload API (`api/v1/cloudinary/sign.ts`):**
+  - **NEW serverless endpoint** for generating Cloudinary upload signatures server-side.
+  - Supports up to 10 Cloudinary accounts via numbered env vars (`CLOUDINARY_CLOUD_NAME_1`, `CLOUDINARY_API_KEY_1`, `CLOUDINARY_API_SECRET_1`, etc.) with automatic round-robin load balancing across accounts.
+  - Legacy single-account env vars (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`) are supported as fallback.
+  - Security: Upload folder whitelist restricts to `questionPapers`, `profilePhotos`, `ikgptu attendance system/assignments`, `ikgptu attendance system/submissions`.
+  - Response includes `cloudName` so client uses the correct Cloudinary account in the upload URL.
+  - SHA-1 signature generation following Cloudinary's official algorithm (sorted params + API secret).
+
+- **Storage Rules Update (`storage.rules`):**
+  - Added `resources/{allPaths=**}` rules for teacher-uploaded study materials (PDF + image types, max 20 MB).
+  - Clean rule structure with helper functions: `isAuthenticated()`, `isOwner()`, `isAllowedContentType()`, `withinSizeLimit()`.
+  - Explicit deny-all default rule for unauthorized paths.
+
+- **Upload Pattern Clarification Across Pages:**
+  - `Settings.tsx`, `QuestionPapers.tsx`, `CompleteProfile.tsx` continue using **unsigned** Cloudinary uploads via `upload_preset` for simpler flows.
+  - New signed upload endpoint (`api/v1/cloudinary/sign`) is available for pages requiring server-side signature verification and multi-account routing.
+
+- **Resources Tab Fixes (`src/pages/ResourcesPage.tsx`):**
+  - Category-based filtering confirmed working with 7 categories: All Materials, Syllabus, Lecture Notes, Lab Manuals, Reference Books, Question Bank, Assignments.
+  - Firestore-backed resource storage with `ResourceDoc` interface including `category`, `type`, `fileUrl`, `linkUrl` fields.
+
 ---
 
 ## 6. Current File Map (Key Files)
@@ -576,6 +602,8 @@ Added interactive difficulty level selector to AI paper generation UI:
 | `src/lib/bookPhotoUpload.ts` | Book cover OCR via Gemini Vision |
 | `src/lib/spreadsheetAI.ts` | Spreadsheet column mapping via Gemini |
 | `src/lib/schemeLearner.ts` | Grading scheme NL→JSON via Gemini |
+| `api/v1/cloudinary/sign.ts` | Multi-account Cloudinary signed upload API with round-robin routing |
+| `storage.rules` | Firebase Storage security rules for profiles, papers, assignments, resources |
 | `src/index.css` | Global styles, mobile optimizations, design tokens |
 | `src/App.tsx` | Routing, lazy loading, auth guards |
 

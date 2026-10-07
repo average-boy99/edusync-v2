@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { UserProfile, Course, QuestionPaper, AcademicProgram } from '../types';
 import { db } from '../lib/firebase';
 import { collection, query, getDocs, limit } from 'firebase/firestore';
+import SyllabusStudyMode from '../components/SyllabusStudyMode';
 import { getAcademicPrograms } from '../lib/programsCache';
 import {
   smartCopilotSolve,
@@ -634,7 +635,7 @@ interface AIPageProps {
   profile: UserProfile | null;
 }
 
-type MainViewTab = 'solver' | 'history' | 'flashcards' | 'plan' | 'chatbot';
+type MainViewTab = 'solver' | 'history' | 'flashcards' | 'plan' | 'chatbot' | 'syllabus';
 
 export default function AIPage({ profile }: AIPageProps) {
   const [searchParams] = useSearchParams();
@@ -1168,6 +1169,7 @@ export default function AIPage({ profile }: AIPageProps) {
                 { id: 'flashcards' as MainViewTab, label: 'Cards', icon: Layers },
                 { id: 'plan' as MainViewTab, label: '7-Day Plan', icon: Calendar },
                 { id: 'chatbot' as MainViewTab, label: 'Chatbot', icon: MessageSquare },
+                { id: 'syllabus' as MainViewTab, label: '📖 Learn', icon: BookOpen },
               ].map(tab => (
                 <button
                   key={tab.id}
@@ -1337,35 +1339,10 @@ export default function AIPage({ profile }: AIPageProps) {
 
           {/* Main One-Tap Input Card */}
           <Card className="rounded-3xl border border-neutral-200 bg-white shadow-xl shadow-purple-500/5 overflow-hidden">
-            <CardHeader className="p-3.5 sm:p-5 bg-gradient-to-r from-purple-50/70 via-white to-indigo-50/40 border-b border-neutral-100 space-y-2.5">
-              {/* Mode Selector Bar - Full-width touch scrollable on phone */}
-              <div className="w-full flex items-center gap-1.5 overflow-x-auto scrollbar-hide touch-pan-x pb-1 -mx-0.5 px-0.5">
-                {[
-                  { id: 'quick_solve' as CopilotMode, label: '⚡ Quick Solve', tip: 'Fast direct answer with steps' },
-                  { id: 'learn_concept' as CopilotMode, label: '🧠 Concept', tip: 'Intuitive breakdown & analogy' },
-                  { id: 'step_solver' as CopilotMode, label: '✍️ Step Solver', tip: 'Rigorous calculation steps' },
-                  { id: 'exam_revision' as CopilotMode, label: '🎯 Revision', tip: 'High-yield points & pitfalls' },
-                  { id: 'practice_me' as CopilotMode, label: '🧪 Practice', tip: 'Similar challenge question' },
-                  { id: 'viva' as CopilotMode, label: '🗣️ Viva', tip: 'Oral questions' },
-                ].map(m => (
-                  <button
-                    key={m.id}
-                    onClick={() => setCopilotMode(m.id)}
-                    className={cn(
-                      'px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0',
-                      copilotMode === m.id
-                        ? 'bg-purple-600 text-white shadow-xs'
-                        : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-                    )}
-                    title={m.tip}
-                  >
-                    {m.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Depth & Subject Selector */}
-              <div className="flex items-center justify-between gap-2 pt-1 border-t border-neutral-100">
+            <CardHeader className="px-3.5 sm:px-5 py-2.5 sm:py-3 bg-gradient-to-r from-purple-50/70 via-white to-indigo-50/40 border-b border-neutral-100 flex flex-row items-center justify-between">
+              {/* Depth Selector */}
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Depth:</span>
                 <div className="flex items-center p-0.5 bg-neutral-100 rounded-xl text-[11px] font-bold border border-neutral-200">
                   {(['short', 'balanced', 'detailed'] as AnswerDepth[]).map(d => (
                     <button
@@ -1380,19 +1357,6 @@ export default function AIPage({ profile }: AIPageProps) {
                     </button>
                   ))}
                 </div>
-
-                <select
-                  value={selectedSubject}
-                  onChange={e => setSelectedSubject(e.target.value)}
-                  className="px-2.5 py-1 rounded-xl bg-neutral-100 border border-neutral-200 text-xs font-bold text-neutral-700 focus:outline-purple-600 max-w-[170px] sm:max-w-none truncate"
-                >
-                  <option value="General Engineering">Engineering</option>
-                  <option value="Engineering Mathematics">Mathematics</option>
-                  <option value="Signals & Systems">Signals & Systems</option>
-                  <option value="Data Structures & Algorithms">DSA</option>
-                  <option value="Operating Systems">OS</option>
-                  <option value="Computer Networks">Networks</option>
-                </select>
               </div>
             </CardHeader>
 
@@ -1578,7 +1542,7 @@ export default function AIPage({ profile }: AIPageProps) {
                   <div>
                     <h3 className="text-sm font-black text-white">{smartResult.detectedTopic}</h3>
                     <p className="text-[11px] text-neutral-300">
-                      Difficulty: <span className="capitalize text-purple-300">{smartResult.difficulty}</span> • Mode: <span className="capitalize text-purple-300">{copilotMode.replace('_', ' ')}</span>
+                      Difficulty: <span className="capitalize text-purple-300">{smartResult.difficulty}</span>
                     </p>
                   </div>
                 </div>
@@ -2243,6 +2207,16 @@ export default function AIPage({ profile }: AIPageProps) {
             )}
           </Card>
         </div>
+      )}
+
+      {/* ─────────────────────────────────────────────────────────────
+          7. VIEW 6: SYLLABUS STUDY MODE (PERSISTED IN FIRESTORE)
+          ───────────────────────────────────────────────────────────── */}
+      {activeView === 'syllabus' && (
+        <SyllabusStudyMode
+          profile={profile ? { uid: profile.uid, name: profile.name } : null}
+          language={language}
+        />
       )}
 
       {/* ─────────────────────────────────────────────────────────────
