@@ -1,4 +1,4 @@
-import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
+﻿import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { UserProfile, Course } from '../types';
 import { logout, db } from '../lib/firebase';
 import {
@@ -81,7 +81,7 @@ function NotificationDropdown({
           <Bell className="w-4 h-4 text-primary" />
           <span className="text-xs font-bold text-neutral-900">Notifications</span>
           {unreadCount > 0 && (
-            <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-red-100 text-red-700">
+            <span className="text-xs font-black px-1.5 py-0.5 rounded-full bg-red-100 text-red-700">
               {unreadCount} new
             </span>
           )}
@@ -89,7 +89,7 @@ function NotificationDropdown({
         {unreadCount > 0 && (
           <button
             onClick={onMarkAllRead}
-            className="text-[11px] font-bold text-primary hover:underline"
+            className="text-xs font-bold text-primary hover:underline"
           >
             Mark all read
           </button>
@@ -97,7 +97,7 @@ function NotificationDropdown({
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex border-b border-neutral-100 bg-neutral-50/50 px-2 pt-1 gap-1 text-[11px] font-bold">
+      <div className="flex border-b border-neutral-100 bg-neutral-50/50 px-2 pt-1 gap-1 text-xs font-bold">
         <button
           onClick={() => setActiveFilter('all')}
           className={cn(
@@ -161,7 +161,7 @@ function NotificationDropdown({
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <span className={cn(
-                      'text-[9px] font-black px-1.5 py-0.5 rounded-md uppercase tracking-wider',
+                      'text-xs font-black px-1.5 py-0.5 rounded-md uppercase tracking-wider',
                       isAssignment ? 'bg-violet-100 text-violet-700' : 'bg-amber-100 text-amber-800'
                     )}>
                       {isAssignment ? 'Assignment' : 'Library'}
@@ -170,8 +170,8 @@ function NotificationDropdown({
                       {isAssignment ? (n as AssignmentNotification).title : (n as LibraryNotification).bookTitle}
                     </p>
                   </div>
-                  <p className="text-[11px] text-neutral-600 mt-1 line-clamp-2 leading-relaxed">{n.message}</p>
-                  <span className="text-[9px] text-neutral-400 font-mono mt-1 block">
+                  <p className="text-xs text-neutral-600 mt-1 line-clamp-2 leading-relaxed">{n.message}</p>
+                  <span className="text-xs text-neutral-400 font-mono mt-1 block">
                     {n.createdAt ? new Date(n.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : ''}
                   </span>
                 </div>
@@ -501,7 +501,7 @@ export default function Layout({ profile }: LayoutProps) {
                   <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center shrink-0"><BookOpen className="w-4 h-4 text-primary" /></div>
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-neutral-900 truncate group-hover:text-primary transition-colors">{course.name}</p>
-                    <p className="text-[10px] text-neutral-400 font-mono">{course.code || course.id.slice(0,8)} · Sem {course.semester}</p>
+                    <p className="text-xs text-neutral-400 font-mono">{course.code || course.id.slice(0,8)} · Sem {course.semester}</p>
                   </div>
                   <ChevronRight className="w-4 h-4 text-neutral-300 group-hover:text-primary ml-auto shrink-0" />
                 </button>
@@ -512,7 +512,7 @@ export default function Layout({ profile }: LayoutProps) {
       )}
 
       <aside className="hidden md:flex md:flex-col w-60 lg:w-72 bg-white border-r border-neutral-200">
-        <div className="p-5 lg:p-8"><div className="flex items-center gap-3"><img src={config.logoUrl || '/ptu-logo.png'} alt={`${config.instituteName} Logo`} className="w-10 h-10 lg:w-12 lg:h-12 object-contain" /><div><h1 className="text-lg lg:text-xl font-bold text-primary tracking-tighter leading-none">{config.instituteName}</h1><p className="text-[10px] text-neutral-500 font-medium tracking-tight leading-tight">{config.instituteSubtitle}</p></div></div></div>
+        <div className="p-5 lg:p-8"><div className="flex items-center gap-3"><img src={config.logoUrl || '/ptu-logo.png'} alt={`${config.instituteName} Logo`} className="w-10 h-10 lg:w-12 lg:h-12 object-contain" /><div><h1 className="text-lg lg:text-xl font-bold text-primary tracking-tighter leading-none">{config.instituteName}</h1><p className="text-xs text-neutral-500 font-semibold tracking-tight leading-tight">{config.instituteSubtitle}</p></div></div></div>
         <nav className="flex-1 px-4 lg:px-6 space-y-0.5 overflow-y-auto">
           <p className="text-xs font-black text-neutral-800 uppercase tracking-widest mb-4 px-4 font-sans">Main Menu</p>
           <Link to="/" className={cn('flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-bold transition-all duration-200', location.pathname === '/' ? 'bg-primary text-white shadow-lg shadow-primary/20 translate-x-1' : 'text-neutral-700 hover:bg-neutral-100')}>
@@ -569,14 +569,14 @@ export default function Layout({ profile }: LayoutProps) {
           )}
         </nav>
         <div className="p-6 border-t border-neutral-100 bg-neutral-50/50">
-          <div className="flex items-center gap-3 px-2 py-3 mb-4"><UserAvatar photoUrl={profile?.photoUrl} name={profile?.name} size="md" /><div className="flex-1 min-w-0"><p className="text-sm font-bold text-neutral-900 truncate">{profile?.name}</p><p className="text-[10px] text-neutral-500 uppercase font-mono tracking-tighter">{profile?.role}</p></div></div>
-          <Button variant="ghost" className="w-full justify-start text-neutral-500 hover:text-destructive hover:bg-destructive/5 rounded-xl" onClick={handleLogout}><LogOut className="w-5 h-5 mr-3" /><span className="font-medium">Sign Out</span></Button>
+          <div className="flex items-center gap-3 px-2 py-3 mb-4"><UserAvatar photoUrl={profile?.photoUrl} name={profile?.name} size="md" /><div className="flex-1 min-w-0"><p className="text-sm font-bold text-neutral-900 truncate">{profile?.name}</p><p className="text-xs text-neutral-500 uppercase font-mono tracking-tighter">{profile?.role}</p></div></div>
+          <Button variant="ghost" className="w-full justify-start text-neutral-500 hover:text-destructive hover:bg-destructive/5 rounded-xl" onClick={handleLogout}><LogOut className="w-5 h-5 mr-3" /><span className="font-semibold">Sign Out</span></Button>
         </div>
       </aside>
 
       <div className="flex flex-col flex-1 overflow-hidden">
         <header className="md:hidden flex items-center justify-between px-4 py-2.5 bg-white border-b border-neutral-200 shrink-0">
-          <div className="flex items-center gap-2"><img src={config.logoUrl || '/ptu-logo.png'} alt={`${config.instituteName} Logo`} className="w-8 h-8 object-contain" /><div><h1 className="text-sm font-bold text-primary leading-none">{config.instituteName}</h1><p className="text-[8px] text-neutral-500 font-medium leading-tight">{config.instituteSubtitle}</p></div></div>
+          <div className="flex items-center gap-2"><img src={config.logoUrl || '/ptu-logo.png'} alt={`${config.instituteName} Logo`} className="w-8 h-8 object-contain" /><div><h1 className="text-sm font-bold text-primary leading-none">{config.instituteName}</h1><p className="text-[8px] text-neutral-500 font-semibold leading-tight">{config.instituteSubtitle}</p></div></div>
           <div className="flex items-center gap-1">
             {profile?.role === 'student' && (
               <div className="relative" ref={mobileNotifDropdownRef}>
@@ -614,9 +614,9 @@ export default function Layout({ profile }: LayoutProps) {
           <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" onClick={() => setIsMobileMenuOpen(false)} />
           <div className={cn('absolute left-0 top-0 bottom-0 w-[260px] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]', isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full')}>
             <div className="flex items-center justify-between p-4 border-b border-neutral-100"><div className="flex items-center gap-2"><img src={config.logoUrl || '/ptu-logo.png'} alt="Logo" className="w-8 h-8 object-contain" /><div><p className="text-sm font-bold text-primary leading-none">{config.instituteName}</p><p className="text-[8px] text-neutral-400">{config.instituteName} {config.instituteSubtitle}</p></div></div><Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)} className="h-9 w-9"><X className="w-5 h-5" /></Button></div>
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-neutral-50"><UserAvatar photoUrl={profile?.photoUrl} name={profile?.name} size="sm" /><div className="flex-1 min-w-0"><p className="text-sm font-bold text-neutral-900 truncate">{profile?.name}</p><p className="text-[10px] text-neutral-400 uppercase font-mono">{profile?.role}</p></div></div>
+            <div className="flex items-center gap-3 px-4 py-3 border-b border-neutral-50"><UserAvatar photoUrl={profile?.photoUrl} name={profile?.name} size="sm" /><div className="flex-1 min-w-0"><p className="text-sm font-bold text-neutral-900 truncate">{profile?.name}</p><p className="text-xs text-neutral-400 uppercase font-mono">{profile?.role}</p></div></div>
             <nav className="flex-1 px-3 py-3 space-y-1 overflow-y-auto">
-              <p className="text-[10px] font-black text-neutral-400 uppercase tracking-widest px-3 py-1 font-mono">Main Menu</p>
+              <p className="text-xs font-black text-neutral-400 uppercase tracking-widest px-3 py-1 font-mono">Main Menu</p>
               <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className={cn('flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-colors', location.pathname === '/' ? 'bg-primary/10 text-primary' : 'text-neutral-700 hover:bg-neutral-50')}><LayoutDashboard className={cn('w-5 h-5', location.pathname === '/' ? 'text-primary' : 'text-neutral-400')} />Dashboard</Link>
               <div>
                 <div className={cn('flex items-center rounded-xl text-sm font-bold overflow-hidden', isClassroomActive ? 'bg-primary/10 text-primary' : 'text-neutral-700 hover:bg-neutral-50')}>
@@ -645,7 +645,7 @@ export default function Layout({ profile }: LayoutProps) {
               {profile?.role === 'admin' && (
                 <>
                   <div className="pt-4 pb-1">
-                    <p className="text-[10px] font-black text-indigo-700 uppercase tracking-widest px-3 font-mono">HOD Controls</p>
+                    <p className="text-xs font-black text-indigo-700 uppercase tracking-widest px-3 font-mono">HOD Controls</p>
                   </div>
                   {[
                     { name: 'Faculty', path: '/admin?tab=faculty', icon: School },
@@ -676,10 +676,10 @@ export default function Layout({ profile }: LayoutProps) {
 
         {/* Desktop Top Header Bar with Notification Bell */}
         <header className="hidden md:flex items-center justify-between px-8 py-3 bg-white/80 backdrop-blur-sm border-b border-neutral-200/60 shrink-0">
-          <div className="flex items-center gap-2 text-xs text-neutral-500 font-medium">
+          <div className="flex items-center gap-2 text-xs text-neutral-500 font-semibold">
             <span className="font-bold text-neutral-900 capitalize">{profile?.role} Portal</span>
             <span>•</span>
-            <span className="text-neutral-400 font-mono text-[11px]">{new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
+            <span className="text-neutral-400 font-mono text-xs">{new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}</span>
           </div>
           <div className="flex items-center gap-3">
             {profile?.role === 'student' && (
@@ -694,7 +694,7 @@ export default function Layout({ profile }: LayoutProps) {
                   <Bell className="w-4 h-4" />
                   <span className="text-xs font-semibold">Notifications</span>
                   {unreadCount > 0 && (
-                    <span className="flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-red-600 text-[10px] font-black text-white shadow-sm">
+                    <span className="flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-red-600 text-xs font-black text-white shadow-sm">
                       {unreadCount}
                     </span>
                   )}
@@ -749,7 +749,7 @@ export default function Layout({ profile }: LayoutProps) {
                   </button>
                   <button
                     onClick={() => setShowLoginToast(false)}
-                    className="px-2 py-1.5 rounded-lg text-xs font-medium text-neutral-400 hover:text-white transition-colors ml-auto"
+                    className="px-2 py-1.5 rounded-lg text-xs font-semibold text-neutral-400 hover:text-white transition-colors ml-auto"
                   >
                     Dismiss
                   </button>
@@ -789,7 +789,7 @@ export default function Layout({ profile }: LayoutProps) {
                   </div>
                   <span
                     className={cn(
-                      'text-[9px] leading-none font-semibold mt-0.5 tracking-tight truncate max-w-[60px]',
+                      'text-xs leading-none font-semibold mt-0.5 tracking-tight truncate max-w-[60px]',
                       active ? 'text-primary font-bold' : 'text-neutral-500'
                     )}
                   >

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, FormEvent } from 'react';
+﻿import { useState, useEffect, useRef, FormEvent } from 'react';
 import { UserProfile, QuestionPaper, DuplicateLog, GeneratedPaper, AcademicProgram } from '../types';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { collection, query, onSnapshot, addDoc, serverTimestamp, orderBy, getDocs, deleteDoc, doc, updateDoc, increment, where, deleteField } from 'firebase/firestore';
@@ -1393,7 +1393,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
 
                 {/* Row 1: Course (required for subject list to populate) */}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Course</label>
+                  <label className="text-sm font-semibold">Course</label>
                   <Select
                     value={newPaper.courseName}
                     onValueChange={v => setNewPaper({ ...newPaper, courseName: v, subjectName: '', semester: '1' })}
@@ -1417,7 +1417,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                 {/* Row 2: Paper Type + Subject (full row each on mobile, 2-col on desktop) */}
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-2">
-                    <label className="text-sm font-medium">Paper Type</label>
+                    <label className="text-sm font-semibold">Paper Type</label>
                     <Select value={newPaper.type} onValueChange={v => setNewPaper({ ...newPaper, type: v as any })}>
                       <SelectTrigger><SelectValue placeholder="Type" /></SelectTrigger>
                       <SelectContent className="bg-white">
@@ -1432,7 +1432,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                     </Select>
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium">Semester</label>
+                    <label className="text-sm font-semibold">Semester</label>
                     <Select
                       value={newPaper.semester}
                       onValueChange={v => setNewPaper({ ...newPaper, semester: v, subjectName: '' })}
@@ -1450,7 +1450,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                 </div>
                 {/* Subject — full width so long names never overflow */}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Subject</label>
+                  <label className="text-sm font-semibold">Subject</label>
                   <Select
                     value={newPaper.subjectName}
                     onValueChange={v => setNewPaper({ ...newPaper, subjectName: v })}
@@ -1464,7 +1464,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Specific Topics (Optional)</label>
+                  <label className="text-sm font-semibold">Specific Topics (Optional)</label>
                   <Input
                     placeholder="e.g. Recursion, Sorting Algorithms, Time Complexity"
                     value={genTopics}
@@ -1474,7 +1474,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
 
                 {/* Difficulty Level Selector */}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Difficulty Level</label>
+                  <label className="text-sm font-semibold">Difficulty Level</label>
                   <div className="grid grid-cols-3 gap-2">
                     <button
                       type="button"
@@ -1487,7 +1487,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                     >
                       <span className="text-lg">📗</span>
                       <span className={`text-sm font-semibold ${genDifficulty === 'easy' ? 'text-emerald-700' : 'text-neutral-700'}`}>Easy</span>
-                      <span className="text-[10px] text-neutral-500 leading-tight text-center">Direct formulas & textbook level</span>
+                      <span className="text-xs text-neutral-500 leading-tight text-center">Direct formulas & textbook level</span>
                     </button>
                     <button
                       type="button"
@@ -1500,7 +1500,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                     >
                       <span className="text-lg">📙</span>
                       <span className={`text-sm font-semibold ${genDifficulty === 'medium' ? 'text-amber-700' : 'text-neutral-700'}`}>Medium</span>
-                      <span className="text-[10px] text-neutral-500 leading-tight text-center">Standard exam level</span>
+                      <span className="text-xs text-neutral-500 leading-tight text-center">Standard exam level</span>
                     </button>
                     <button
                       type="button"
@@ -1513,7 +1513,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                     >
                       <span className="text-lg">📕</span>
                       <span className={`text-sm font-semibold ${genDifficulty === 'hard' ? 'text-red-700' : 'text-neutral-700'}`}>Hard</span>
-                      <span className="text-[10px] text-neutral-500 leading-tight text-center">Multi-step & advanced</span>
+                      <span className="text-xs text-neutral-500 leading-tight text-center">Multi-step & advanced</span>
                     </button>
                   </div>
                 </div>
@@ -1525,7 +1525,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                       <div className="flex items-center gap-2">
                         <RefreshCw className="w-4 h-4 text-green-600 shrink-0" />
                         <div>
-                          <p className="text-sm font-medium text-neutral-800">Fix AI Learning for "{newPaper.subjectName}"</p>
+                          <p className="text-sm font-semibold text-neutral-800">Fix AI Learning for "{newPaper.subjectName}"</p>
                           <p className="text-xs text-neutral-500">Re-reads uploaded papers that are missing question text. Already-analyzed papers are skipped.</p>
                         </div>
                       </div>
@@ -1640,17 +1640,17 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                             <Sparkles className="w-3.5 h-3.5 text-purple-500" />
                             🚀 Increase AI Learning Power — Add your API Key
                           </p>
-                          <p className="text-[11px] text-neutral-600 leading-relaxed">
+                          <p className="text-xs text-neutral-600 leading-relaxed">
                             Teachers who contribute their own <strong>Gemini API key</strong> in Settings help expand
                             the system's capacity. The AI automatically rotates through all contributed keys —
                             <strong> no more quota errors</strong>, faster generation, and smarter question papers for everyone.
                           </p>
                           <div className="flex flex-wrap gap-1.5 pt-0.5">
-                            <span className="text-[10px] bg-purple-100 text-purple-700 font-semibold rounded-full px-2 py-0.5">⚡ Faster generation</span>
-                            <span className="text-[10px] bg-blue-100 text-blue-700 font-semibold rounded-full px-2 py-0.5">🧠 Smarter AI learning</span>
-                            <span className="text-[10px] bg-green-100 text-green-700 font-semibold rounded-full px-2 py-0.5">♾️ No quota limits</span>
+                            <span className="text-xs bg-purple-100 text-purple-700 font-semibold rounded-full px-2 py-0.5">⚡ Faster generation</span>
+                            <span className="text-xs bg-blue-100 text-blue-700 font-semibold rounded-full px-2 py-0.5">🧠 Smarter AI learning</span>
+                            <span className="text-xs bg-green-100 text-green-700 font-semibold rounded-full px-2 py-0.5">♾️ No quota limits</span>
                           </div>
-                          <p className="text-[11px] text-neutral-500 pt-1 border-t border-neutral-100">
+                          <p className="text-xs text-neutral-500 pt-1 border-t border-neutral-100">
                             Go to <strong>Settings → AI Acceleration</strong> to add your free Gemini API key.
                             Keys are stored securely — only used server-side, never visible to anyone.
                           </p>
@@ -1690,7 +1690,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                             <li key={q.id} className="flex gap-2">
                               <span className="font-bold shrink-0">{i + 1}.</span>
                               <span className="flex-1 whitespace-pre-wrap">{q.text}</span>
-                              <span className="font-bold text-[10px] ml-1">({q.marks})</span>
+                              <span className="font-bold text-xs ml-1">({q.marks})</span>
                             </li>
                           ))}
                         </ul>
@@ -1720,9 +1720,9 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                       <p className="font-bold text-sm mb-0.5">How to save as PDF after downloading:</p>
                       <p>
                         Open the downloaded file in your browser, then press{' '}
-                        <kbd className="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-200 border border-amber-400 font-mono font-bold text-[11px] text-amber-900">Ctrl</kbd>
+                        <kbd className="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-200 border border-amber-400 font-mono font-bold text-xs text-amber-900">Ctrl</kbd>
                         {' '}+{' '}
-                        <kbd className="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-200 border border-amber-400 font-mono font-bold text-[11px] text-amber-900">P</kbd>
+                        <kbd className="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-200 border border-amber-400 font-mono font-bold text-xs text-amber-900">P</kbd>
                         {' '}→ set <strong>Destination</strong> to{' '}
                         <strong>"Save as PDF"</strong> → click <strong>Save</strong>.
                       </p>
@@ -1775,7 +1775,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
             <form onSubmit={handleUpload} className="space-y-4 py-4">
               {/* Subject Name — full width to avoid overlap with Year */}
               <div className="space-y-2">
-                <label className="text-sm font-medium">Subject Name</label>
+                <label className="text-sm font-semibold">Subject Name</label>
                 {(() => {
                   const courseSubjects = getSubjectsForSemester(
                     newPaper.courseName || profile?.course || '', newPaper.semester
@@ -1810,7 +1810,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
 
               {/* Year — own row, narrow on larger screens */}
               <div className="space-y-2">
-                <label className="text-sm font-medium">Year</label>
+                <label className="text-sm font-semibold">Year</label>
                 <Input
                   placeholder="e.g. 2023"
                   required
@@ -1822,7 +1822,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
               <div className="grid grid-cols-2 gap-4">
                 {profile?.role !== 'student' && (
                   <div className="space-y-2">
-                    <label className="text-sm font-medium">Course</label>
+                    <label className="text-sm font-semibold">Course</label>
                     <Select
                       value={newPaper.courseName}
                       onValueChange={v => setNewPaper({ ...newPaper, courseName: v })}
@@ -1839,7 +1839,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                   </div>
                 )}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Semester</label>
+                  <label className="text-sm font-semibold">Semester</label>
                   <Select
                     value={newPaper.semester}
                     onValueChange={v => setNewPaper({ ...newPaper, semester: v, subjectName: '' })}
@@ -1857,7 +1857,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">Paper Type</label>
+                <label className="text-sm font-semibold">Paper Type</label>
                 <Select
                   value={newPaper.type}
                   onValueChange={(v: string) => setNewPaper({ ...newPaper, type: v as any })}
@@ -1879,7 +1879,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
 
               {/* File picker */}
               <div className="space-y-4">
-                <label className="text-sm font-medium">Upload File</label>
+                <label className="text-sm font-semibold">Upload File</label>
                 <input
                   type="file"
                   accept="application/pdf,image/*"
@@ -1924,7 +1924,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                   </div>
                 ) : (
                   <div className="flex items-center justify-between p-3 border border-emerald-200 bg-emerald-50 rounded-xl">
-                    <span className="text-sm truncate mr-2 max-w-[220px] text-emerald-900 font-medium">{uploadFile.name}</span>
+                    <span className="text-sm truncate mr-2 max-w-[220px] text-emerald-900 font-semibold">{uploadFile.name}</span>
                     <Button type="button" variant="ghost" size="sm" onClick={() => setUploadFile(null)}>Remove</Button>
                   </div>
                 )}
@@ -2041,7 +2041,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 py-2 px-3 bg-neutral-50 rounded-t-xl text-xs font-medium text-neutral-500 border-x border-t border-neutral-200">
+          <div className="flex flex-wrap items-center gap-2 py-2 px-3 bg-neutral-50 rounded-t-xl text-xs font-semibold text-neutral-500 border-x border-t border-neutral-200">
             <div className="flex items-center gap-1 whitespace-nowrap">
               <History className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
               Total: <span className="text-neutral-900 font-bold">{stats.total}</span>
@@ -2066,7 +2066,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
           {pendingPapers.length === 0 ? (
             <div className="py-20 text-center">
               <Eye className="w-12 h-12 mx-auto mb-3 text-neutral-200" />
-              <p className="text-neutral-400 font-medium">No papers pending review</p>
+              <p className="text-neutral-400 font-semibold">No papers pending review</p>
               <p className="text-xs text-neutral-300 mt-1">Personal photo uploads will appear here for approval</p>
             </div>
           ) : (
@@ -2078,7 +2078,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                       <p className="font-bold text-sm text-neutral-800">{paper.subjectName}</p>
                       <p className="text-xs text-neutral-500">{paper.uploaderName} · {paper.type} {paper.year}</p>
                     </div>
-                    <Badge className="bg-amber-100 text-amber-700 border-amber-200 text-[10px] font-bold uppercase">Pending Review</Badge>
+                    <Badge className="bg-amber-100 text-amber-700 border-amber-200 text-xs font-bold uppercase">Pending Review</Badge>
                   </div>
                   {paper.flaggedPhotoUrl && (
                     <div className="p-4">
@@ -2156,10 +2156,10 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                   {duplicateLogs.map(log => (
                     <tr key={log.id} className="hover:bg-neutral-50 transition-colors">
                       <td className="px-4 py-3">
-                        <p className="font-medium text-neutral-900">{log.uploaderName}</p>
+                        <p className="font-semibold text-neutral-900">{log.uploaderName}</p>
                         <p className="text-xs text-neutral-400">{log.uploaderEmail}</p>
                       </td>
-                      <td className="px-4 py-3 font-medium text-neutral-800">{log.subjectName}</td>
+                      <td className="px-4 py-3 font-semibold text-neutral-800">{log.subjectName}</td>
                       <td className="px-4 py-3">
                         <Badge className={log.paperType === 'Final'
                           ? 'bg-blue-100 text-blue-700 hover:bg-blue-100'
@@ -2186,7 +2186,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                       </td>
                       <td className="px-4 py-3 text-right whitespace-nowrap">
                         {(log as any).isApproved ? (
-                          <Badge className="bg-emerald-100 text-emerald-800 border-none font-bold text-[10px]">
+                          <Badge className="bg-emerald-100 text-emerald-800 border-none font-bold text-xs">
                             Approved ✓
                           </Badge>
                         ) : (
@@ -2219,7 +2219,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
           {(filterSemester !== 'All' || filterSubject !== 'All' || filterType !== 'All') && (
             <button
               onClick={() => { setFilterSemester('All'); setFilterSubject('All'); setFilterType('All'); }}
-              className="ml-auto text-xs text-primary hover:underline font-medium"
+              className="ml-auto text-xs text-primary hover:underline font-semibold"
             >
               Clear all filters
             </button>
@@ -2233,7 +2233,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
               <GraduationCap className="w-3.5 h-3.5" /> Semester
             </label>
             <Select value={filterSemester} onValueChange={handleSemesterChange}>
-              <SelectTrigger className="bg-neutral-50 border-neutral-200 h-11 text-sm font-medium">
+              <SelectTrigger className="bg-neutral-50 border-neutral-200 h-11 text-sm font-semibold">
                 <SelectValue placeholder="Select Semester" />
               </SelectTrigger>
               <SelectContent className="bg-white">
@@ -2248,13 +2248,13 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
             <label className="flex items-center gap-1.5 text-xs font-semibold text-neutral-500 uppercase tracking-wider">
               <BookOpen className="w-3.5 h-3.5" /> Subject
               {filterSemester !== 'All' && (
-                <span className="ml-1 text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full font-bold">
+                <span className="ml-1 text-xs bg-primary/10 text-primary px-1.5 py-0.5 rounded-full font-bold">
                   Sem {filterSemester}
                 </span>
               )}
             </label>
             <Select value={filterSubject} onValueChange={setFilterSubject}>
-              <SelectTrigger className="bg-neutral-50 border-neutral-200 h-11 text-sm font-medium">
+              <SelectTrigger className="bg-neutral-50 border-neutral-200 h-11 text-sm font-semibold">
                 <SelectValue placeholder="Select Subject" />
               </SelectTrigger>
               <SelectContent className="bg-white max-h-[320px]">
@@ -2272,7 +2272,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
               <FileText className="w-3.5 h-3.5" /> Paper Type
             </label>
             <Select value={filterType} onValueChange={(v: any) => setFilterType(v)}>
-              <SelectTrigger className="bg-neutral-50 border-neutral-200 h-11 text-sm font-medium">
+              <SelectTrigger className="bg-neutral-50 border-neutral-200 h-11 text-sm font-semibold">
                 <SelectValue placeholder="Paper Type" />
               </SelectTrigger>
               <SelectContent className="bg-white">
@@ -2286,7 +2286,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                 ))}
               </SelectContent>
             </Select>
-            <p className="text-[10px] text-indigo-600 mt-1 leading-tight">
+            <p className="text-xs text-indigo-600 mt-1 leading-tight">
               <strong><em>Specially select the exam pattern for better result</em></strong>
             </p>
           </div>
@@ -2406,22 +2406,22 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                       </div>
 
                       {isCurrentUser && (
-                        <span className="absolute top-2 right-2 text-[9px] font-bold bg-indigo-500 text-white px-1.5 py-0.5 rounded-full">YOU</span>
+                        <span className="absolute top-2 right-2 text-xs font-bold bg-indigo-500 text-white px-1.5 py-0.5 rounded-full">YOU</span>
                       )}
 
                       <div className="mt-3 text-center">
-                        <div className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${perk.badge} mb-2`}>
+                        <div className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold ${perk.badge} mb-2`}>
                           #{idx + 1} {perk.label}
                         </div>
                         <p className="font-bold text-neutral-900 text-sm truncate">{user.name}</p>
                         <p className={`text-2xl font-black mt-1 ${perk.text}`}>{user.count}</p>
-                        <p className="text-[10px] text-neutral-400 font-medium">papers uploaded</p>
+                        <p className="text-xs text-neutral-400 font-semibold">papers uploaded</p>
                       </div>
 
                       {/* Perks list */}
                       <div className="mt-3 space-y-1">
                         {perk.perks.map((p, i) => (
-                          <div key={i} className={`flex items-center gap-1.5 text-[10px] font-medium ${perk.text}`}>
+                          <div key={i} className={`flex items-center gap-1.5 text-xs font-semibold ${perk.text}`}>
                             {p.icon}
                             <span>{p.label}</span>
                           </div>
@@ -2453,12 +2453,12 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                       <div className="flex-1 min-w-0">
                         <p className={`text-sm font-semibold truncate ${
                           isCurrentUser ? 'text-indigo-700' : 'text-neutral-800'
-                        }`}>{user.name} {isCurrentUser && <span className="text-[10px] bg-indigo-100 text-indigo-600 px-1.5 py-0.5 rounded-full font-bold ml-1">YOU</span>}</p>
+                        }`}>{user.name} {isCurrentUser && <span className="text-xs bg-indigo-100 text-indigo-600 px-1.5 py-0.5 rounded-full font-bold ml-1">YOU</span>}</p>
                         <p className="text-xs text-neutral-400">{user.downloadCount} downloads</p>
                       </div>
                       <div className="text-right shrink-0">
                         <span className="text-sm font-bold text-neutral-700">{user.count}</span>
-                        <p className="text-[10px] text-neutral-400">papers</p>
+                        <p className="text-xs text-neutral-400">papers</p>
                       </div>
                     </div>
                   );
@@ -2603,7 +2603,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                       <Download className="w-3 h-3" />
                       <span>{paper.downloadCount} verified download{paper.downloadCount !== 1 ? 's' : ''}</span>
                       {paper.isAIGenerated && (
-                        <Badge className="ml-auto text-[10px] bg-purple-100 text-purple-700 hover:bg-purple-100 py-0">
+                        <Badge className="ml-auto text-xs bg-purple-100 text-purple-700 hover:bg-purple-100 py-0">
                           <Sparkles className="w-2.5 h-2.5 mr-1" />AI
                         </Badge>
                       )}
@@ -2624,7 +2624,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                   </Button>
                   {/* Per-card download toast */}
                   {downloadToast?.paperId === paper.id && (
-                    <p className={`mt-2 text-xs text-center font-medium ${
+                    <p className={`mt-2 text-xs text-center font-semibold ${
                       downloadToast.counted ? 'text-green-600' : 'text-amber-600'
                     }`}>
                       {downloadToast.message}
@@ -2638,7 +2638,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
         {!presetsCleared && filteredPapers.length > 10 && (
           <div className="col-span-full flex flex-col items-center justify-center p-6 bg-blue-50/50 border border-dashed border-blue-200 rounded-2xl text-center space-y-2">
             <Info className="w-5 h-5 text-blue-500 shrink-0" />
-            <p className="text-sm font-medium text-neutral-600">
+            <p className="text-sm font-semibold text-neutral-600">
               Showing top 10 of {filteredPapers.length} matching papers.
             </p>
             <Button
@@ -2806,7 +2806,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
               <div className="flex items-center gap-2 shrink-0">
                 {lightbox.url.startsWith('https://') && (
                   <button
-                    className="flex items-center gap-1.5 text-xs font-medium text-primary hover:underline disabled:opacity-50"
+                    className="flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline disabled:opacity-50"
                     onClick={e => { e.stopPropagation(); handleSaveImage(lightbox.url, lightbox.title); }}
                     disabled={savingImage}
                   >
@@ -3060,7 +3060,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                       </button>
 
                       {/* Page Label */}
-                      <span className="absolute bottom-1.5 left-1.5 bg-black/75 text-[10px] font-bold text-white px-2 py-0.5 rounded leading-none border border-neutral-600">
+                      <span className="absolute bottom-1.5 left-1.5 bg-black/75 text-xs font-bold text-white px-2 py-0.5 rounded leading-none border border-neutral-600">
                         Page {idx + 1}
                       </span>
                     </div>
@@ -3119,7 +3119,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
 
             {/* 1. Course */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Course *</label>
+              <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Course *</label>
               <Select
                 value={editForm.courseName}
                 onValueChange={v => setEditForm(f => ({ ...f, courseName: v, subjectName: '' }))}
@@ -3138,7 +3138,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
 
             {/* 2. Semester */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Semester *</label>
+              <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Semester *</label>
               <Select
                 value={editForm.semester}
                 onValueChange={v => setEditForm(f => ({ ...f, semester: v, subjectName: '' }))}
@@ -3156,7 +3156,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
 
             {/* 3. Subject — dropdown from course + semester */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Subject *</label>
+              <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Subject *</label>
               {(() => {
                 const subjectList = getSubjectsForSemester(editForm.courseName, editForm.semester);
                 // Include the current subject if it's not in the list (legacy data)
@@ -3189,13 +3189,13 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
                 );
               })()}
               {editForm.courseName && editForm.semester && getSubjectsForSemester(editForm.courseName, editForm.semester).length === 0 && (
-                <p className="text-[10px] text-amber-500">No subjects registered for this course/semester yet.</p>
+                <p className="text-xs text-amber-500">No subjects registered for this course/semester yet.</p>
               )}
             </div>
 
             {/* 4. Paper Type */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Paper Type</label>
+              <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Paper Type</label>
               <Select value={editForm.type} onValueChange={v => setEditForm(f => ({ ...f, type: v }))}>
                 <SelectTrigger className="rounded-xl border-neutral-200 h-10">
                   <SelectValue placeholder="Select type" />
@@ -3214,7 +3214,7 @@ export default function QuestionPapers({ profile }: QuestionPapersProps) {
 
             {/* 5. Year */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Year</label>
+              <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Year</label>
               <Input
                 value={editForm.year}
                 onChange={e => setEditForm(f => ({ ...f, year: e.target.value }))}

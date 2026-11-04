@@ -464,7 +464,7 @@ export default function SpreadsheetModal({
               <FileText className="w-4 h-4 text-indigo-600" />
               Class Spreadsheet
             </DialogTitle>
-            <p className="text-[11px] text-neutral-400 font-mono mt-0.5">{course.name} • {saveStatus === 'saving' ? '⏳ Saving...' : saveStatus === 'saved' ? '✓ Saved' : 'Live Autosave'}</p>
+            <p className="text-xs text-neutral-400 font-mono mt-0.5">{course.name} • {saveStatus === 'saving' ? '⏳ Saving...' : saveStatus === 'saved' ? '✓ Saved' : 'Live Autosave'}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
@@ -511,7 +511,7 @@ export default function SpreadsheetModal({
               </Button>
               {showExportPicker && (
                 <div className="absolute right-0 top-full mt-1 w-52 bg-white border border-neutral-200 rounded-xl shadow-xl z-50 overflow-hidden">
-                  <p className="text-[10px] text-neutral-400 font-bold uppercase tracking-widest px-3 pt-2 pb-1">Select Sheet to Export</p>
+                  <p className="text-xs text-neutral-400 font-bold uppercase tracking-widest px-3 pt-2 pb-1">Select Sheet to Export</p>
                   <button onClick={() => exportSheet('main')}
                     className="w-full text-left px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 flex items-center gap-2">
                     <FileText className="w-3.5 h-3.5" /> Main Sheet
@@ -536,7 +536,7 @@ export default function SpreadsheetModal({
         {rateLimitError && (
           <div className="flex items-center gap-3 px-4 py-2.5 bg-amber-50 border-b border-amber-200 text-amber-800 text-sm print:hidden">
             <Clock className="w-4 h-4 text-amber-500 shrink-0" />
-            <span className="flex-1 font-medium">{rateLimitError}</span>
+            <span className="flex-1 font-semibold">{rateLimitError}</span>
             {rateLimitCountdown > 0 && (
               <span className="font-mono text-xs bg-amber-100 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full">
                 {rateLimitCountdown}s
@@ -564,14 +564,14 @@ export default function SpreadsheetModal({
 
               {/* Legend bar for Org sheets */}
               {!activeImportedSheet.isRaw && (
-                <div className="flex items-center gap-4 px-4 py-2 bg-neutral-50 border-b border-neutral-200 text-[11px] text-neutral-500">
+                <div className="flex items-center gap-4 px-4 py-2 bg-neutral-50 border-b border-neutral-200 text-xs text-neutral-500">
                   <span className="flex items-center gap-1.5">
                     <span className="inline-block w-3 h-3 rounded bg-yellow-100 border border-yellow-300" />
                     Editable
                   </span>
                   <span className="flex items-center gap-1.5">
                     <span className="inline-block w-3 h-3 rounded bg-teal-100 border border-teal-300" />
-                    <span className="font-mono text-[10px] font-bold text-teal-600">fx</span>
+                    <span className="font-mono text-xs font-bold text-teal-600">fx</span>
                     Auto-calculated (read-only)
                   </span>
                   {activeImportedSheet.hasEdits && (
@@ -583,7 +583,7 @@ export default function SpreadsheetModal({
               )}
 
               {activeImportedSheet.rows.length === 0 ? (
-                <div className="flex items-center justify-center py-20 text-neutral-400 font-medium">This sheet is empty.</div>
+                <div className="flex items-center justify-center py-20 text-neutral-400 font-semibold">This sheet is empty.</div>
               ) : (
                 <>
                   {/* ── Lectures Delivered global setter ─────────────────────────── */}
@@ -598,10 +598,10 @@ export default function SpreadsheetModal({
                     };
                     return (
                       <div className="flex items-center gap-3 px-4 py-2.5 bg-indigo-50 border-b border-indigo-200">
-                        <span className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest whitespace-nowrap">
+                        <span className="text-xs font-bold text-indigo-600 uppercase tracking-widest whitespace-nowrap">
                           📊 Lectures Delivered
                         </span>
-                        <span className="text-[11px] text-indigo-400">(same for all students)</span>
+                        <span className="text-xs text-indigo-400">(same for all students)</span>
                         <input
                           type="number" min="0"
                           placeholder="Enter total…"
@@ -621,7 +621,7 @@ export default function SpreadsheetModal({
                         >
                           Apply to all rows ✓
                         </button>
-                        <span className="text-[10px] text-indigo-400 ml-1">or edit cells individually below</span>
+                        <span className="text-xs text-indigo-400 ml-1">or edit cells individually below</span>
                       </div>
                     );
                   })()}
@@ -641,7 +641,7 @@ export default function SpreadsheetModal({
                           }`}>
                             <div className="flex items-center gap-1.5">
                               {isLocked && !activeImportedSheet.isRaw && (
-                                <span className="text-[9px] bg-teal-100 text-teal-600 px-1 py-px rounded font-mono font-bold border border-teal-200">fx</span>
+                                <span className="text-xs bg-teal-100 text-teal-600 px-1 py-px rounded font-mono font-bold border border-teal-200">fx</span>
                               )}
                               {h}
                             </div>
@@ -655,7 +655,7 @@ export default function SpreadsheetModal({
                       <tr key={ri} className={`border-b border-neutral-100 ${
                         ri % 2 === 0 ? 'bg-white' : 'bg-neutral-50/30'
                       } hover:bg-yellow-50/30 transition-colors`}>
-                        <td className="border-r border-neutral-100 p-2 text-center text-[10px] text-neutral-400 print:hidden">{ri + 1}</td>
+                        <td className="border-r border-neutral-100 p-2 text-center text-xs text-neutral-400 print:hidden">{ri + 1}</td>
                         {activeImportedSheet.headers.map((h, ci) => {
                           const isLocked = activeImportedSheet.isRaw || LOCKED_COLUMN_NAMES.has(h);
                           const val = row[ci] ?? '';
@@ -760,7 +760,7 @@ export default function SpreadsheetModal({
                           </th>
                         ))}
                         <th className="bg-neutral-50 p-2 print:hidden">
-                          <Button variant="ghost" size="sm" onClick={addColumn} className="h-6 text-[10px] gap-1 text-neutral-600 hover:bg-neutral-100 font-semibold">
+                          <Button variant="ghost" size="sm" onClick={addColumn} className="h-6 text-xs gap-1 text-neutral-600 hover:bg-neutral-100 font-semibold">
                             <Plus className="w-3 h-3" /> Add Col
                           </Button>
                         </th>
@@ -774,9 +774,9 @@ export default function SpreadsheetModal({
 
                         return (
                           <tr key={student.uid} className="border-b border-neutral-100 hover:bg-neutral-50/50 transition-colors print:break-inside-avoid">
-                            <td className="border-r border-neutral-200 p-2 text-center text-[10px] text-neutral-400 bg-neutral-50 print:hidden">{idx + 1}</td>
-                            <td className="border-r border-neutral-200 p-2 font-mono text-neutral-600 text-[10px] sm:text-xs">{student.studentId || 'N/A'}</td>
-                            <td className="border-r border-neutral-200 p-2 font-medium text-neutral-900">{student.name}</td>
+                            <td className="border-r border-neutral-200 p-2 text-center text-xs text-neutral-400 bg-neutral-50 print:hidden">{idx + 1}</td>
+                            <td className="border-r border-neutral-200 p-2 font-mono text-neutral-600 text-xs sm:text-xs">{student.studentId || 'N/A'}</td>
+                            <td className="border-r border-neutral-200 p-2 font-semibold text-neutral-900">{student.name}</td>
 
                             {/* Att % */}
                             <td className="border-r border-neutral-200 p-2 text-center text-neutral-600 font-mono">{att?.rate || 0}%</td>
@@ -811,7 +811,7 @@ export default function SpreadsheetModal({
                                   {mark !== null
                                     ? <span className="text-neutral-800 font-semibold">{mark}</span>
                                     : sub
-                                      ? <span className="text-[10px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded-full font-medium">pending</span>
+                                      ? <span className="text-xs text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded-full font-semibold">pending</span>
                                       : <span className="text-neutral-300">—</span>}
                                 </td>
                               );
@@ -847,7 +847,7 @@ export default function SpreadsheetModal({
                         );
                       })}
                       {enrolledStudents.length === 0 && (
-                        <tr><td colSpan={99} className="text-center py-16 text-neutral-400 font-medium">No students enrolled in this course yet.</td></tr>
+                        <tr><td colSpan={99} className="text-center py-16 text-neutral-400 font-semibold">No students enrolled in this course yet.</td></tr>
                       )}
                     </tbody>
                   </table>
@@ -885,7 +885,7 @@ export default function SpreadsheetModal({
               <span className="max-w-[120px] truncate">{sheet.name}</span>
               {/* Edited badge — shows when teacher has manually changed values */}
               {sheet.hasEdits && !sheet.isRaw && (
-                <span className="text-[9px] bg-amber-100 text-amber-600 border border-amber-200 px-1 py-px rounded font-bold leading-none shrink-0">
+                <span className="text-xs bg-amber-100 text-amber-600 border border-amber-200 px-1 py-px rounded font-bold leading-none shrink-0">
                   ✏️
                 </span>
               )}

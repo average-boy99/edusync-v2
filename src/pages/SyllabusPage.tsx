@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { UserProfile, Course } from '../types';
 import { db, storage } from '../lib/firebase';
 import {
@@ -222,7 +222,7 @@ function UploadForm({ courseId, profile, onClose }: { courseId: string; profile:
               <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading}
                 className="w-full flex flex-col items-center gap-2 px-4 py-6 rounded-xl border-2 border-dashed border-neutral-200 hover:border-primary/40 transition-colors text-neutral-400 hover:text-primary">
                 <Upload className="w-7 h-7" />
-                <span className="text-sm font-medium">
+                <span className="text-sm font-semibold">
                   {file ? file.name : `Click to select ${uploadType === 'pdf' ? 'PDF' : 'image'}`}
                 </span>
                 {file && <span className="text-xs text-neutral-400">{fmtSize(file.size)}</span>}
@@ -241,7 +241,7 @@ function UploadForm({ courseId, profile, onClose }: { courseId: string; profile:
             </div>
           )}
 
-          {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
+          {error && <p className="text-xs text-red-500 font-semibold">{error}</p>}
 
           <button type="submit" disabled={uploading}
             className="w-full py-3 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary/90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2">

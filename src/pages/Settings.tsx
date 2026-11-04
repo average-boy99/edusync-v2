@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserProfile, Course, AcademicProgram } from '../types';
 import { db, handleFirestoreError, OperationType, logout } from '../lib/firebase';
@@ -606,7 +606,7 @@ export default function Settings({ profile }: SettingsProps) {
                 <p className="text-xs text-red-500 font-semibold mt-1">{photoError}</p>
               )}
               {!photoSuccess && !photoError && (
-                <p className="text-[11px] text-neutral-400 mt-1">Hover avatar to change photo</p>
+                <p className="text-xs text-neutral-400 mt-1">Hover avatar to change photo</p>
               )}
             </div>
           </div>
@@ -621,7 +621,7 @@ export default function Settings({ profile }: SettingsProps) {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-neutral-600 flex items-center gap-2">
+              <label className="text-sm font-semibold text-neutral-600 flex items-center gap-2">
                 <User className="w-4 h-4 text-neutral-400" /> Full Name
               </label>
               <Input 
@@ -632,7 +632,7 @@ export default function Settings({ profile }: SettingsProps) {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-neutral-600 flex items-center gap-2">
+              <label className="text-sm font-semibold text-neutral-600 flex items-center gap-2">
                 <Phone className="w-4 h-4 text-neutral-400" /> Phone Number
               </label>
               <Input 
@@ -644,7 +644,7 @@ export default function Settings({ profile }: SettingsProps) {
             </div>
 
             <div className="space-y-2 col-span-1 md:col-span-2 mt-4">
-              <label className="text-sm font-medium text-neutral-600 flex items-center gap-2">
+              <label className="text-sm font-semibold text-neutral-600 flex items-center gap-2">
                 <Link2 className="w-4 h-4 text-neutral-400" /> Email Address
               </label>
               <Input 
@@ -652,7 +652,7 @@ export default function Settings({ profile }: SettingsProps) {
                 disabled
                 className="bg-neutral-100 text-neutral-500 cursor-not-allowed"
               />
-              <p className="text-[10px] text-neutral-400 pl-1">Email is linked to Google Auth and cannot be changed.</p>
+              <p className="text-xs text-neutral-400 pl-1">Email is linked to Google Auth and cannot be changed.</p>
             </div>
 
             {/* Academic Info */}
@@ -663,7 +663,7 @@ export default function Settings({ profile }: SettingsProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-neutral-600 flex items-center gap-2">
+                  <label className="text-sm font-semibold text-neutral-600 flex items-center gap-2">
                     <GraduationCap className="w-4 h-4 text-neutral-400" /> Current Semester
                   </label>
                   <Select 
@@ -688,7 +688,7 @@ export default function Settings({ profile }: SettingsProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-neutral-600 flex items-center gap-2">
+                  <label className="text-sm font-semibold text-neutral-600 flex items-center gap-2">
                     <BookOpen className="w-4 h-4 text-neutral-400" /> Primary Base Course
                   </label>
                   <Select
@@ -708,7 +708,7 @@ export default function Settings({ profile }: SettingsProps) {
                       )}
                     </SelectContent>
                   </Select>
-                  <p className="text-[10px] text-neutral-400 pl-1">Changing this updates your degree program across the system.</p>
+                  <p className="text-xs text-neutral-400 pl-1">Changing this updates your degree program across the system.</p>
                 </div>
               </>
             )}
@@ -824,10 +824,10 @@ export default function Settings({ profile }: SettingsProps) {
                             {student.studentId ? `Roll: ${student.studentId}` : 'No roll no assigned'}
                           </p>
                           {hasExistingRfid && !isLocked && (
-                            <span className="text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full font-bold">Token Active</span>
+                            <span className="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full font-bold">Token Active</span>
                           )}
                           {isLocked && (
-                            <span className="text-[10px] bg-red-100 text-red-700 px-1.5 py-0.5 rounded-full font-bold flex items-center gap-1">
+                            <span className="text-xs bg-red-100 text-red-700 px-1.5 py-0.5 rounded-full font-bold flex items-center gap-1">
                               <Lock className="w-2.5 h-2.5" /> Locked
                             </span>
                           )}
@@ -873,7 +873,7 @@ export default function Settings({ profile }: SettingsProps) {
 
                     {/* Inline error */}
                     {tokenError[student.uid] && (
-                      <p className="text-[11px] text-destructive font-semibold mt-2 flex items-center gap-1">
+                      <p className="text-xs text-destructive font-semibold mt-2 flex items-center gap-1">
                         <ShieldAlert className="w-3 h-3" />{tokenError[student.uid]}
                       </p>
                     )}
@@ -912,7 +912,7 @@ export default function Settings({ profile }: SettingsProps) {
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-100 border border-emerald-300 rounded-full shrink-0">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-                <span className="text-[11px] font-bold text-emerald-800 tracking-wide">Safe &amp; Private</span>
+                <span className="text-xs font-bold text-emerald-800 tracking-wide">Safe &amp; Private</span>
               </div>
             </div>
           </CardHeader>
@@ -949,7 +949,7 @@ export default function Settings({ profile }: SettingsProps) {
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-emerald-900">Key #{i + 1}</p>
+                      <p className="text-sm font-semibold text-emerald-900">Key #{i + 1}</p>
                       <p className="text-xs font-mono text-emerald-700 tracking-widest">●●●●●●●● ●●●●●●●●</p>
                     </div>
                     <button
@@ -969,7 +969,7 @@ export default function Settings({ profile }: SettingsProps) {
 
             {/* Add new key form */}
             <div className="space-y-3">
-              <label className="text-sm font-medium text-neutral-700 flex items-center gap-2">
+              <label className="text-sm font-semibold text-neutral-700 flex items-center gap-2">
                 <KeyRound className="w-4 h-4 text-neutral-400" />
                 {geminiKeyCount === 0 ? 'Add your first Gemini API Key' : 'Add another key'}
               </label>
@@ -1079,7 +1079,7 @@ export default function Settings({ profile }: SettingsProps) {
                 onChange={(e) => setZoom(parseFloat(e.target.value))}
                 className="w-full h-2 bg-neutral-200 rounded-lg appearance-none cursor-pointer accent-primary"
               />
-              <p className="text-[11px] text-neutral-400 text-center flex items-center justify-center gap-1">
+              <p className="text-xs text-neutral-400 text-center flex items-center justify-center gap-1">
                 <Move className="w-3 h-3" /> Click and drag photo to adjust position inside circle
               </p>
             </div>

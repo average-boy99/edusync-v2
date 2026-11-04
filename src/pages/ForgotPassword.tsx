@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { sendPasswordResetEmail } from 'firebase/auth';
 import { auth } from '../lib/firebase';
 import { Button } from '@/components/ui/button';
@@ -15,7 +15,7 @@ const HowToCard = ({ icon: Icon, title, desc }: { icon: React.ElementType; title
     </div>
     <div>
       <p className="text-xs font-bold text-neutral-800">{title}</p>
-      <p className="text-[11px] text-neutral-500 mt-0.5 leading-relaxed">{desc}</p>
+      <p className="text-xs text-neutral-500 mt-0.5 leading-relaxed">{desc}</p>
     </div>
   </div>
 );
@@ -177,7 +177,7 @@ export default function ForgotPassword() {
               </div>
               <motion.span
                 animate={{ rotate: showHelp ? 180 : 0 }}
-                className="text-neutral-400 text-lg font-light"
+                className="text-neutral-400 text-lg font-semibold"
               >
                 ↓
               </motion.span>

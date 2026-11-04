@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import { UserProfile, AcademicProgram, Batch } from '../types';
 import { db } from '../lib/firebase';
 import {
@@ -317,12 +317,12 @@ export default function BatchManagementTab({
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <Badge
                         variant="secondary"
-                        className="text-[10px] font-black uppercase tracking-wider font-mono px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200/50"
+                        className="text-xs font-black uppercase tracking-wider font-mono px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200/50"
                       >
                         {batch.programName}
                       </Badge>
                       <Badge
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                           isAtMax
                             ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
                             : 'bg-blue-100 text-blue-800 border-blue-200'
@@ -336,7 +336,7 @@ export default function BatchManagementTab({
                       {batch.name}
                     </h3>
                     {(batch.startYear || batch.endYear) && (
-                      <p className="text-[11px] text-neutral-400 font-mono mt-0.5">
+                      <p className="text-xs text-neutral-400 font-mono mt-0.5">
                         Batch: {batch.startYear || '—'} – {batch.endYear || '—'}
                       </p>
                     )}
@@ -347,9 +347,9 @@ export default function BatchManagementTab({
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-neutral-700">
                         Semester {batch.currentSemester}
-                        <span className="text-neutral-400 font-normal"> / {batch.maxSemesters}</span>
+                        <span className="text-neutral-400 font-semibold"> / {batch.maxSemesters}</span>
                       </span>
-                      <span className="font-mono font-bold text-purple-600 text-[11px]">
+                      <span className="font-mono font-bold text-purple-600 text-xs">
                         {pct}% Completed
                       </span>
                     </div>
@@ -674,7 +674,7 @@ function CreateBatchModal({
             </div>
             <div>
               <h3 className="text-base font-black text-neutral-900">Create New Student Batch</h3>
-              <p className="text-[11px] text-neutral-500">Group students into a program cohort and set semester</p>
+              <p className="text-xs text-neutral-500">Group students into a program cohort and set semester</p>
             </div>
           </div>
           <button
@@ -691,7 +691,7 @@ function CreateBatchModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Program Selection */}
             <div className="space-y-1">
-              <label className="text-[10px] font-black uppercase tracking-wider font-mono text-neutral-500">
+              <label className="text-xs font-black uppercase tracking-wider font-mono text-neutral-500">
                 Academic Program *
               </label>
               <Select value={selectedProgId} onValueChange={(val) => { setSelectedProgId(val); setIsNameCustomized(false); }}>
@@ -710,7 +710,7 @@ function CreateBatchModal({
 
             {/* Starting Semester */}
             <div className="space-y-1">
-              <label className="text-[10px] font-black uppercase tracking-wider font-mono text-neutral-500">
+              <label className="text-xs font-black uppercase tracking-wider font-mono text-neutral-500">
                 Starting Semester *
               </label>
               <Select
@@ -733,10 +733,10 @@ function CreateBatchModal({
             {/* Batch Name */}
             <div className="space-y-1 sm:col-span-2">
               <div className="flex items-center justify-between">
-                <label className="text-[10px] font-black uppercase tracking-wider font-mono text-neutral-500">
+                <label className="text-xs font-black uppercase tracking-wider font-mono text-neutral-500">
                   Batch Name / Label *
                 </label>
-                <span className="text-[10px] text-neutral-400">e.g. B.Tech CSE 2024–2028</span>
+                <span className="text-xs text-neutral-400">e.g. B.Tech CSE 2024–2028</span>
               </div>
               <Input
                 value={batchName}
@@ -748,7 +748,7 @@ function CreateBatchModal({
 
             {/* Start Year & End Year */}
             <div className="space-y-1">
-              <label className="text-[10px] font-black uppercase tracking-wider font-mono text-neutral-500">
+              <label className="text-xs font-black uppercase tracking-wider font-mono text-neutral-500">
                 Start Year
               </label>
               <Input
@@ -759,7 +759,7 @@ function CreateBatchModal({
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[10px] font-black uppercase tracking-wider font-mono text-neutral-500">
+              <label className="text-xs font-black uppercase tracking-wider font-mono text-neutral-500">
                 End Year (Calculated)
               </label>
               <Input
@@ -778,7 +778,7 @@ function CreateBatchModal({
                 <h4 className="text-xs font-black uppercase tracking-wider font-mono text-neutral-800">
                   Select Students for this Batch ({selectedStudentIds.size} selected)
                 </h4>
-                <p className="text-[11px] text-neutral-400">
+                <p className="text-xs text-neutral-400">
                   Select all students who belong to this batch. You can optionally assign roll numbers below.
                 </p>
               </div>
@@ -813,7 +813,7 @@ function CreateBatchModal({
                 <button
                   type="button"
                   onClick={() => setFilterType('all')}
-                  className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-all ${
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                     filterType === 'all' ? 'bg-white text-neutral-900 shadow-sm' : 'text-neutral-500'
                   }`}
                 >
@@ -822,7 +822,7 @@ function CreateBatchModal({
                 <button
                   type="button"
                   onClick={() => setFilterType('unassigned')}
-                  className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-all ${
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                     filterType === 'unassigned' ? 'bg-white text-purple-700 shadow-sm' : 'text-neutral-500'
                   }`}
                 >
@@ -831,7 +831,7 @@ function CreateBatchModal({
                 <button
                   type="button"
                   onClick={() => setFilterType('selected')}
-                  className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-all ${
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                     filterType === 'selected' ? 'bg-white text-emerald-700 shadow-sm' : 'text-neutral-500'
                   }`}
                 >
@@ -885,22 +885,22 @@ function CreateBatchModal({
                           </td>
                           <td className="p-3">
                             <div className="flex items-center gap-2.5">
-                              <div className="w-7 h-7 rounded-full bg-neutral-200 text-neutral-700 font-bold flex items-center justify-center text-[10px] shrink-0">
+                              <div className="w-7 h-7 rounded-full bg-neutral-200 text-neutral-700 font-bold flex items-center justify-center text-xs shrink-0">
                                 {student.name?.charAt(0)?.toUpperCase() || '?'}
                               </div>
                               <div className="min-w-0">
                                 <p className="font-bold text-neutral-900 truncate">{student.name}</p>
-                                <p className="text-[10px] text-neutral-400 truncate">{student.email}</p>
+                                <p className="text-xs text-neutral-400 truncate">{student.email}</p>
                               </div>
                             </div>
                           </td>
                           <td className="p-3">
                             {student.batchName ? (
-                              <Badge variant="outline" className="text-[10px] font-mono text-neutral-600">
+                              <Badge variant="outline" className="text-xs font-mono text-neutral-600">
                                 In: {student.batchName}
                               </Badge>
                             ) : (
-                              <span className="text-[10px] text-emerald-600 font-bold">Unassigned</span>
+                              <span className="text-xs text-emerald-600 font-bold">Unassigned</span>
                             )}
                           </td>
                           <td className="p-3">
@@ -908,7 +908,7 @@ function CreateBatchModal({
                               placeholder="e.g. 2101234"
                               value={currentRollNo}
                               onChange={e => handleRollNoChange(student.uid, e.target.value)}
-                              className="h-7 text-[11px] rounded-lg w-32 font-mono"
+                              className="h-7 text-xs rounded-lg w-32 font-mono"
                             />
                           </td>
                         </tr>
@@ -989,17 +989,17 @@ function PromoteConfirmationModal({
         {/* Visual Promotion Step */}
         <div className="bg-neutral-50 p-4 rounded-2xl border border-neutral-100 flex items-center justify-around">
           <div className="text-center">
-            <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest block">Current</span>
+            <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest block">Current</span>
             <span className="text-base font-black text-neutral-700">Semester {batch.currentSemester}</span>
           </div>
           <div className="text-purple-600 font-bold text-xl">➔</div>
           <div className="text-center">
-            <span className="text-[10px] font-mono text-purple-600 uppercase tracking-widest block font-bold">New</span>
+            <span className="text-xs font-mono text-purple-600 uppercase tracking-widest block font-bold">New</span>
             <span className="text-base font-black text-purple-700">Semester {nextSem}</span>
           </div>
         </div>
 
-        <div className="text-left bg-purple-50/50 p-3.5 rounded-2xl border border-purple-100 text-[11px] text-purple-900 space-y-1">
+        <div className="text-left bg-purple-50/50 p-3.5 rounded-2xl border border-purple-100 text-xs text-purple-900 space-y-1">
           <p className="font-bold flex items-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-purple-600 shrink-0" />
             {batch.studentIds?.length || 0} students will be updated to Semester {nextSem}.
@@ -1081,7 +1081,7 @@ function ManageBatchStudentsModal({
         <div className="p-6 border-b border-neutral-100 flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <Badge className="text-[10px] font-mono bg-purple-100 text-purple-700">
+              <Badge className="text-xs font-mono bg-purple-100 text-purple-700">
                 {batch.programName} · Sem {batch.currentSemester}
               </Badge>
             </div>
@@ -1150,9 +1150,9 @@ function ManageBatchStudentsModal({
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-neutral-900 truncate">{student.name}</p>
-                    <p className="text-[10px] text-neutral-400 truncate">{student.email}</p>
+                    <p className="text-xs text-neutral-400 truncate">{student.email}</p>
                     {student.studentId && (
-                      <span className="text-[10px] text-neutral-500 font-mono">
+                      <span className="text-xs text-neutral-500 font-mono">
                         Roll: {student.studentId}
                       </span>
                     )}

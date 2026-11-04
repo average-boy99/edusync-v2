@@ -1,7 +1,7 @@
 # MEMORY.md
 # IKGPTU Attendance System Pro (EduSync) — Session Memory & Progress Log
 
-> **Last Updated:** 2026-09-25 12:00 IST  
+> **Last Updated:** 2026-10-13 13:35 IST  
 > **Session Status:** Active & Synced  
 > This file is the persistent memory between AI sessions and developers. It is updated at the conclusion of every development session.
 
@@ -14,6 +14,10 @@
 **File Currently Being Worked On:** System Documentation Suite (`info.md`, `docs/*.md`) & System Audit
 
 **Last Tasks Completed:**
+- [x] **Global Typography & Font Consistency Overhaul:** Unified entire app to Inter font, raised base html scale to 106.25%, enforced unlayered font-weight 600/700 rules in `src/index.css`, and upgraded 28+ TSX files from thin/arbitrary sizes to Tailwind scale.
+- [x] **High-Contrast Pure Black StatCard Styling:** Upgraded stat card category headers (`ATTENDANCE`, `ACTIVE CLASSES`, `AVG. INTERNAL`, `DEADLINES`) to `text-neutral-900` font-extrabold with `font-black` metric counters in `src/pages/Dashboard.tsx`.
+- [x] **Interactive Collapsible Quick Access Panels:** Replaced static panel cards with interactive accordion drawers with rotating indicator arrow, smooth `framer-motion` height transition, and direct title navigation (`src/pages/Dashboard.tsx`).
+- [x] **Master Documentation Index Update:** Refreshed `info.md` (root and project) with section 8 changelogs.
 - [x] **HOD Academic Stream Scoping:** Scoped HOD view and mutations strictly to their assigned academic stream (`src/pages/AdminPanel.tsx`).
 - [x] **Firestore Security Rules Fix:** Patched rules for `courseAssignments`, `courses`, and `users` to bypass `get()` limits and deployed live to Firebase project `internet-lock`.
 - [x] **Batch Promotion & Enrolled Student Filter:** Added "Promote Semester" button and filtered already-enrolled students from batch creation in `AdminPanel.tsx`.
@@ -23,12 +27,30 @@
 - [x] **Library Shelf & Almira Numbers for Students:** Displayed Almira & Shelf numbers across student catalog, search, active books, and history.
 - [x] **Student Assignment UI & End-to-End Workflow:** Added complete student Assignment UI, real-time assignment notifications, enrolled subject selector, photo & PDF media viewer modals, submission modal (text + file upload), student view of their own submitted work, and teacher evaluation modal with marks and feedback sync.
 - [x] **EduSync AI Study Hub & Socratic Adaptive Learning:** Built new `AI Study Hub` (`src/pages/AIPage.tsx`, `src/lib/geminiAIService.ts`) with Q&A answer solver, Question Paper Bank solver, Socratic adaptive mastery loop with multi-angle questions and mistake diagnosis, and quota fallback bot with Google AI Studio link.
-- [x] **AI Multimodal Camera/PDF & Visual Graphic Answer Engine:** Added native camera capture, photo & PDF document inputs across Ask & Solve and Adaptive Learning mode (allowing photo submissions of handwritten derivations); added visual concept flowcharts, dark blackboard formula cards with variable badges, step-by-step timelines, and side-by-side "Galti Yaha Hoti Hai ❌ vs Sahi Tarika ✅" matrices with bilingual Hinglish support.
+- [x] **AI Multimodal Camera/PDF & Visual Graphic Answer Engine:** Added native camera capture, photo & PDF document inputs across Ask & Solve and Adaptive Learning mode; added visual concept flowcharts, dark blackboard formula cards, and bilingual Hinglish support.
 - [x] **Documentation Sync:** Updated master `info.md` and `docs/memory.md`.
 
 ---
 
 ## What Has Been Done (Historical Log)
+
+### Session: 2026-10-13 (Typography Overhaul, Black Stat Titles, Collapsible Accordion Panels)
+
+**Completed Deliverables:**
+1. **Global Bold Typography Standard:**
+   - Switched entire application font stack to **Inter** (plus JetBrains Mono for system codes).
+   - Increased root font scale from 87.5% (~14px) to 106.25% (~17px) for high visibility.
+   - Applied unlayered CSS rules for `font-weight: 600` (body/elements) and `font-weight: 700` (headings) to override utility cascades.
+   - Cleaned up arbitrary `text-[9-12px]` pixel sizes across 28+ component and UI files.
+2. **StatCard Deep Black Contrast:**
+   - Set StatCard category labels to `text-neutral-900 font-extrabold uppercase tracking-widest`.
+   - Boosted metric counter values to `font-black`.
+3. **Dashboard Quick Access Accordion Drawer:**
+   - Transformed `PanelCard` into an interactive collapsible drawer with 90-degree rotating arrow.
+   - Smooth animated sub-tab tray (`framer-motion`) eliminating jagged grid height discrepancies.
+   - Preserved instant navigation on title click with isolated click event propagation.
+4. **Master Documentation Suite Sync:**
+   - Updated both [`info.md`](file:///c:/Users/sabri786/Downloads/Edusync-main%20%281%29/info.md) and [`IKGPTU_Attendance_System-main/info.md`](file:///c:/Users/sabri786/Downloads/Edusync-main%20%281%29/IKGPTU_Attendance_System-main/info.md) with comprehensive session changelogs in Section 8.
 
 ### Session: 2026-09-25 (HOD Scoping, Batch Manager, Smart Codes & Library ₹2/day Fine Rule)
 

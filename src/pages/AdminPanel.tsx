@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+﻿import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { UserProfile, Course, AcademicProgram, InviteLink, Batch, CourseAssignment, RoomResource, LabAllocation } from '../types';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
@@ -1014,7 +1014,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
             {!profile?.stream ? (
               <>
                 <Shield className="w-9 h-9 text-amber-500 animate-pulse" />
-                <span>Account Director <span className="text-2xl font-normal text-neutral-400">Panel</span></span>
+                <span>Account Director <span className="text-2xl font-semibold text-neutral-400">Panel</span></span>
               </>
             ) : (
               <>
@@ -1063,12 +1063,12 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
           >
             <School className="w-3 h-3" /> Faculty
             {(teachers.length > 0 || pendingTeachers.length > 0) && (
-              <span className={`text-[9px] font-black px-1.5 py-0.5 rounded-full ${
+              <span className={`text-xs font-black px-1.5 py-0.5 rounded-full ${
                 activeTab === 'faculty' ? 'bg-primary/10 text-primary' : 'bg-neutral-300 text-neutral-600'
               }`}>{teachers.length + pendingTeachers.length}</span>
             )}
             {pendingTeachers.length > 0 && (
-              <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500 text-white animate-pulse">
+              <span className="text-xs font-black px-1.5 py-0.5 rounded-full bg-amber-500 text-white animate-pulse">
                 {pendingTeachers.length} pending
               </span>
             )}
@@ -1084,7 +1084,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
             <Shield className="w-3 h-3" />
             {!profile?.stream ? 'Manage HODs' : 'Invite HOD'}
             {!profile?.stream && allHods.length > 0 && (
-              <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500 text-white">
+              <span className="text-xs font-black px-1.5 py-0.5 rounded-full bg-amber-500 text-white">
                 {allHods.length}
               </span>
             )}
@@ -1151,7 +1151,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                 {!isStreamHod && (
                 <div className="space-y-3.5 p-4 bg-neutral-50 rounded-2xl border border-neutral-100">
                   <div className="space-y-1">
-                    <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono pl-1">Course Program Name</label>
+                    <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono pl-1">Course Program Name</label>
                     <Input
                       placeholder="e.g. BTech CSE"
                       value={progNameInput}
@@ -1160,7 +1160,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono pl-1">Total Semesters</label>
+                    <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono pl-1">Total Semesters</label>
                     <Select value={progSemCount} onValueChange={setProgSemCount}>
                       <SelectTrigger className="bg-white border-neutral-200 rounded-xl">
                         <SelectValue placeholder="Semesters" />
@@ -1185,7 +1185,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
 
                 {/* Directory List */}
                 <div className="space-y-2 mt-4 max-h-[300px] overflow-y-auto">
-                  <p className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono pl-1 mb-2">Registered Programs</p>
+                  <p className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono pl-1 mb-2">Registered Programs</p>
                   {programs.length === 0 ? (
                     <p className="text-sm font-serif italic text-neutral-400 text-center py-6">No degree courses recorded.</p>
                   ) : (
@@ -1201,7 +1201,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       >
                         <div className="flex-1 min-w-0">
                           <p className="font-bold text-neutral-900 text-sm">{prog.name}</p>
-                          <p className="text-[10px] font-mono text-neutral-400 mt-0.5 uppercase tracking-wide">
+                          <p className="text-xs font-mono text-neutral-400 mt-0.5 uppercase tracking-wide">
                             {prog.semesters} Semesters · ID: {prog.id}
                           </p>
                         </div>
@@ -1243,7 +1243,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
 
                   {/* Semester selector dropdown */}
                   <div className="flex items-center gap-2 bg-neutral-50 p-2 rounded-2xl border border-neutral-100 shrink-0">
-                    <span className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono pl-1">Semester</span>
+                    <span className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono pl-1">Semester</span>
                     <Select value={selectedSem} onValueChange={setSelectedSem}>
                       <SelectTrigger className="w-[140px] border-none bg-transparent font-bold text-primary shadow-none">
                         <SelectValue />
@@ -1261,7 +1261,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                   {/* Form to add subject */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-neutral-50 border border-neutral-100 rounded-2xl">
                     <div className="space-y-1">
-                      <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono pl-1">Subject Name</label>
+                      <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono pl-1">Subject Name</label>
                       <Input
                         placeholder="e.g. Data Structures"
                         value={newSubName}
@@ -1271,7 +1271,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     </div>
                     <div className="space-y-1">
                       <div className="flex items-center justify-between">
-                        <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono pl-1">Subject Code</label>
+                        <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono pl-1">Subject Code</label>
                         {newSubName.trim() && (
                           <button
                             type="button"
@@ -1284,7 +1284,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                               });
                               setNewSubCode(code);
                             }}
-                            className="text-[10px] font-black text-violet-600 hover:text-violet-800 flex items-center gap-1 font-mono hover:underline"
+                            className="text-xs font-black text-violet-600 hover:text-violet-800 flex items-center gap-1 font-mono hover:underline"
                           >
                             <Sparkles className="w-2.5 h-2.5" /> Smart Code
                           </button>
@@ -1367,7 +1367,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                                   <p className="font-extrabold text-neutral-800 text-base flex items-center gap-2">
                                     {subject}
                                     {deployIsSuccess && (
-                                      <span className="text-[10px] bg-emerald-600 text-white font-black px-2 py-0.5 rounded-full uppercase tracking-wider animate-bounce">
+                                      <span className="text-xs bg-emerald-600 text-white font-black px-2 py-0.5 rounded-full uppercase tracking-wider animate-bounce">
                                         Class Deployed ✓
                                       </span>
                                     )}
@@ -1382,7 +1382,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                                     size="sm"
                                     disabled={isDeploying}
                                     onClick={() => handleDeploySubjectClassroom(subject)}
-                                    className="h-8 rounded-lg text-[10px] px-4 font-black uppercase tracking-wider"
+                                    className="h-8 rounded-lg text-xs px-4 font-black uppercase tracking-wider"
                                   >
                                     {isDeploying ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Deploy'}
                                   </Button>
@@ -1500,7 +1500,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="font-bold text-neutral-800 text-sm truncate">{assignedTeacher?.name || 'Assigned Officer'}</p>
-                        <p className="text-xs text-emerald-600 font-medium">Currently holds exclusive RFID Specialized Tokenization duty.</p>
+                        <p className="text-xs text-emerald-600 font-semibold">Currently holds exclusive RFID Specialized Tokenization duty.</p>
                       </div>
                       <Badge className="bg-emerald-600 text-white border-none rounded-lg py-1 px-2.5 shrink-0">Active Officer</Badge>
                     </div>
@@ -1512,9 +1512,9 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     </div>
                     <div className="flex-1">
                       <p className="font-bold text-neutral-800 text-sm">No Faculty Assigned</p>
-                      <p className="text-xs text-neutral-400 font-medium">Only HOD accounts are authorized to map and assign student RFID cards.</p>
+                      <p className="text-xs text-neutral-400 font-semibold">Only HOD accounts are authorized to map and assign student RFID cards.</p>
                     </div>
-                    <Badge variant="outline" className="text-neutral-500 border-neutral-200 rounded-lg py-1 px-2.5 shrink-0 font-bold uppercase tracking-wider text-[9px] font-mono">Restricted</Badge>
+                    <Badge variant="outline" className="text-neutral-500 border-neutral-200 rounded-lg py-1 px-2.5 shrink-0 font-bold uppercase tracking-wider text-xs font-mono">Restricted</Badge>
                   </div>
                 )}
               </div>
@@ -1590,9 +1590,9 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-neutral-800">{teachers.find(t => t.uid === libraryTeacherId)?.name}</p>
-                      <p className="text-[10px] text-amber-600 font-medium">Active Library In-Charge</p>
+                      <p className="text-xs text-amber-600 font-semibold">Active Library In-Charge</p>
                     </div>
-                    <Badge className="ml-auto bg-amber-600 text-white border-none text-[9px] font-black">ACTIVE</Badge>
+                    <Badge className="ml-auto bg-amber-600 text-white border-none text-xs font-black">ACTIVE</Badge>
                   </div>
                 )}
               </CardContent>
@@ -1643,9 +1643,9 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-neutral-800">{teachers.find(t => t.uid === tokenizationTeacherId)?.name}</p>
-                      <p className="text-[10px] text-orange-600 font-medium">Active RFID Tokenization Lead</p>
+                      <p className="text-xs text-orange-600 font-semibold">Active RFID Tokenization Lead</p>
                     </div>
-                    <Badge className="ml-auto bg-orange-600 text-white border-none text-[9px] font-black">ACTIVE</Badge>
+                    <Badge className="ml-auto bg-orange-600 text-white border-none text-xs font-black">ACTIVE</Badge>
                   </div>
                 )}
               </CardContent>
@@ -1688,10 +1688,10 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-neutral-100 text-left">
-                        <th className="px-5 py-3 text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Lab Name</th>
-                        <th className="px-5 py-3 text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Lab / Room No.</th>
-                        <th className="px-5 py-3 text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Assigned Teacher</th>
-                        <th className="px-5 py-3 text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Actions</th>
+                        <th className="px-5 py-3 text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Lab Name</th>
+                        <th className="px-5 py-3 text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Lab / Room No.</th>
+                        <th className="px-5 py-3 text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Assigned Teacher</th>
+                        <th className="px-5 py-3 text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Actions</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1875,7 +1875,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                         <div className="min-w-0">
                           <p className="font-bold text-neutral-900 text-sm truncate">{teacher.name}</p>
                           <p className="text-xs text-neutral-500 font-mono truncate">{teacher.email}</p>
-                          <Badge className="bg-amber-100 text-amber-700 border-none text-[9px] font-black flex items-center gap-1 mt-1 w-fit">
+                          <Badge className="bg-amber-100 text-amber-700 border-none text-xs font-black flex items-center gap-1 mt-1 w-fit">
                             <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
                             Pending Approval
                           </Badge>
@@ -2045,17 +2045,17 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
               {/* Recent invite history */}
               {inviteLinks.length > 0 && (
                 <div className="pt-4 border-t border-neutral-100">
-                  <h4 className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono mb-3">Recent Invites</h4>
+                  <h4 className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono mb-3">Recent Invites</h4>
                   <div className="space-y-2 max-h-48 overflow-y-auto">
                     {inviteLinks.slice(0, 10).map(link => (
                       <div key={link.id} className="flex items-center justify-between p-3 rounded-xl bg-neutral-50 border border-neutral-100 text-xs gap-3">
                         <span className="font-mono text-neutral-400 truncate flex-1">{link.token.slice(0, 16)}…</span>
                         {link.status === 'used' ? (
-                          <Badge className="bg-emerald-100 text-emerald-700 border-none text-[9px] font-black shrink-0">Used by {link.usedByName || 'Faculty'}</Badge>
+                          <Badge className="bg-emerald-100 text-emerald-700 border-none text-xs font-black shrink-0">Used by {link.usedByName || 'Faculty'}</Badge>
                         ) : link.status === 'active' ? (
-                          <Badge className="bg-indigo-100 text-indigo-700 border-none text-[9px] font-black shrink-0 animate-pulse">Active</Badge>
+                          <Badge className="bg-indigo-100 text-indigo-700 border-none text-xs font-black shrink-0 animate-pulse">Active</Badge>
                         ) : (
-                          <Badge variant="outline" className="text-neutral-400 text-[9px] font-black shrink-0">Expired</Badge>
+                          <Badge variant="outline" className="text-neutral-400 text-xs font-black shrink-0">Expired</Badge>
                         )}
                       </div>
                     ))}
@@ -2109,11 +2109,11 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                             <p className="font-bold text-neutral-900 text-sm truncate">{teacher.name}</p>
                             <div className="flex items-center gap-2 flex-wrap">
                               {isSuspended ? (
-                                <Badge className="bg-orange-100 text-orange-700 border-none text-[9px] font-black flex items-center gap-1">
+                                <Badge className="bg-orange-100 text-orange-700 border-none text-xs font-black flex items-center gap-1">
                                   <AlertTriangle className="w-2.5 h-2.5" /> Suspended — View Only
                                 </Badge>
                               ) : (
-                                <Badge className="bg-emerald-100 text-emerald-700 border-none text-[9px] font-black">Active Faculty</Badge>
+                                <Badge className="bg-emerald-100 text-emerald-700 border-none text-xs font-black">Active Faculty</Badge>
                               )}
                             </div>
                           </div>
@@ -2201,7 +2201,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
               <div className="space-y-2">
                 <label className="text-sm font-bold text-neutral-700 flex items-center gap-2 pl-1">
                   <GraduationCap className="w-4 h-4 text-indigo-500" /> Target Academic Stream
-                  <span className="text-neutral-400 font-normal text-xs">(optional but recommended)</span>
+                  <span className="text-neutral-400 font-semibold text-xs">(optional but recommended)</span>
                 </label>
                 <select
                   id="select-hod-invite-stream"
@@ -2383,22 +2383,22 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                           <p className="font-bold text-neutral-900 text-sm truncate">
                             {hod.name}
                             {isMe && (
-                              <span className="ml-2 text-[9px] font-black bg-indigo-600 text-white px-2 py-0.5 rounded-full uppercase tracking-wide">You</span>
+                              <span className="ml-2 text-xs font-black bg-indigo-600 text-white px-2 py-0.5 rounded-full uppercase tracking-wide">You</span>
                             )}
                           </p>
                           <p className="text-xs text-neutral-400 font-mono truncate">{hod.email}</p>
                           {/* Stream / Department badge */}
                           {(hod.stream || hod.department) ? (
-                            <p className="text-[10px] text-indigo-700 font-bold mt-0.5 flex items-center gap-1">
+                            <p className="text-xs text-indigo-700 font-bold mt-0.5 flex items-center gap-1">
                               🎓 {hod.stream || hod.department}
                             </p>
                           ) : (
-                            <p className="text-[10px] text-amber-700 font-bold mt-0.5 flex items-center gap-1">
+                            <p className="text-xs text-amber-700 font-bold mt-0.5 flex items-center gap-1">
                               👑 Root Authority — All Streams
                             </p>
                           )}
                         </div>
-                        <Badge className={`border-none text-[9px] font-black uppercase tracking-wider px-2.5 py-1 shrink-0 ${
+                        <Badge className={`border-none text-xs font-black uppercase tracking-wider px-2.5 py-1 shrink-0 ${
                           isAccountDirector
                             ? 'bg-amber-200 text-amber-800'
                             : 'bg-indigo-100 text-indigo-700'
@@ -2440,20 +2440,20 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       }`} />
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-mono text-neutral-500 truncate">{link.token.slice(0,18)}…</p>
-                        <p className="text-[10px] text-neutral-400 mt-0.5">
+                        <p className="text-xs text-neutral-400 mt-0.5">
                           Created {new Date(link.createdAt).toLocaleString('en-IN', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' })}
                         </p>
                         {/* Show which stream this HOD was appointed to */}
                         {link.targetStream && (
-                          <p className="text-[10px] text-indigo-600 font-bold mt-0.5">🎓 {link.targetStream}</p>
+                          <p className="text-xs text-indigo-600 font-bold mt-0.5">🎓 {link.targetStream}</p>
                         )}
                         {link.status === 'used' && (link as any).usedByName && (
-                          <p className="text-[10px] text-blue-600 font-semibold mt-0.5">
+                          <p className="text-xs text-blue-600 font-semibold mt-0.5">
                             Used by: {(link as any).usedByName}
                           </p>
                         )}
                       </div>
-                      <Badge className={`border-none text-[9px] font-black uppercase tracking-widest px-2.5 py-1 shrink-0 ${
+                      <Badge className={`border-none text-xs font-black uppercase tracking-widest px-2.5 py-1 shrink-0 ${
                         link.status === 'active'  ? 'bg-emerald-100 text-emerald-700' :
                         link.status === 'used'    ? 'bg-blue-100 text-blue-700' :
                         'bg-neutral-100 text-neutral-500'
@@ -2485,35 +2485,35 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Institute Short Name</label>
+                  <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Institute Short Name</label>
                   <Input
                     value={settingsForm.instituteName}
                     onChange={e => setSettingsForm(f => ({ ...f, instituteName: e.target.value }))}
                     placeholder="e.g. IKGPTU"
                     className="rounded-xl border-neutral-200"
                   />
-                  <p className="text-[10px] text-neutral-400">Shown in sidebar header and login page</p>
+                  <p className="text-xs text-neutral-400">Shown in sidebar header and login page</p>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Institute Subtitle</label>
+                  <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Institute Subtitle</label>
                   <Input
                     value={settingsForm.instituteSubtitle}
                     onChange={e => setSettingsForm(f => ({ ...f, instituteSubtitle: e.target.value }))}
                     placeholder="e.g. Attendance Management System"
                     className="rounded-xl border-neutral-200"
                   />
-                  <p className="text-[10px] text-neutral-400">Shown below the institute name</p>
+                  <p className="text-xs text-neutral-400">Shown below the institute name</p>
                 </div>
 
               {/* ── Institute Logo ─────────────────────────────────────── */}
               <div className="space-y-3 pt-4 border-t border-neutral-100">
                 <div>
-                  <p className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Institute Logo</p>
-                  <p className="text-[10px] text-neutral-400 mt-0.5">Appears in the sidebar, login page, mobile header and PWA install banner.</p>
+                  <p className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Institute Logo</p>
+                  <p className="text-xs text-neutral-400 mt-0.5">Appears in the sidebar, login page, mobile header and PWA install banner.</p>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {["✓ PNG, JPG, SVG or WebP", "✓ Square (1:1 ratio)", "✓ Min 128 × 128 px", "✓ Max 2 MB", "✓ Transparent background preferred"].map(s => (
-                    <span key={s} className="text-[9px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 font-bold">{s}</span>
+                    <span key={s} className="text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 font-bold">{s}</span>
                   ))}
                 </div>
                 <div className="flex flex-col sm:flex-row gap-5 items-start">
@@ -2537,13 +2537,13 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     ) : (
                       <ImagePlus className="w-8 h-8 text-neutral-400" />
                     )}
-                    <span className="text-[9px] text-neutral-400 text-center leading-tight px-2 font-semibold">
+                    <span className="text-xs text-neutral-400 text-center leading-tight px-2 font-semibold">
                       {logoUploadState === "uploading" ? "Uploading…" : logoUploadState === "done" ? "Uploaded ✓" : logoDragOver ? "Drop here!" : "Click or drag & drop"}
                     </span>
                     <span className="text-[8px] text-neutral-300 font-mono">PNG / JPG / SVG / WebP</span>
                   </button>
                   <div className="flex-1 space-y-2">
-                    <p className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Live Preview — before you save</p>
+                    <p className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Live Preview — before you save</p>
                     <div className="flex items-end gap-5 p-4 rounded-2xl border border-neutral-100 bg-neutral-50">
                       {[{ label: "Sidebar\n(48px)", cls: "w-12 h-12 rounded-xl p-1" }, { label: "Mobile\n(32px)", cls: "w-8 h-8 rounded-lg p-0.5" }, { label: "Login\n(56px)", cls: "w-14 h-14 rounded-xl p-1" }].map(({ label, cls }) => (
                         <div key={label} className="flex flex-col items-center gap-1.5">
@@ -2554,16 +2554,16 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     </div>
                     {settingsForm.logoUrl ? (
                       <div className="flex items-center gap-3">
-                        <span className="text-[9px] text-emerald-600 font-bold">Custom logo ready — click Save Changes to apply</span>
-                        <button onClick={() => { setSettingsForm(f => ({ ...f, logoUrl: "" })); setLogoUploadState("idle"); setLogoUploadError(""); }} className="text-[9px] text-red-400 hover:text-red-600 font-bold flex items-center gap-0.5 transition-colors"><XIcon className="w-2.5 h-2.5" /> Remove</button>
+                        <span className="text-xs text-emerald-600 font-bold">Custom logo ready — click Save Changes to apply</span>
+                        <button onClick={() => { setSettingsForm(f => ({ ...f, logoUrl: "" })); setLogoUploadState("idle"); setLogoUploadError(""); }} className="text-xs text-red-400 hover:text-red-600 font-bold flex items-center gap-0.5 transition-colors"><XIcon className="w-2.5 h-2.5" /> Remove</button>
                       </div>
                     ) : (
-                      <p className="text-[9px] text-neutral-400">Showing default logo. Upload a file to preview yours at all sizes.</p>
+                      <p className="text-xs text-neutral-400">Showing default logo. Upload a file to preview yours at all sizes.</p>
                     )}
                   </div>
                 </div>
                 {logoUploadError && (
-                  <p className="text-[11px] text-red-500 font-semibold flex items-center gap-1.5"><AlertTriangle className="w-3 h-3 shrink-0" /> {logoUploadError}</p>
+                  <p className="text-xs text-red-500 font-semibold flex items-center gap-1.5"><AlertTriangle className="w-3 h-3 shrink-0" /> {logoUploadError}</p>
                 )}
                 <input ref={logoFileInputRef} type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" className="hidden" onChange={e => handleLogoFile(e.target.files?.[0] ?? null)} />
               </div>
@@ -2582,59 +2582,59 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Exam Name (abbreviation)</label>
+                  <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Exam Name (abbreviation)</label>
                   <Input
                     value={settingsForm.examName}
                     onChange={e => setSettingsForm(f => ({ ...f, examName: e.target.value }))}
                     placeholder="e.g. MST, UT, CA"
                     className="rounded-xl border-neutral-200"
                   />
-                  <p className="text-[10px] text-neutral-400">Used in sidebar labels, score cards ("MST 1", "MST 2")</p>
+                  <p className="text-xs text-neutral-400">Used in sidebar labels, score cards ("MST 1", "MST 2")</p>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Max Marks Per Exam</label>
+                  <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Max Marks Per Exam</label>
                   <Input
                     type="number" min={1} max={200}
                     value={settingsForm.maxMarksPerExam}
                     onChange={e => setSettingsForm(f => ({ ...f, maxMarksPerExam: Number(e.target.value) }))}
                     className="rounded-xl border-neutral-200"
                   />
-                  <p className="text-[10px] text-neutral-400">Ceiling for each test entry (currently {liveConfig.maxMarksPerExam})</p>
+                  <p className="text-xs text-neutral-400">Ceiling for each test entry (currently {liveConfig.maxMarksPerExam})</p>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Max Final Paper Marks</label>
+                  <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Max Final Paper Marks</label>
                   <Input
                     type="number" min={1} max={500}
                     value={settingsForm.maxFinalMarks}
                     onChange={e => setSettingsForm(f => ({ ...f, maxFinalMarks: Number(e.target.value) }))}
                     className="rounded-xl border-neutral-200"
                   />
-                  <p className="text-[10px] text-neutral-400">Used by the AI paper generator for end-semester papers</p>
+                  <p className="text-xs text-neutral-400">Used by the AI paper generator for end-semester papers</p>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Max Total Internal Marks</label>
+                  <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Max Total Internal Marks</label>
                   <Input
                     type="number" min={1} max={200}
                     value={settingsForm.maxTotalInternal}
                     onChange={e => setSettingsForm(f => ({ ...f, maxTotalInternal: Number(e.target.value) }))}
                     className="rounded-xl border-neutral-200"
                   />
-                  <p className="text-[10px] text-neutral-400">"Final (40)" spreadsheet column cap — Att + ExamAvg + Assignment</p>
+                  <p className="text-xs text-neutral-400">"Final (40)" spreadsheet column cap — Att + ExamAvg + Assignment</p>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Max Attendance Marks</label>
+                  <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Max Attendance Marks</label>
                   <Input
                     type="number" min={1} max={100}
                     value={settingsForm.maxAttendanceMarks}
                     onChange={e => setSettingsForm(f => ({ ...f, maxAttendanceMarks: Number(e.target.value) }))}
                     className="rounded-xl border-neutral-200"
                   />
-                  <p className="text-[10px] text-neutral-400">"Att (6)" spreadsheet column ceiling</p>
+                  <p className="text-xs text-neutral-400">"Att (6)" spreadsheet column ceiling</p>
                 </div>
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Max Assignment Marks</label>
-                    <span className="text-[10px] font-mono font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full">
+                    <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Max Assignment Marks</label>
+                    <span className="text-xs font-mono font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full">
                       {settingsForm.maxAssignmentMarks} marks
                     </span>
                   </div>
@@ -2650,7 +2650,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                         key={val}
                         type="button"
                         onClick={() => setSettingsForm(f => ({ ...f, maxAssignmentMarks: val }))}
-                        className={`text-[10px] px-2 py-0.5 rounded-md font-bold font-mono transition-all ${
+                        className={`text-xs px-2 py-0.5 rounded-md font-bold font-mono transition-all ${
                           settingsForm.maxAssignmentMarks === val
                             ? 'bg-purple-600 text-white shadow-xs'
                             : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
@@ -2660,7 +2660,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       </button>
                     ))}
                   </div>
-                  <p className="text-[10px] text-neutral-400">Assignment marks ceiling (e.g. 10, 20, 40 or custom)</p>
+                  <p className="text-xs text-neutral-400">Assignment marks ceiling (e.g. 10, 20, 40 or custom)</p>
                 </div>
               </div>
             </CardContent>
@@ -2678,7 +2678,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
             <button
               type="button"
               onClick={() => setShowManualBuilder(v => !v)}
-              className="text-[11px] font-semibold text-neutral-400 hover:text-purple-600 transition-colors flex items-center gap-1.5"
+              className="text-xs font-semibold text-neutral-400 hover:text-purple-600 transition-colors flex items-center gap-1.5"
             >
               <Sliders className="w-3 h-3" />
               {showManualBuilder ? 'Hide Advanced Manual Scheme Builder' : 'Show Advanced Manual Scheme Builder (Optional)'}
@@ -2701,14 +2701,14 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     Configure papers, exams, and assignment counts. Clear and visual for 4-paper annual systems, continuous evaluation, or semester MSTs.
                   </CardDescription>
                 </div>
-                <Badge className="bg-purple-100 text-purple-800 text-[10px] font-bold border-none px-3 py-1 self-start md:self-auto">
+                <Badge className="bg-purple-100 text-purple-800 text-xs font-bold border-none px-3 py-1 self-start md:self-auto">
                   {(settingsForm.evaluationPapers?.length ?? 4)} Papers Configured
                 </Badge>
               </div>
 
               {/* Quick Presets Bar */}
               <div className="mt-3 pt-3 border-t border-purple-100/60 flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono mr-1">
+                <span className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono mr-1">
                   1-Click Presets:
                 </span>
                 <Button
@@ -2811,7 +2811,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       <Layers className="w-4 h-4 text-purple-600" />
                       Stage 1: Evaluation Papers & Exams ({settingsForm.evaluationPapers?.length || 4} Papers)
                     </h4>
-                    <p className="text-[11px] text-neutral-400">
+                    <p className="text-xs text-neutral-400">
                       Define the papers administered across the academic year or semester.
                     </p>
                   </div>
@@ -2886,7 +2886,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       className="p-3.5 rounded-2xl border border-neutral-200/80 bg-neutral-50/50 hover:bg-white hover:border-purple-200 transition-all shadow-sm space-y-2.5 relative group"
                     >
                       <div className="flex items-center justify-between">
-                        <Badge className="bg-purple-100 text-purple-800 text-[10px] font-black border-none px-2 py-0.5 font-mono">
+                        <Badge className="bg-purple-100 text-purple-800 text-xs font-black border-none px-2 py-0.5 font-mono">
                           {paper.shortCode || `P${idx + 1}`}
                         </Badge>
                         {(settingsForm.evaluationPapers?.length ?? 0) > 1 && (
@@ -2907,7 +2907,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       </div>
 
                       <div className="space-y-1">
-                        <label className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider font-mono">
+                        <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider font-mono">
                           Paper Name
                         </label>
                         <Input
@@ -2928,7 +2928,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
 
                       <div className="grid grid-cols-2 gap-2">
                         <div className="space-y-1">
-                          <label className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider font-mono">
+                          <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider font-mono">
                             Max Marks
                           </label>
                           <Input
@@ -2950,7 +2950,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                         </div>
 
                         <div className="space-y-1">
-                          <label className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider font-mono">
+                          <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider font-mono">
                             Short Code
                           </label>
                           <Input
@@ -2972,7 +2972,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
 
                       <div className="grid grid-cols-3 gap-1.5 pt-1 border-t border-neutral-200/60">
                         <div className="space-y-1">
-                          <label className="text-[9px] font-medium text-neutral-400">
+                          <label className="text-xs font-semibold text-neutral-400">
                             Assign Count
                           </label>
                           <Input
@@ -2994,7 +2994,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                         </div>
 
                         <div className="space-y-1">
-                          <label className="text-[9px] font-medium text-neutral-400">
+                          <label className="text-xs font-semibold text-neutral-400">
                             Assign Max
                           </label>
                           <Input
@@ -3017,7 +3017,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                         </div>
 
                         <div className="space-y-1">
-                          <label className="text-[9px] font-medium text-neutral-400">
+                          <label className="text-xs font-semibold text-neutral-400">
                             Term Label
                           </label>
                           <Input
@@ -3065,7 +3065,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       />
                       <div>
                         <p className="text-xs font-bold">Per-Paper Assignments (Recommended)</p>
-                        <p className="text-[11px] text-neutral-500 mt-0.5">
+                        <p className="text-xs text-neutral-500 mt-0.5">
                           Each paper has distinct assignments (e.g. P1 has 2, P2 has 3). Marks are computed per paper.
                         </p>
                       </div>
@@ -3088,7 +3088,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       />
                       <div>
                         <p className="text-xs font-bold">Course-Wide Unified Pool</p>
-                        <p className="text-[11px] text-neutral-500 mt-0.5">
+                        <p className="text-xs text-neutral-500 mt-0.5">
                           All course assignments are pooled and averaged uniformly regardless of paper.
                         </p>
                       </div>
@@ -3098,7 +3098,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                   {/* Dedicated Assignment Marks Ceiling with Preset Buttons */}
                   <div className="pt-2.5 border-t border-neutral-200/60 space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-[10px] font-bold text-neutral-600 uppercase tracking-wider font-mono">
+                      <label className="text-xs font-bold text-neutral-600 uppercase tracking-wider font-mono">
                         Assignment Marks Limit
                       </label>
                       <span className="text-xs font-black font-mono text-purple-700 bg-purple-100 px-2 py-0.5 rounded-full">
@@ -3133,7 +3133,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                         ))}
                       </div>
                     </div>
-                    <p className="text-[10px] text-neutral-400">
+                    <p className="text-xs text-neutral-400">
                       Set to 10, 20, 40, or type any custom value you want for assignment marks ceiling.
                     </p>
                   </div>
@@ -3146,7 +3146,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                   </h4>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider font-mono">
+                      <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider font-mono">
                         Exam Multiplier (wp)
                       </label>
                       <Input
@@ -3161,7 +3161,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider font-mono">
+                      <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider font-mono">
                         Assign Multiplier (wg)
                       </label>
                       <Input
@@ -3176,7 +3176,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider font-mono">
+                      <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider font-mono">
                         Attendance Multiplier (wa)
                       </label>
                       <Input
@@ -3191,7 +3191,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[10px] font-semibold text-neutral-500 uppercase tracking-wider font-mono">
+                      <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider font-mono">
                         Max Total Internal
                       </label>
                       <Input
@@ -3246,12 +3246,12 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                             <h5 className="text-xs font-bold uppercase tracking-wider text-emerald-400">
                               Live Interactive Grade Simulator
                             </h5>
-                            <p className="text-[11px] text-neutral-400">
+                            <p className="text-xs text-neutral-400">
                               See how student marks flow through your rules in real-time. Try changing test values:
                             </p>
                           </div>
                         </div>
-                        <Badge className="bg-emerald-500/20 text-emerald-300 border-none text-[10px] font-mono self-start sm:self-auto">
+                        <Badge className="bg-emerald-500/20 text-emerald-300 border-none text-xs font-mono self-start sm:self-auto">
                           Formula Active
                         </Badge>
                       </div>
@@ -3260,7 +3260,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
                         {activePapers.map((paper, idx) => (
                           <div key={paper.id || idx} className="bg-neutral-800/80 p-2.5 rounded-xl border border-neutral-700/50 space-y-1">
-                            <div className="flex justify-between text-[10px] text-neutral-400">
+                            <div className="flex justify-between text-xs text-neutral-400">
                               <span className="font-mono">{paper.shortCode}</span>
                               <span>/{paper.maxMarks}</span>
                             </div>
@@ -3279,7 +3279,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                         ))}
 
                         <div className="bg-neutral-800/80 p-2.5 rounded-xl border border-neutral-700/50 space-y-1">
-                          <div className="flex justify-between text-[10px] text-neutral-400">
+                          <div className="flex justify-between text-xs text-neutral-400">
                             <span>Assign</span>
                             <span>/{settingsForm.maxAssignmentMarks}</span>
                           </div>
@@ -3294,7 +3294,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                         </div>
 
                         <div className="bg-neutral-800/80 p-2.5 rounded-xl border border-neutral-700/50 space-y-1">
-                          <div className="flex justify-between text-[10px] text-neutral-400">
+                          <div className="flex justify-between text-xs text-neutral-400">
                             <span>Att. %</span>
                             <span>(Marks)</span>
                           </div>
@@ -3327,7 +3327,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] text-neutral-400">TOTAL INTERNAL:</span>
+                          <span className="text-xs text-neutral-400">TOTAL INTERNAL:</span>
                           <span className="text-base font-black text-emerald-400 bg-emerald-950/60 px-3 py-1 rounded-lg border border-emerald-500/30">
                             {simTotal} / {settingsForm.maxTotalInternal ?? 40}
                           </span>
@@ -3353,7 +3353,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Minimum Attendance % (below = 0 marks &amp; warning)</label>
+                <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Minimum Attendance % (below = 0 marks &amp; warning)</label>
                 <div className="flex items-center gap-3">
                   <Input
                     type="number" min={0} max={100}
@@ -3363,13 +3363,13 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                   />
                   <span className="text-sm text-neutral-500">%</span>
                 </div>
-                <p className="text-[10px] text-neutral-400">Students below this % are shown in red and earn 0 attendance marks</p>
+                <p className="text-xs text-neutral-400">Students below this % are shown in red and earn 0 attendance marks</p>
               </div>
 
               {/* Grading Ladder */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">Attendance → Marks Ladder</label>
+                  <label className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Attendance → Marks Ladder</label>
                   <button
                     onClick={() => setSettingsForm(f => ({
                       ...f,
@@ -3378,15 +3378,15 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                         { minPct: 0, marks: 0 },
                       ],
                     }))}
-                    className="flex items-center gap-1 text-[10px] font-bold text-primary hover:text-primary/80 transition-colors"
+                    className="flex items-center gap-1 text-xs font-bold text-primary hover:text-primary/80 transition-colors"
                   >
                     <Plus className="w-3 h-3" /> Add Row
                   </button>
                 </div>
                 <div className="p-3 bg-neutral-50 rounded-2xl border border-neutral-100 space-y-2">
                   <div className="grid grid-cols-[1fr_1fr_auto] gap-2 px-1">
-                    <span className="text-[9px] font-black text-neutral-400 uppercase tracking-widest font-mono">Min Attendance %</span>
-                    <span className="text-[9px] font-black text-neutral-400 uppercase tracking-widest font-mono">Marks Awarded</span>
+                    <span className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Min Attendance %</span>
+                    <span className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Marks Awarded</span>
                     <span />
                   </div>
                   {settingsForm.attendanceGradingLadder.map((entry, idx) => (
@@ -3431,7 +3431,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     <p className="text-xs text-neutral-400 text-center py-3 italic">No rows. Students below the minimum threshold earn 0 marks.</p>
                   )}
                 </div>
-                <p className="text-[10px] text-neutral-400">Rows are evaluated top-to-bottom; the first matching row wins. Keep sorted descending by %.</p>
+                <p className="text-xs text-neutral-400">Rows are evaluated top-to-bottom; the first matching row wins. Keep sorted descending by %.</p>
               </div>
             </CardContent>
           </Card>
@@ -3458,7 +3458,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                   { label: 'Ladder Rows', value: `${settingsForm.attendanceGradingLadder.length} entries` },
                 ].map(item => (
                   <div key={item.label} className="p-3 bg-white/70 rounded-xl border border-emerald-100">
-                    <p className="text-[9px] font-black text-emerald-600 uppercase tracking-widest font-mono">{item.label}</p>
+                    <p className="text-xs font-black text-emerald-600 uppercase tracking-widest font-mono">{item.label}</p>
                     <p className="text-sm font-bold text-neutral-900 mt-0.5">{item.value}</p>
                   </div>
                 ))}
@@ -3552,8 +3552,8 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
               {/* Column Headers */}
               {settingsForm.paperTypes.length > 0 && (
                 <div className="grid grid-cols-[1fr_2fr_auto] gap-2 px-1">
-                  <span className="text-[9px] font-black text-neutral-400 uppercase tracking-widest font-mono">Value (DB key)</span>
-                  <span className="text-[9px] font-black text-neutral-400 uppercase tracking-widest font-mono">Label (shown to users)</span>
+                  <span className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Value (DB key)</span>
+                  <span className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Label (shown to users)</span>
                   <span />
                 </div>
               )}
@@ -3616,7 +3616,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
               {settingsForm.paperTypes.length === 0 && (
                 <div className="flex flex-col items-center justify-center py-10 text-neutral-400 gap-2">
                   <BookOpen className="w-8 h-8 opacity-30" />
-                  <p className="text-sm font-medium">No paper types defined.</p>
+                  <p className="text-sm font-semibold">No paper types defined.</p>
                   <p className="text-xs">Click <span className="font-bold text-violet-500">+ Add Type</span> to create one.</p>
                 </div>
               )}
@@ -3836,7 +3836,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       className="rounded-xl pl-9"
                     />
                   </div>
-                  <p className="text-[11px] text-neutral-400 mb-3">
+                  <p className="text-xs text-neutral-400 mb-3">
                     Students already assigned to other batches are hidden automatically.
                   </p>
                   {studentsLoading ? (
@@ -3889,7 +3889,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
             <div>
               <h3 className="text-xl font-black text-neutral-900 flex items-center gap-2 mb-4">
                 <BookOpen className="w-5 h-5 text-violet-600" /> Subject Assignments
-                <span className="text-sm font-normal text-neutral-500 ml-2">
+                <span className="text-sm font-semibold text-neutral-500 ml-2">
                   — {batches.find(b => b.id === selectedBatchId)?.batchName}
                 </span>
               </h3>
@@ -3928,9 +3928,9 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                                   <span className="text-xs font-black px-2 py-1 rounded-full bg-emerald-100 text-emerald-700">
                                     {existingAssignment.sessionType}
                                   </span>
-                                  <p className="text-xs text-neutral-600 mt-1 font-medium">{existingAssignment.teacherName}</p>
+                                  <p className="text-xs text-neutral-600 mt-1 font-semibold">{existingAssignment.teacherName}</p>
                                 </div>
-                                <span className="text-[10px] bg-emerald-500 text-white px-2 py-1 rounded-full font-black">ASSIGNED</span>
+                                <span className="text-xs bg-emerald-500 text-white px-2 py-1 rounded-full font-black">ASSIGNED</span>
                                 <button
                                   id={`btn-unassign-${subjectCode}`}
                                   onClick={() => existingAssignment.courseId && unassignTeacher(existingAssignment.id, existingAssignment.courseId).then(() => showTemporarySuccess('Assignment removed.'))}
@@ -4009,7 +4009,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     </div>
                     <div>
                       <label className="text-xs font-bold text-neutral-600 mb-1 block">
-                        Pre-assign Resource <span className="font-normal text-neutral-400">(Mode A — auto-claims at session start)</span>
+                        Pre-assign Resource <span className="font-semibold text-neutral-400">(Mode A — auto-claims at session start)</span>
                       </label>
                       <select id="select-assign-resource" value={assignResourceId} onChange={e => setAssignResourceId(e.target.value)} className="w-full h-10 border border-neutral-200 rounded-xl px-3 text-sm bg-white">
                         <option value="">None (teacher picks manually)</option>
@@ -4019,7 +4019,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       </select>
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-neutral-600 mb-1 block">Room / Label <span className="font-normal text-neutral-400">(optional)</span></label>
+                      <label className="text-xs font-bold text-neutral-600 mb-1 block">Room / Label <span className="font-semibold text-neutral-400">(optional)</span></label>
                       <Input id="input-assign-room" value={assignRoomLabel} onChange={e => setAssignRoomLabel(e.target.value)} placeholder="e.g. LT-2, Lab Block B" className="rounded-xl" />
                     </div>
                   </div>
@@ -4118,7 +4118,7 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="font-bold text-neutral-800 text-sm truncate">{assignedTeacher?.name || 'Loading teacher info...'}</p>
-                        <p className="text-xs text-emerald-600 font-medium">Assigned as Library Officer — has full library management access.</p>
+                        <p className="text-xs text-emerald-600 font-semibold">Assigned as Library Officer — has full library management access.</p>
                       </div>
                       <Badge className="bg-emerald-600 text-white border-none rounded-lg py-1 px-2.5 shrink-0">Active Officer</Badge>
                     </div>
@@ -4128,9 +4128,9 @@ export default function AdminPanel({ profile }: AdminPanelProps) {
                     <div className="w-10 h-10 rounded-full bg-neutral-200 flex items-center justify-center text-neutral-500 font-bold shrink-0">-</div>
                     <div className="flex-1">
                       <p className="font-bold text-neutral-800 text-sm">No Library Officer Assigned</p>
-                      <p className="text-xs text-neutral-400 font-medium">All teachers can currently access the Library panel.</p>
+                      <p className="text-xs text-neutral-400 font-semibold">All teachers can currently access the Library panel.</p>
                     </div>
-                    <Badge variant="outline" className="text-neutral-500 border-neutral-200 rounded-lg py-1 px-2.5 shrink-0 font-bold uppercase tracking-wider text-[9px] font-mono">Open</Badge>
+                    <Badge variant="outline" className="text-neutral-500 border-neutral-200 rounded-lg py-1 px-2.5 shrink-0 font-bold uppercase tracking-wider text-xs font-mono">Open</Badge>
                   </div>
                 )}
               </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+﻿import React, { useState, useEffect, useRef } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { UserProfile, Course, InternalGrade } from "../types";
 import { db } from "../lib/firebase";
@@ -157,7 +157,7 @@ export default function MSTPage({ profile }: MSTPageProps) {
               </div>
               <div className="min-w-0">
                 <h1 className="text-base font-black text-neutral-900 leading-tight">MST {mstNum} Marks</h1>
-                <p className="text-xs text-neutral-400 font-medium flex items-center gap-1 truncate">
+                <p className="text-xs text-neutral-400 font-semibold flex items-center gap-1 truncate">
                   <BookOpen className="w-3 h-3 shrink-0" />
                   {course?.name || courseId}
                   <span className="text-neutral-300">·</span>
@@ -242,7 +242,7 @@ export default function MSTPage({ profile }: MSTPageProps) {
                       <td className="px-5 py-3 text-sm font-mono font-bold text-neutral-400">{visIdx + 1}</td>
                       <td className="px-4 py-3">
                         <p className="text-sm font-bold text-neutral-900 leading-tight">{row.name}</p>
-                        <p className="text-[11px] text-neutral-400 font-mono mt-0.5">Roll: {row.rollNo}</p>
+                        <p className="text-xs text-neutral-400 font-mono mt-0.5">Roll: {row.rollNo}</p>
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex flex-col items-center gap-1">
@@ -262,10 +262,10 @@ export default function MSTPage({ profile }: MSTPageProps) {
                                   : "border-neutral-200 bg-white text-neutral-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
                               )}
                             />
-                            <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-neutral-300 font-mono pointer-events-none">/{MAX_MST}</span>
+                            <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-neutral-300 font-mono pointer-events-none">/{MAX_MST}</span>
                           </div>
                           {row.error && (
-                            <p className="text-[10px] text-red-500 flex items-center gap-1">
+                            <p className="text-xs text-red-500 flex items-center gap-1">
                               <AlertCircle className="w-2.5 h-2.5" /> {row.error}
                             </p>
                           )}

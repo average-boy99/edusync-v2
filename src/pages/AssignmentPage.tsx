@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+﻿import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { UserProfile, Course, Assignment, AssignmentSubmission } from '../types';
 import { db } from '../lib/firebase';
@@ -53,7 +53,7 @@ function MediaPreviewModal({ url, name, type, onClose }: MediaPreviewModalProps)
             </div>
             <div className="min-w-0">
               <p className="text-sm font-bold truncate">{name || (isImage ? 'Assignment Photo' : 'Assignment PDF')}</p>
-              <p className="text-[10px] text-neutral-400 uppercase font-mono">{isImage ? 'High Resolution Image' : 'PDF Document'}</p>
+              <p className="text-xs text-neutral-400 uppercase font-mono">{isImage ? 'High Resolution Image' : 'PDF Document'}</p>
             </div>
           </div>
 
@@ -261,7 +261,7 @@ function StudentSubmitModal({
         {/* Modal Header */}
         <div className="p-5 px-6 border-b border-neutral-100 flex items-center justify-between bg-neutral-50/50">
           <div className="min-w-0">
-            <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-primary/10 text-primary">
+            <span className="text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-primary/10 text-primary">
               {courseName}
             </span>
             <h3 className="text-base font-black text-neutral-900 truncate mt-1">
@@ -293,7 +293,7 @@ function StudentSubmitModal({
               <label className="text-xs font-bold text-neutral-700 uppercase tracking-wide">
                 Written Answer / Explanation
               </label>
-              <span className="text-[11px] text-neutral-400">Optional if file attached</span>
+              <span className="text-xs text-neutral-400">Optional if file attached</span>
             </div>
             <textarea
               rows={4}
@@ -310,7 +310,7 @@ function StudentSubmitModal({
               <label className="text-xs font-bold text-neutral-700 uppercase tracking-wide">
                 Attach File (Photo or PDF)
               </label>
-              <span className="text-[11px] text-neutral-400">Handwritten photos or PDF files</span>
+              <span className="text-xs text-neutral-400">Handwritten photos or PDF files</span>
             </div>
 
             <label className={cn(
@@ -332,7 +332,7 @@ function StudentSubmitModal({
                   )}
                   <div className="text-left">
                     <p className="text-sm font-bold text-neutral-800 truncate max-w-[240px]">{file.name}</p>
-                    <p className="text-[10px] text-neutral-400 font-mono">
+                    <p className="text-xs text-neutral-400 font-mono">
                       {(file.size / (1024 * 1024)).toFixed(2)} MB · Click to change
                     </p>
                   </div>
@@ -345,7 +345,7 @@ function StudentSubmitModal({
                   </div>
                   <div className="text-left">
                     <p className="text-xs font-bold text-neutral-800">Existing Attachment</p>
-                    <p className="text-[10px] text-neutral-400">Click to replace file</p>
+                    <p className="text-xs text-neutral-400">Click to replace file</p>
                   </div>
                 </div>
               ) : (
@@ -354,7 +354,7 @@ function StudentSubmitModal({
                     <Upload className="w-5 h-5" />
                   </div>
                   <p className="text-xs font-bold text-neutral-700">Click to upload photo or PDF</p>
-                  <p className="text-[10px] text-neutral-400">Supports JPG, PNG, WEBP, and PDF up to 10MB</p>
+                  <p className="text-xs text-neutral-400">Supports JPG, PNG, WEBP, and PDF up to 10MB</p>
                 </div>
               )}
             </label>
@@ -438,7 +438,7 @@ function ViewMySubmissionModal({
       <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-neutral-100 flex flex-col max-h-[90vh] overflow-hidden">
         <div className="p-5 px-6 border-b border-neutral-100 flex items-center justify-between bg-neutral-50/50">
           <div className="min-w-0">
-            <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-neutral-200 text-neutral-700">
+            <span className="text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-neutral-200 text-neutral-700">
               My Submitted Work
             </span>
             <h3 className="text-base font-black text-neutral-900 truncate mt-1">
@@ -464,7 +464,7 @@ function ViewMySubmissionModal({
                   </div>
                   <div>
                     <p className="text-xs font-black text-emerald-900 uppercase tracking-wider font-mono">Teacher Evaluation</p>
-                    <p className="text-[11px] text-emerald-700">Graded by Course Instructor</p>
+                    <p className="text-xs text-emerald-700">Graded by Course Instructor</p>
                   </div>
                 </div>
                 <div className="text-right">
@@ -477,7 +477,7 @@ function ViewMySubmissionModal({
 
               {submission.feedback && (
                 <div className="pt-2 border-t border-emerald-200/60">
-                  <p className="text-[11px] font-bold text-emerald-800 flex items-center gap-1.5">
+                  <p className="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
                     <MessageSquare className="w-3.5 h-3.5" /> Teacher Feedback:
                   </p>
                   <p className="text-xs text-neutral-700 mt-1 italic bg-white/70 p-2.5 rounded-xl border border-emerald-100 leading-relaxed">
@@ -491,7 +491,7 @@ function ViewMySubmissionModal({
               <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0" />
               <div>
                 <p className="font-bold">Submitted Successfully</p>
-                <p className="text-[11px] text-blue-600">Awaiting evaluation and marks from your teacher.</p>
+                <p className="text-xs text-blue-600">Awaiting evaluation and marks from your teacher.</p>
               </div>
             </div>
           )}
@@ -544,7 +544,7 @@ function ViewMySubmissionModal({
                     <p className="text-xs font-bold text-neutral-900 truncate">
                       {submission.fileName || (isImageFile ? 'Attached Photo' : 'Attached PDF')}
                     </p>
-                    <p className="text-[10px] text-neutral-400 uppercase font-mono">
+                    <p className="text-xs text-neutral-400 uppercase font-mono">
                       {isImageFile ? 'Photo Submission' : 'PDF Document'}
                     </p>
                   </div>
@@ -580,7 +580,7 @@ function ViewMySubmissionModal({
                     onClick={() => onPreviewMedia(submission.fileUrl!, submission.fileName || 'My Submission', 'photo')}
                     className="w-full max-h-48 object-cover rounded-xl border border-neutral-200 shadow-sm cursor-pointer hover:opacity-90 transition-opacity"
                   />
-                  <p className="text-[10px] text-neutral-400 text-center mt-1">Click photo to view full size</p>
+                  <p className="text-xs text-neutral-400 text-center mt-1">Click photo to view full size</p>
                 </div>
               )}
             </div>
@@ -783,7 +783,7 @@ function TeacherReviewView({
               >
                 <span className="truncate max-w-[160px]">{a.title}</span>
                 <span className={cn(
-                  'px-1.5 py-0.5 rounded-full text-[10px] font-black font-mono',
+                  'px-1.5 py-0.5 rounded-full text-xs font-black font-mono',
                   isSelected ? 'bg-white/20 text-white' : 'bg-primary/10 text-primary'
                 )}>
                   {count} sub
@@ -801,7 +801,7 @@ function TeacherReviewView({
             <div>
               <div className="flex items-center gap-2">
                 <span className={cn(
-                  'text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full font-mono',
+                  'text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-full font-mono',
                   activeAssignment.type === 'photo' ? 'bg-amber-100 text-amber-700' : activeAssignment.type === 'pdf' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'
                 )}>
                   {activeAssignment.type === 'photo' ? 'Photo' : activeAssignment.type === 'pdf' ? 'PDF' : 'Text'}
@@ -836,19 +836,19 @@ function TeacherReviewView({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
             <div className="p-3 bg-neutral-50 rounded-2xl text-center border border-neutral-100">
               <p className="text-lg font-black text-neutral-900">{totalStudents}</p>
-              <p className="text-[10px] uppercase font-bold text-neutral-400 font-mono">Enrolled</p>
+              <p className="text-xs uppercase font-bold text-neutral-400 font-mono">Enrolled</p>
             </div>
             <div className="p-3 bg-blue-50/60 rounded-2xl text-center border border-blue-100">
               <p className="text-lg font-black text-blue-700">{submittedCount}</p>
-              <p className="text-[10px] uppercase font-bold text-blue-500 font-mono">Submitted</p>
+              <p className="text-xs uppercase font-bold text-blue-500 font-mono">Submitted</p>
             </div>
             <div className="p-3 bg-amber-50/60 rounded-2xl text-center border border-amber-100">
               <p className="text-lg font-black text-amber-700">{pendingCount}</p>
-              <p className="text-[10px] uppercase font-bold text-amber-500 font-mono">Needs Grading</p>
+              <p className="text-xs uppercase font-bold text-amber-500 font-mono">Needs Grading</p>
             </div>
             <div className="p-3 bg-emerald-50/60 rounded-2xl text-center border border-emerald-100">
               <p className="text-lg font-black text-emerald-700">{gradedCount}</p>
-              <p className="text-[10px] uppercase font-bold text-emerald-600 font-mono">Graded</p>
+              <p className="text-xs uppercase font-bold text-emerald-600 font-mono">Graded</p>
             </div>
           </div>
         </div>
@@ -914,11 +914,11 @@ function TeacherReviewView({
                     <div>
                       <div className="flex items-center gap-2">
                         <h4 className="font-bold text-neutral-900 text-base">{student.name}</h4>
-                        <span className="text-[11px] font-mono text-neutral-400 bg-neutral-100 px-2 py-0.5 rounded-md">
+                        <span className="text-xs font-mono text-neutral-400 bg-neutral-100 px-2 py-0.5 rounded-md">
                           Roll: {student.studentId || 'N/A'}
                         </span>
                       </div>
-                      <p className="text-[11px] text-neutral-400 font-mono mt-0.5">
+                      <p className="text-xs text-neutral-400 font-mono mt-0.5">
                         {sub?.submittedAt
                           ? `Submitted: ${new Date(sub.submittedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`
                           : 'Not submitted yet'}
@@ -950,7 +950,7 @@ function TeacherReviewView({
                     {/* Student text answer */}
                     {sub.answerText && (
                       <div className="space-y-1">
-                        <span className="text-[11px] font-bold text-neutral-500 uppercase tracking-wider flex items-center gap-1.5">
+                        <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider flex items-center gap-1.5">
                           <MessageSquare className="w-3.5 h-3.5 text-primary" /> Student Written Response:
                         </span>
                         <div className="p-3 bg-white rounded-xl border border-neutral-200 text-xs sm:text-sm text-neutral-800 whitespace-pre-wrap leading-relaxed">
@@ -973,7 +973,7 @@ function TeacherReviewView({
                             <p className="text-xs font-bold text-neutral-900 truncate">
                               {sub.fileName || (isImage ? 'Student Photo' : 'Student PDF Document')}
                             </p>
-                            <p className="text-[10px] text-neutral-400 uppercase font-mono">
+                            <p className="text-xs text-neutral-400 uppercase font-mono">
                               {isImage ? 'Attached Photo' : 'Attached PDF'}
                             </p>
                           </div>
@@ -1456,7 +1456,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
                 <h1 className="text-xl font-black text-neutral-900">
                   {isStudent ? 'My Course Assignments' : 'Assignments & Marks'}
                 </h1>
-                <p className="text-xs text-neutral-500 font-medium mt-0.5">
+                <p className="text-xs text-neutral-500 font-semibold mt-0.5">
                   {isStudent
                     ? 'Select an enrolled subject to view assignments, submit your work, and see your marks'
                     : 'Select a subject to post new assignments, review student submissions, or grade'}
@@ -1477,7 +1477,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
             {loadingCourses ? (
               <div className="col-span-full py-16 flex flex-col items-center justify-center text-neutral-400 gap-2">
                 <Loader2 className="w-7 h-7 animate-spin text-primary" />
-                <p className="text-xs font-medium">Loading subjects...</p>
+                <p className="text-xs font-semibold">Loading subjects...</p>
               </div>
             ) : courseList.length === 0 ? (
               <div className="col-span-full py-16 text-center text-neutral-400 bg-white rounded-3xl border border-neutral-100 p-8 space-y-2">
@@ -1504,11 +1504,11 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-block px-2.5 py-0.5 rounded-lg bg-blue-50 text-blue-600 text-[10px] font-bold font-mono">
+                      <span className="inline-block px-2.5 py-0.5 rounded-lg bg-blue-50 text-blue-600 text-xs font-bold font-mono">
                         {c.code || 'COURSE'} · Sem {c.semester}
                       </span>
                       {c.sessionType && (
-                        <span className="text-[10px] uppercase font-bold text-neutral-400">
+                        <span className="text-xs uppercase font-bold text-neutral-400">
                           {c.sessionType}
                         </span>
                       )}
@@ -1631,14 +1631,14 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
               </button>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-black uppercase font-mono px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">
+                  <span className="text-xs font-black uppercase font-mono px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">
                     {course?.code || 'SUBJECT'} · Sem {course?.semester || '1'}
                   </span>
                   <h1 className="text-base font-black text-neutral-900 truncate">
                     {course?.name || courseName}
                   </h1>
                 </div>
-                <p className="text-xs text-neutral-400 font-medium mt-0.5">
+                <p className="text-xs text-neutral-400 font-semibold mt-0.5">
                   Student Assignment & Evaluation Panel
                 </p>
               </div>
@@ -1665,7 +1665,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
               </div>
               <div>
                 <p className="text-xl font-black text-neutral-900">{totalCount}</p>
-                <p className="text-[11px] font-medium text-neutral-400">Total Tasks</p>
+                <p className="text-xs font-semibold text-neutral-400">Total Tasks</p>
               </div>
             </div>
 
@@ -1675,7 +1675,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
               </div>
               <div>
                 <p className="text-xl font-black text-neutral-900">{pendingCount}</p>
-                <p className="text-[11px] font-medium text-neutral-400">Pending</p>
+                <p className="text-xs font-semibold text-neutral-400">Pending</p>
               </div>
             </div>
 
@@ -1685,7 +1685,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
               </div>
               <div>
                 <p className="text-xl font-black text-neutral-900">{submittedCount}</p>
-                <p className="text-[11px] font-medium text-neutral-400">Submitted</p>
+                <p className="text-xs font-semibold text-neutral-400">Submitted</p>
               </div>
             </div>
 
@@ -1697,7 +1697,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
                 <p className="text-xl font-black text-neutral-900">
                   {averageMark !== null ? `${averageMark}/10` : '—'}
                 </p>
-                <p className="text-[11px] font-medium text-neutral-400">Avg. Marks</p>
+                <p className="text-xs font-semibold text-neutral-400">Avg. Marks</p>
               </div>
             </div>
           </div>
@@ -1770,13 +1770,13 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
                             {a.title}
                           </h2>
                           <span className={cn(
-                            'text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full font-mono',
+                            'text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-full font-mono',
                             a.type === 'photo' ? 'bg-amber-100 text-amber-700' : a.type === 'pdf' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'
                           )}>
                             {a.type === 'photo' ? 'Photo' : a.type === 'pdf' ? 'PDF' : 'Text'}
                           </span>
                         </div>
-                        <p className="text-[11px] text-neutral-400 font-mono">
+                        <p className="text-xs text-neutral-400 font-mono">
                           Posted by {a.teacherName || 'Instructor'} · {a.createdAt?.toDate ? a.createdAt.toDate().toLocaleDateString('en-IN') : 'Recent'}
                         </p>
                       </div>
@@ -1827,7 +1827,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
                             <p className="text-xs font-bold text-neutral-900 truncate">
                               {a.fileName || (isPhoto ? 'Assignment Photo' : 'Assignment PDF Document')}
                             </p>
-                            <p className="text-[10px] text-neutral-400 font-mono">
+                            <p className="text-xs text-neutral-400 font-mono">
                               Teacher's Attached {isPhoto ? 'Photo' : 'PDF'}
                             </p>
                           </div>
@@ -1870,7 +1870,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
                     <div className="pt-3 border-t border-neutral-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-2 text-xs text-neutral-500">
                         {a.dueDate ? (
-                          <span className={cn('flex items-center gap-1.5 font-medium', overdue ? 'text-red-600 font-bold' : 'text-neutral-500')}>
+                          <span className={cn('flex items-center gap-1.5 font-semibold', overdue ? 'text-red-600 font-bold' : 'text-neutral-500')}>
                             <Calendar className="w-4 h-4 text-neutral-400" />
                             Due: {new Date(a.dueDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                           </span>
@@ -1951,7 +1951,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
             </div>
             <div className="min-w-0">
               <h1 className="text-base font-black text-neutral-900 leading-tight">Assignments</h1>
-              <p className="text-xs text-neutral-400 font-medium flex items-center gap-1 truncate">
+              <p className="text-xs text-neutral-400 font-semibold flex items-center gap-1 truncate">
                 <BookOpen className="w-3 h-3 shrink-0" />
                 {course?.name || courseName}
               </p>
@@ -1987,7 +1987,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
                 <tab.icon className="w-4 h-4" />
                 <span>{tab.label}</span>
                 {tab.badge && (
-                  <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700">
+                  <span className="text-xs font-black px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700">
                     {tab.badge}
                   </span>
                 )}
@@ -2060,7 +2060,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <p className="text-[10px] uppercase font-bold text-neutral-400 tracking-widest">Date</p>
+                      <p className="text-xs uppercase font-bold text-neutral-400 tracking-widest">Date</p>
                       <input
                         type="date"
                         value={form.dueDate ? form.dueDate.split('T')[0] : ''}
@@ -2072,7 +2072,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
                       />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-[10px] uppercase font-bold text-neutral-400 tracking-widest">Time</p>
+                      <p className="text-xs uppercase font-bold text-neutral-400 tracking-widest">Time</p>
                       <input
                         type="time"
                         value={form.dueDate ? form.dueDate.split('T')[1]?.slice(0, 5) || '23:59' : '23:59'}
@@ -2302,14 +2302,14 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
 
                           <div className="flex items-center gap-3 mt-2 flex-wrap">
                             <span className={cn(
-                              'text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full font-mono',
+                              'text-xs font-bold uppercase tracking-widest px-2 py-0.5 rounded-full font-mono',
                               isPhoto ? 'bg-amber-50 text-amber-600' : a.type === 'pdf' ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-600',
                             )}>
                               {isPhoto ? 'Photo' : a.type === 'pdf' ? 'PDF' : 'Text'}
                             </span>
                             {a.dueDate && (
                               <span className={cn(
-                                'text-xs font-medium flex items-center gap-1',
+                                'text-xs font-semibold flex items-center gap-1',
                                 isOverdue(a.dueDate) ? 'text-red-500 font-bold' : 'text-neutral-400',
                               )}>
                                 <Clock className="w-3 h-3" />
@@ -2414,7 +2414,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
                 </div>
                 <div>
                   <p className="text-2xl font-black text-neutral-900">{card.value}</p>
-                  <p className="text-xs text-neutral-400 font-medium">{card.label}</p>
+                  <p className="text-xs text-neutral-400 font-semibold">{card.label}</p>
                 </div>
               </div>
             ))}
@@ -2425,7 +2425,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
             <div className="px-6 py-4 border-b border-neutral-100 flex items-center gap-2 flex-wrap">
               <BarChart3 className="w-4 h-4 text-primary shrink-0" />
               <h2 className="text-sm font-black text-neutral-900">Assignment Marks Matrix — All Students</h2>
-              <span className="ml-auto text-xs text-neutral-400 font-medium">
+              <span className="ml-auto text-xs text-neutral-400 font-semibold">
                 Click any cell to edit mark (0–10) or review submission
               </span>
             </div>
@@ -2455,7 +2455,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
                           className="border-r border-neutral-200 p-3 font-semibold text-neutral-600 text-center min-w-[110px]"
                           title={a.title}
                         >
-                          <span className="block max-w-[108px] truncate text-[11px]">A{i + 1}: {a.title}</span>
+                          <span className="block max-w-[108px] truncate text-xs">A{i + 1}: {a.title}</span>
                         </th>
                       ))}
                       <th className="border-r border-neutral-800 p-3 font-black text-primary text-center bg-primary/5 min-w-[90px]">
@@ -2470,10 +2470,10 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
 
                       return (
                         <tr key={student.uid} className="border-b border-neutral-100 hover:bg-neutral-50/60 transition-colors">
-                          <td className="border-r border-neutral-200 p-3 text-center text-[10px] text-neutral-400 bg-neutral-50">
+                          <td className="border-r border-neutral-200 p-3 text-center text-xs text-neutral-400 bg-neutral-50">
                             {idx + 1}
                           </td>
-                          <td className="border-r border-neutral-200 p-3 font-mono text-neutral-600 text-[10px] sm:text-xs">
+                          <td className="border-r border-neutral-200 p-3 font-mono text-neutral-600 text-xs sm:text-xs">
                             {student.studentId || <span className="text-neutral-300">N/A</span>}
                           </td>
                           <td className="border-r border-neutral-200 p-3 font-semibold text-neutral-900">
@@ -2550,7 +2550,7 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
                           })}
 
                           <td className="border-r border-neutral-800 p-3 text-center font-black text-primary bg-primary/5 text-xs sm:text-sm">
-                            {avgScore !== null ? avgScore : <span className="text-neutral-300 font-normal">—</span>}
+                            {avgScore !== null ? avgScore : <span className="text-neutral-300 font-semibold">—</span>}
                           </td>
                         </tr>
                       );
@@ -2562,16 +2562,16 @@ export default function AssignmentPage({ profile }: AssignmentPageProps) {
 
             {/* Legend */}
             {students.length > 0 && (
-              <div className="px-6 py-3 border-t border-neutral-100 bg-neutral-50 flex flex-wrap gap-x-5 gap-y-1.5 text-[11px] text-neutral-500">
-                <span className="flex items-center gap-1.5 font-medium">
+              <div className="px-6 py-3 border-t border-neutral-100 bg-neutral-50 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-neutral-500">
+                <span className="flex items-center gap-1.5 font-semibold">
                   <span className="inline-block w-3 h-3 rounded-sm bg-emerald-100 border border-emerald-300" />
                   Graded (green text)
                 </span>
-                <span className="flex items-center gap-1.5 font-medium">
+                <span className="flex items-center gap-1.5 font-semibold">
                   <span className="inline-block w-3 h-3 rounded-full bg-amber-100 border border-amber-300" />
                   Submitted, not graded (amber)
                 </span>
-                <span className="flex items-center gap-1.5 font-medium">
+                <span className="flex items-center gap-1.5 font-semibold">
                   <span className="text-neutral-300 font-bold mr-0.5">—</span>
                   Not submitted
                 </span>

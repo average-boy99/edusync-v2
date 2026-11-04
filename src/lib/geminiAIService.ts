@@ -342,7 +342,7 @@ export async function callGemini(
         try {
           const aiFallback = new GoogleGenAI({ apiKey });
           const fbResponse = await aiFallback.models.generateContent({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.5-flash',
             contents,
           });
           if (fbResponse.text) return fbResponse.text;
@@ -463,6 +463,7 @@ export interface AnswerSolutionResult {
   syllabusReference: string;
   languageUsed: LanguageMode;
   rawText?: string;
+  _offlineHint?: string; // shown when AI runs in offline fallback mode
 }
 
 export async function solveAcademicQuestion(params: {
@@ -657,6 +658,7 @@ export interface PaperQuestionSolution {
   syllabusTopic: string;
   frequencyNotice: string;
   languageUsed: LanguageMode;
+  _offlineHint?: string; // shown when AI runs in offline fallback mode
 }
 
 export async function solveQuestionPaperItem(params: {
@@ -1451,6 +1453,9 @@ function getOfflineFallbackAnswer(
       ? `IKGPTU ${marks}-Mark Strategy: 2 marks definition ke, 2 marks derivation ke, aur 1 mark diagram ke milte hain. Heading bana ke likhein!`
       : `IKGPTU ${marks}-Mark Strategy: Allocate roughly 20% to definitions, 60% to derivation, and 20% to diagrams. Keep headings structured.`,
     syllabusReference: `Core Unit of ${subject} (Standard IKGPTU curriculum)`,
+    _offlineHint: isHinglish
+      ? '⚡ AI limited mode me hai. Settings ⚙️ me free Gemini API key add karein: https://aistudio.google.com/app/apikey'
+      : '⚡ AI offline mode. Add your free Gemini API key in Settings ⚙️: https://aistudio.google.com/app/apikey',
     languageUsed: language,
   };
 }
@@ -1509,6 +1514,9 @@ function getOfflineFallbackPaperSolution(
     ],
     syllabusTopic: `Unit 2 / Unit 3 (${subjectName})`,
     frequencyNotice: isHinglish ? 'Yeh question pichle 3 saalo me multiple baar repeat hua hai.' : 'High yield question appearing across past university papers.',
+    _offlineHint: isHinglish
+      ? '⚡ AI limited mode me hai. Settings ⚙️ me free Gemini API key add karein: https://aistudio.google.com/app/apikey'
+      : '⚡ AI offline mode. Add your free Gemini API key in Settings ⚙️: https://aistudio.google.com/app/apikey',
     languageUsed: language,
   };
 }
@@ -2186,6 +2194,7 @@ export interface CopilotSmartResult {
   vivaQuestions?: { question: string; answer: string }[];
   languageUsed: LanguageMode;
   rawText?: string;
+  _offlineHint?: string; // shown when AI runs in offline fallback mode
 }
 
 export interface PaperStudyPlanDay {
@@ -2607,18 +2616,21 @@ Guidelines:
     const response = await callGemini(conversationHistory, userUid, systemPrompt, 'gemini-2.5-flash');
     return response.trim();
   } catch (e) {
-    // Intelligent local conversational fallback
+    // Intelligent local conversational fallback with API key hint
     const lastUserMsg = messages[messages.length - 1]?.content.toLowerCase() || '';
+    const apiKeyHint = isH
+      ? `\n\n---\n⚡ **AI abhi limited mode me hai** — Gemini API quota ya key issue hai. Personalized detailed answers ke liye apni **free Gemini API key add karein** → Settings ⚙️ → API Keys. Free key yahan milegi 👉 https://aistudio.google.com/app/apikey`
+      : `\n\n---\n⚡ **AI is in offline mode** — Gemini API quota or key issue detected. For personalized detailed answers, **add your free Gemini API key** → Settings ⚙️ → API Keys. Get a free key at 👉 https://aistudio.google.com/app/apikey`;
     if (isH) {
       if (lastUserMsg.includes('formula') || lastUserMsg.includes('equation')) {
-        return `Is topic ka governing formula standard conservation laws aur boundary conditions par depend karta hai. Make sure aap har variable ki SI units check karein aur formula box me likhein.`;
+        return `Is topic ka governing formula standard conservation laws aur boundary conditions par depend karta hai. Make sure aap har variable ki SI units check karein aur formula box me likhein.${apiKeyHint}`;
       }
       if (lastUserMsg.includes('step') || lastUserMsg.includes('galti') || lastUserMsg.includes('samajh nahi')) {
-        return `Step-by-step working me sabse pehle "Given" values note karein, fir standard substitution karein. Agar koi specific step clear nahi hai toh numerical values bataiye, mai dubara explain karunga!`;
+        return `Step-by-step working me sabse pehle "Given" values note karein, fir standard substitution karein. Agar koi specific step clear nahi hai toh numerical values bataiye, mai dubara explain karunga!${apiKeyHint}`;
       }
-      return `Mai aapka academic tutor hu! "${currentTopic || subject}" me jo bhi step ya derivation clear nahi hai, aap freely pooch sakte hain.`;
+      return `Mai aapka academic tutor hu! "${currentTopic || subject}" me jo bhi step ya derivation clear nahi hai, aap freely pooch sakte hain.${apiKeyHint}`;
     } else {
-      return `I am your Academic Copilot! If any mathematical step or variable in "${currentTopic || subject}" is unclear, please mention the step number and I will guide you through it.`;
+      return `I am your Academic Copilot! If any mathematical step or variable in "${currentTopic || subject}" is unclear, please mention the step number and I will guide you through it.${apiKeyHint}`;
     }
   }
 }
@@ -2873,6 +2885,9 @@ export function getOfflineCopilotFallback(
       isH ? 'Har variable ki physical unit note karein' : 'Verify SI units for every variable',
       isH ? 'Final answer ko hamesha box karein' : 'Always enclose final verified answer in a box',
     ],
+    _offlineHint: isH
+      ? '⚡ AI limited mode me hai. Better personalized answers ke liye Settings ⚙️ me apni free Gemini API key add karein: https://aistudio.google.com/app/apikey'
+      : '⚡ AI is in offline mode. Add your free Gemini API key in Settings ⚙️ for personalized answers: https://aistudio.google.com/app/apikey',
     languageUsed: language,
   };
 }

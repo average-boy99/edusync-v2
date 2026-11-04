@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+﻿import { useState, useMemo, useEffect } from 'react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import {
@@ -178,7 +178,7 @@ export default function ImportMappingModal({
                             }`}
                         >
                           {/* Row number — always visible, never blank */}
-                          <td className="px-3 py-2.5 font-mono text-neutral-400 text-[10px] w-8 text-right shrink-0 select-none">
+                          <td className="px-3 py-2.5 font-mono text-neutral-400 text-xs w-8 text-right shrink-0 select-none">
                             {ri + 1}
                           </td>
 
@@ -198,11 +198,11 @@ export default function ImportMappingModal({
                           {/* Action badge */}
                           <td className="px-3 py-2.5 shrink-0 w-24 text-right">
                             {isCurrent ? (
-                              <span className="text-[10px] font-bold text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full">
+                              <span className="text-xs font-bold text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full">
                                 ✓ Current
                               </span>
                             ) : (
-                              <span className="text-[10px] text-white font-bold bg-emerald-500
+                              <span className="text-xs text-white font-bold bg-emerald-500
                                                px-2 py-0.5 rounded-full opacity-0 group-hover:opacity-100
                                                transition-opacity whitespace-nowrap">
                                 Select →
@@ -215,7 +215,7 @@ export default function ImportMappingModal({
                   </tbody>
                 </table>
               </div>
-              <p className="text-[11px] text-neutral-400 px-4 py-2 bg-neutral-50 border-t border-neutral-200">
+              <p className="text-xs text-neutral-400 px-4 py-2 bg-neutral-50 border-t border-neutral-200">
                 Showing first {previewRows.length} rows · highlighted row is currently selected
               </p>
             </div>
@@ -247,7 +247,7 @@ export default function ImportMappingModal({
           <div className="grid gap-4 px-1 mb-1"
                style={{ gridTemplateColumns: '2fr 28px 2.5fr 80px 130px' }}>
             {['Your Column', '', 'Standard Field', 'Conf.', 'Source'].map((h, i) => (
-              <span key={i} className="text-[11px] font-bold uppercase tracking-widest text-neutral-400 text-center first:text-left">
+              <span key={i} className="text-xs font-bold uppercase tracking-widest text-neutral-400 text-center first:text-left">
                 {h}
               </span>
             ))}

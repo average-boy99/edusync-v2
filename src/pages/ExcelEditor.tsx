@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback, useEffect, memo } from "react";
+﻿import React, { useState, useRef, useCallback, useEffect, memo } from "react";
 import * as XLSX from "xlsx";
 import { collection, query, where, getDocs, onSnapshot, documentId } from "firebase/firestore";
 import { db } from "../lib/firebase";
@@ -137,7 +137,7 @@ function ImportModal({onClose,onInsert,profile}:ICP){
               <Tog f="total" l="Total Internal Marks"/>
             </div>
           </div>
-          <p className="text-[11px] text-neutral-500">Data will be inserted starting from your currently selected cell ({CL(0)}{1}).</p>
+          <p className="text-xs text-neutral-500">Data will be inserted starting from your currently selected cell ({CL(0)}{1}).</p>
         </div>
         <div className="flex gap-2 p-4 border-t border-white/10">
           <button onClick={onClose} className="flex-1 h-9 rounded-xl border border-white/10 text-neutral-300 text-sm hover:bg-white/5">Cancel</button>
@@ -318,7 +318,7 @@ export default function ExcelEditor({profile}:{profile:UserProfile|null}){
         </select>
         <div className="w-px h-6 bg-white/20 mx-1"/>
         <label title="Text Color" className="flex items-center gap-0.5 cursor-pointer"><span className="text-xs text-neutral-300 font-bold w-4">A</span><input type="color" className="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" value={sStyle.color??"#ffffff"} onChange={e=>togStyle("color",e.target.value)}/></label>
-        <label title="Fill Color" className="flex items-center gap-0.5 cursor-pointer"><span className="text-[9px] font-bold bg-yellow-400 text-yellow-900 px-1 rounded">BG</span><input type="color" className="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" value={sStyle.bg??"#1e1e2e"} onChange={e=>togStyle("bg",e.target.value)}/></label>
+        <label title="Fill Color" className="flex items-center gap-0.5 cursor-pointer"><span className="text-xs font-bold bg-yellow-400 text-yellow-900 px-1 rounded">BG</span><input type="color" className="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" value={sStyle.bg??"#1e1e2e"} onChange={e=>togStyle("bg",e.target.value)}/></label>
         <div className="w-px h-6 bg-white/20 mx-1"/>
         <TB icon={AlignLeft} label="Left" active={!sStyle.align||sStyle.align==="left"} onClick={()=>togStyle("align","left")}/>
         <TB icon={AlignCenter} label="Center" active={sStyle.align==="center"} onClick={()=>togStyle("align","center")}/>
@@ -348,7 +348,7 @@ export default function ExcelEditor({profile}:{profile:UserProfile|null}){
         {!editing&&raw(sel.r1,sel.c1).startsWith("=")&&<span className="text-xs text-green-400 font-mono shrink-0">{disp(sel.r1,sel.c1)}</span>}
       </div>
       {/* Hints */}
-      <div className="px-3 py-0.5 bg-[#1a1a28] border-b border-white/5 text-[10px] text-neutral-600 font-mono">
+      <div className="px-3 py-0.5 bg-[#1a1a28] border-b border-white/5 text-xs text-neutral-600 font-mono">
         =SUM(A1:B5) | =AVERAGE(A1:A10) | =MAX(A1:A10) | =MIN(A1:A10) | =COUNT(A1:A10) | =A1+B1 | =A1*2 &nbsp;•&nbsp; Merge: select range then click Merge
       </div>
       {/* Grid */}
@@ -422,7 +422,7 @@ export default function ExcelEditor({profile}:{profile:UserProfile|null}){
                 {s.name}
               </button>
             )}
-            {sheets.length>1&&<button className="absolute right-0 top-0 hidden group-hover:flex items-center justify-center w-4 h-4 rounded-full bg-red-500 text-white text-[9px] translate-x-1 -translate-y-1 z-10" onClick={()=>delSheet(s.id)}>x</button>}
+            {sheets.length>1&&<button className="absolute right-0 top-0 hidden group-hover:flex items-center justify-center w-4 h-4 rounded-full bg-red-500 text-white text-xs translate-x-1 -translate-y-1 z-10" onClick={()=>delSheet(s.id)}>x</button>}
           </div>
         ))}
         <button onClick={addSheet} className="flex items-center justify-center w-7 h-7 ml-1 rounded text-neutral-400 hover:text-white hover:bg-white/10"><Plus className="w-4 h-4"/></button>

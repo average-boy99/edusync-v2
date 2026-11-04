@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { UserProfile, InternalGrade, Course } from '../types';
 import { db } from '../lib/firebase';
 import { collection, query, where, onSnapshot, getDocs, doc, setDoc } from 'firebase/firestore';
@@ -173,7 +173,7 @@ export default function Exams({ profile }: ExamsProps) {
       {isTeacher && profile?.suspended && (
         <div className="flex items-center gap-3 px-5 py-3 bg-orange-500 text-white rounded-2xl shadow-sm">
           <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>
-          <p className="text-sm font-bold">Account suspended by HOD — <span className="font-normal">View-only mode. Batch attendance is disabled.</span></p>
+          <p className="text-sm font-bold">Account suspended by HOD — <span className="font-semibold">View-only mode. Batch attendance is disabled.</span></p>
         </div>
       )}
       <header className="flex flex-col gap-4 md:flex-row md:items-center justify-between">
@@ -266,7 +266,7 @@ export default function Exams({ profile }: ExamsProps) {
                 <h4 className="font-semibold text-sm text-neutral-700">Target Date Range</h4>
                 <div className="space-y-3">
                   <div className="space-y-1">
-                    <label className="text-xs text-neutral-500 font-medium">Start Date</label>
+                    <label className="text-xs text-neutral-500 font-semibold">Start Date</label>
                     <Input 
                       type="date" 
                       value={startDate} 
@@ -275,7 +275,7 @@ export default function Exams({ profile }: ExamsProps) {
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-xs text-neutral-500 font-medium">End Date (Inclusive)</label>
+                    <label className="text-xs text-neutral-500 font-semibold">End Date (Inclusive)</label>
                     <Input 
                       type="date" 
                       value={endDate}
@@ -358,7 +358,7 @@ export default function Exams({ profile }: ExamsProps) {
                           {card.icon}
                         </div>
                         {/* Term badge below icon */}
-                        <Badge className={`${card.badge} border-none text-[10px] font-bold px-2.5 py-0.5 rounded-full`}>
+                        <Badge className={`${card.badge} border-none text-xs font-bold px-2.5 py-0.5 rounded-full`}>
                           {card.label}
                         </Badge>
                         {/* Title */}
@@ -367,7 +367,7 @@ export default function Exams({ profile }: ExamsProps) {
                         <div className="w-full bg-neutral-50 rounded-xl py-3 px-4">
                           <h4 className={`text-3xl font-black ${card.scoreColor} tracking-tight`}>
                             {card.score}
-                            <span className="text-sm text-neutral-400 font-medium ml-0.5">/{maxMST}</span>
+                            <span className="text-sm text-neutral-400 font-semibold ml-0.5">/{maxMST}</span>
                           </h4>
                         </div>
                       </CardContent>
@@ -378,12 +378,12 @@ export default function Exams({ profile }: ExamsProps) {
                 {/* Combined MST Average — single row */}
                 <div className="flex items-center justify-between px-4 py-3 bg-white rounded-2xl shadow-sm border border-neutral-100">
                   <div>
-                    <p className="text-[10px] font-black text-neutral-500 uppercase tracking-widest font-mono">Combined MST Average</p>
-                    <p className="text-[10px] text-neutral-400 mt-0.5">Average of MST 1 + MST 2</p>
+                    <p className="text-xs font-black text-neutral-500 uppercase tracking-widest font-mono">Combined MST Average</p>
+                    <p className="text-xs text-neutral-400 mt-0.5">Average of MST 1 + MST 2</p>
                   </div>
                   <div className="flex items-baseline gap-0.5">
                     <span className="text-lg font-black text-neutral-800">{combinedAvg}</span>
-                    <span className="text-xs text-neutral-400 font-medium"> /{maxMST}</span>
+                    <span className="text-xs text-neutral-400 font-semibold"> /{maxMST}</span>
                   </div>
                 </div>
               </>

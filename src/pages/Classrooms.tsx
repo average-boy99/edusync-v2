@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+﻿import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { enforceRateLimit, RATE_LIMITS } from '../lib/rateLimiter';
 import { lazy, Suspense } from 'react';
@@ -60,11 +60,11 @@ function RollRow({ name, score, rollNo, phone }: { name: string; score: number; 
     <div className="flex items-center justify-between px-3 py-2.5 bg-white rounded-xl border border-neutral-100 shadow-sm gap-3">
       {/* Left: name + roll + score */}
       <div className="min-w-0">
-        <span className="text-sm font-medium text-neutral-700 truncate block">{name}</span>
+        <span className="text-sm font-semibold text-neutral-700 truncate block">{name}</span>
         <div className="flex items-center gap-2 mt-0.5">
-          <span className="text-[10px] text-neutral-400">Roll: <span className="font-mono font-semibold text-neutral-600">{rollNo}</span></span>
-          <span className="text-[10px] text-neutral-300">·</span>
-          <span className="text-[10px] text-neutral-400">Score: {score}</span>
+          <span className="text-xs text-neutral-400">Roll: <span className="font-mono font-semibold text-neutral-600">{rollNo}</span></span>
+          <span className="text-xs text-neutral-300">·</span>
+          <span className="text-xs text-neutral-400">Score: {score}</span>
         </div>
       </div>
       {/* Right: copyable phone number */}
@@ -1533,7 +1533,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
       {isTeacher && profile?.suspended && (
         <div className="sticky top-0 z-[100] flex items-center gap-3 px-5 py-3 bg-orange-500 text-white shadow-lg">
           <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>
-          <p className="text-sm font-bold flex-1">Your account has been temporarily suspended by HOD — <span className="font-normal">View-only mode. You cannot create, edit, or delete anything.</span></p>
+          <p className="text-sm font-bold flex-1">Your account has been temporarily suspended by HOD — <span className="font-semibold">View-only mode. You cannot create, edit, or delete anything.</span></p>
         </div>
       )}
       {selectedCourse && isStudentListModalOpen ? (
@@ -1552,7 +1552,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
               </Button>
               <div className="min-w-0">
                 <h2 className="text-lg md:text-2xl font-bold tracking-tight truncate">{selectedCourse.name}</h2>
-                <p className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest truncate">{selectedCourse.code} • Semester {selectedCourse.semester}</p>
+                <p className="text-xs font-mono text-neutral-400 uppercase tracking-widest truncate">{selectedCourse.code} • Semester {selectedCourse.semester}</p>
               </div>
             </div>
             <div className="flex items-center gap-2 ml-10 md:ml-0 flex-wrap">
@@ -1561,7 +1561,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="rounded-xl border-neutral-200 font-bold text-[10px] uppercase tracking-widest h-8 md:h-10 px-3 md:px-4"
+                    className="rounded-xl border-neutral-200 font-bold text-xs uppercase tracking-widest h-8 md:h-10 px-3 md:px-4"
                     onClick={() => {
                       setIsEnrollModalOpen(true);
                     }}
@@ -1571,7 +1571,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="rounded-xl border-neutral-200 font-bold text-[10px] uppercase tracking-widest h-8 md:h-10 px-3 md:px-4"
+                    className="rounded-xl border-neutral-200 font-bold text-xs uppercase tracking-widest h-8 md:h-10 px-3 md:px-4"
                     onClick={() => {
                       setEditCourse({
                         name: selectedCourse.name,
@@ -1590,7 +1590,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="rounded-xl border-destructive/20 text-destructive hover:bg-destructive/5 font-bold text-[10px] uppercase tracking-widest h-8 md:h-10 px-3 md:px-4"
+                    className="rounded-xl border-destructive/20 text-destructive hover:bg-destructive/5 font-bold text-xs uppercase tracking-widest h-8 md:h-10 px-3 md:px-4"
                     onClick={() => setIsDeleteModalOpen(true)}
                   >
                     <X className="w-3.5 h-3.5 mr-1.5" /> Delete
@@ -1615,17 +1615,17 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                 {/* Stats Row */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   <div className="bg-white p-8 rounded-[32px] shadow-sm border border-neutral-50">
-                    <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest font-mono mb-2">Enrollment</p>
+                    <p className="text-xs font-bold text-neutral-400 uppercase tracking-widest font-mono mb-2">Enrollment</p>
                     <h3 className="text-4xl font-bold tracking-tighter">{enrolledStudents.length}</h3>
                     <p className="text-xs text-neutral-500 mt-1 font-serif italic">Active students in this classroom</p>
                   </div>
                   <div className="bg-white p-8 rounded-[32px] shadow-sm border border-neutral-50">
-                    <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest font-mono mb-2">Resources</p>
+                    <p className="text-xs font-bold text-neutral-400 uppercase tracking-widest font-mono mb-2">Resources</p>
                     <h3 className="text-4xl font-bold tracking-tighter">{assignments.length}</h3>
                     <p className="text-xs text-neutral-500 mt-1 font-serif italic">Total materials posted</p>
                   </div>
                   <div className="bg-white p-8 rounded-[32px] shadow-sm border border-neutral-50">
-                    <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest font-mono mb-2">Attendance</p>
+                    <p className="text-xs font-bold text-neutral-400 uppercase tracking-widest font-mono mb-2">Attendance</p>
                     <h3 className="text-4xl font-bold tracking-tighter">{reportData?.avgAttendance || 0}%</h3>
                     <p className="text-xs text-neutral-500 mt-1 font-serif italic">Class average engagement</p>
                   </div>
@@ -1653,7 +1653,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                             "p-5 rounded-3xl shadow-sm border border-neutral-100 text-center transition-all",
                             item.highlight ? "bg-primary text-white col-span-2 sm:col-span-1" : "bg-white"
                           )}>
-                            <p className={cn("text-[10px] uppercase font-bold mb-1 tracking-widest font-mono truncate", item.highlight ? "text-white/70" : "text-neutral-400")}>
+                            <p className={cn("text-xs uppercase font-bold mb-1 tracking-widest font-mono truncate", item.highlight ? "text-white/70" : "text-neutral-400")}>
                               {item.label}
                             </p>
                             <p className="text-2xl sm:text-3xl font-bold tracking-tighter">
@@ -1672,14 +1672,14 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                     <div className="flex items-center justify-between">
                       <h3 className="text-xl font-bold tracking-tight">Student Directory</h3>
                       <div className="flex items-center gap-3">
-                        <Badge variant="outline" className="rounded-full font-mono text-[10px] uppercase tracking-widest px-3">
+                        <Badge variant="outline" className="rounded-full font-mono text-xs uppercase tracking-widest px-3">
                           {enrolledStudents.length} Total
                         </Badge>
                         {isTeacher && (
                           <Button
                             size="sm"
                             variant="ghost"
-                            className="text-[10px] font-bold uppercase tracking-widest font-mono"
+                            className="text-xs font-bold uppercase tracking-widest font-mono"
                             onClick={() => setIsEnrollModalOpen(true)}
                           >
                             <Plus className="w-3 h-3 mr-1" /> Enroll
@@ -1715,7 +1715,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                   <div className="flex items-center gap-2">
                                     <p className="font-bold text-neutral-900">{student.name}</p>
                                     {rs && (
-                                      <span className={cn('inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold', rs.iconBg)}>
+                                      <span className={cn('inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold', rs.iconBg)}>
                                         {rs.icon} {rs.label}
                                       </span>
                                     )}
@@ -1740,7 +1740,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                   <section id="class-resources-section" className="space-y-6">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xl font-bold tracking-tight">Class Resources</h3>
-                      <Button variant="ghost" size="sm" className="text-[10px] font-bold uppercase tracking-widest font-mono">View All</Button>
+                      <Button variant="ghost" size="sm" className="text-xs font-bold uppercase tracking-widest font-mono">View All</Button>
                     </div>
                     <div className="grid grid-cols-1 gap-4">
                       {assignments.map((assignment) => {
@@ -1766,7 +1766,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                               {/* Deadline badge */}
                               {(assignment as any).dueDate && (
                                 <span className={cn(
-                                  "text-[10px] font-bold px-2 py-0.5 rounded-full",
+                                  "text-xs font-bold px-2 py-0.5 rounded-full",
                                   new Date((assignment as any).dueDate) < new Date()
                                     ? "bg-red-100 text-red-700"
                                     : "bg-amber-100 text-amber-700"
@@ -1779,7 +1779,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                 <Button
                                   variant="outline"
                                   size="sm"
-                                  className="rounded-xl border-neutral-100 hover:bg-neutral-50 font-bold text-[10px] uppercase tracking-widest h-8 md:h-10 px-3 md:px-4"
+                                  className="rounded-xl border-neutral-100 hover:bg-neutral-50 font-bold text-xs uppercase tracking-widest h-8 md:h-10 px-3 md:px-4"
                                   onClick={() => {
                                     setSelectedAssignment(assignment);
                                     if (assignment.type === 'pdf' && assignment.fileUrl) {
@@ -1796,7 +1796,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                   <Button
                                     variant="outline"
                                     size="sm"
-                                    className="rounded-xl border-neutral-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 font-bold text-[10px] uppercase tracking-widest h-8 md:h-10 px-3 md:px-4 gap-1.5"
+                                    className="rounded-xl border-neutral-100 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 font-bold text-xs uppercase tracking-widest h-8 md:h-10 px-3 md:px-4 gap-1.5"
                                     onClick={() => downloadFile(assignment.fileUrl, (assignment as any).fileName || `${assignment.title}.pdf`)}
                                   >
                                     <Download className="w-3.5 h-3.5" /> Download
@@ -1806,7 +1806,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                   <Button
                                     variant="default"
                                     size="sm"
-                                    className="rounded-xl h-8 md:h-10 px-3 md:px-4 font-bold text-[10px] uppercase tracking-widest"
+                                    className="rounded-xl h-8 md:h-10 px-3 md:px-4 font-bold text-xs uppercase tracking-widest"
                                     onClick={() => {
                                       setSelectedAssignment(assignment);
                                       setIsTeacherSubmissionsModalOpen(true);
@@ -1817,11 +1817,11 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                 ) : (
                                   mySub ? (
                                     <div className="flex flex-col items-end gap-1">
-                                      <Badge className="bg-emerald-50 text-emerald-700 border-none uppercase font-bold text-[10px] tracking-widest px-4 h-10 rounded-xl flex items-center justify-center">
+                                      <Badge className="bg-emerald-50 text-emerald-700 border-none uppercase font-bold text-xs tracking-widest px-4 h-10 rounded-xl flex items-center justify-center">
                                         {mySub.status === 'graded' ? `Score: ${mySub.marks}` : 'Submitted'}
                                       </Badge>
                                       {mySub.feedback && (
-                                        <p className="text-[10px] text-neutral-500 max-w-[200px] truncate" title={mySub.feedback}>
+                                        <p className="text-xs text-neutral-500 max-w-[200px] truncate" title={mySub.feedback}>
                                           <span className="font-bold">Note:</span> {mySub.feedback}
                                         </p>
                                       )}
@@ -1830,7 +1830,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                     <Button
                                       variant="default"
                                       size="sm"
-                                      className="rounded-xl h-10 font-bold text-[10px] uppercase tracking-widest bg-emerald-600 hover:bg-emerald-700"
+                                      className="rounded-xl h-10 font-bold text-xs uppercase tracking-widest bg-emerald-600 hover:bg-emerald-700"
                                       onClick={() => {
                                         setSelectedAssignment(assignment);
                                         setIsSubmitModalOpen(true);
@@ -1878,7 +1878,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                       })}
                       {assignments.length === 0 && (
                         <div className="py-20 text-center bg-white rounded-[32px] border border-dashed border-neutral-200">
-                          <p className="text-neutral-400 font-medium">No resources posted yet</p>
+                          <p className="text-neutral-400 font-semibold">No resources posted yet</p>
                         </div>
                       )}
                     </div>
@@ -1893,7 +1893,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
               {isTeacher ? (
                 <>
                   <Button
-                    className="rounded-xl md:rounded-2xl h-11 md:h-14 px-4 md:px-8 bg-white text-neutral-900 hover:bg-neutral-100 font-bold text-[10px] md:text-xs uppercase tracking-widest gap-2 md:gap-3 whitespace-nowrap"
+                    className="rounded-xl md:rounded-2xl h-11 md:h-14 px-4 md:px-8 bg-white text-neutral-900 hover:bg-neutral-100 font-bold text-xs md:text-xs uppercase tracking-widest gap-2 md:gap-3 whitespace-nowrap"
                     onClick={() => setIsAttendanceModalOpen(true)}
                   >
                     <CalendarCheck className="w-5 h-5" />
@@ -1901,7 +1901,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                   </Button>
                   <Button
                     variant="ghost"
-                    className="rounded-xl md:rounded-2xl h-11 md:h-14 px-4 md:px-8 text-white hover:bg-white/10 font-bold text-[10px] md:text-xs uppercase tracking-widest gap-2 md:gap-3 whitespace-nowrap"
+                    className="rounded-xl md:rounded-2xl h-11 md:h-14 px-4 md:px-8 text-white hover:bg-white/10 font-bold text-xs md:text-xs uppercase tracking-widest gap-2 md:gap-3 whitespace-nowrap"
                     onClick={() => setIsAssignmentModalOpen(true)}
                   >
                     <Plus className="w-5 h-5" />
@@ -1909,7 +1909,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                   </Button>
                   <Button
                     variant="ghost"
-                    className="rounded-xl md:rounded-2xl h-11 md:h-14 px-4 md:px-8 text-white hover:bg-white/10 font-bold text-[10px] md:text-xs uppercase tracking-widest gap-2 md:gap-3 whitespace-nowrap"
+                    className="rounded-xl md:rounded-2xl h-11 md:h-14 px-4 md:px-8 text-white hover:bg-white/10 font-bold text-xs md:text-xs uppercase tracking-widest gap-2 md:gap-3 whitespace-nowrap"
                     onClick={() => generateClassReport()}
                   >
                     <TrendingUp className="w-5 h-5" />
@@ -1917,7 +1917,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                   </Button>
                   <Button
                     variant="ghost"
-                    className="rounded-xl md:rounded-2xl h-11 md:h-14 px-4 md:px-8 text-white hover:bg-white/10 font-bold text-[10px] md:text-xs uppercase tracking-widest gap-2 md:gap-3 whitespace-nowrap"
+                    className="rounded-xl md:rounded-2xl h-11 md:h-14 px-4 md:px-8 text-white hover:bg-white/10 font-bold text-xs md:text-xs uppercase tracking-widest gap-2 md:gap-3 whitespace-nowrap"
                     onClick={async () => {
                       if (!reportData) await generateClassReport(undefined, true);
                       setIsSpreadsheetModalOpen(true);
@@ -1957,7 +1957,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                         <FileText className="w-5 h-5" />
                         Assignments
                         {pending.length > 0 && (
-                          <span className="bg-white text-orange-600 rounded-full w-5 h-5 flex items-center justify-center text-[10px] font-black">
+                          <span className="bg-white text-orange-600 rounded-full w-5 h-5 flex items-center justify-center text-xs font-black">
                             {pending.length}
                           </span>
                         )}
@@ -1984,7 +1984,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
               </DialogHeader>
               <div className="space-y-5 py-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Assignment Title</label>
+                  <label className="text-sm font-semibold">Assignment Title</label>
                   <Input
                     placeholder="e.g. Mid-term Research Paper"
                     value={assignmentForm.title}
@@ -1993,7 +1993,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Description / Question</label>
+                  <label className="text-sm font-semibold">Description / Question</label>
                   <textarea
                     className="w-full min-h-[120px] p-3 rounded-xl border border-neutral-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm transition-all resize-none"
                     placeholder="Type your assignment details or questions here..."
@@ -2004,13 +2004,13 @@ export default function Classrooms({ profile }: ClassroomsProps) {
 
                 {/* Deadline */}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium flex items-center gap-2">
+                  <label className="text-sm font-semibold flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-neutral-400" /> Submission Deadline
-                    <span className="text-[10px] text-neutral-400 font-normal ml-auto">Optional</span>
+                    <span className="text-xs text-neutral-400 font-semibold ml-auto">Optional</span>
                   </label>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <p className="text-[10px] text-neutral-400 uppercase font-mono tracking-widest">Date</p>
+                      <p className="text-xs text-neutral-400 uppercase font-mono tracking-widest">Date</p>
                       <Input
                         type="date"
                         value={assignmentForm.dueDate ? assignmentForm.dueDate.split('T')[0] : ''}
@@ -2022,7 +2022,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                       />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-[10px] text-neutral-400 uppercase font-mono tracking-widest">Time</p>
+                      <p className="text-xs text-neutral-400 uppercase font-mono tracking-widest">Time</p>
                       <Input
                         type="time"
                         value={assignmentForm.dueDate ? assignmentForm.dueDate.split('T')[1]?.slice(0,5) || '23:59' : '23:59'}
@@ -2038,7 +2038,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                   {assignmentForm.dueDate && (
                     <button
                       type="button"
-                      className="text-[10px] text-destructive font-bold hover:underline"
+                      className="text-xs text-destructive font-bold hover:underline"
                       onClick={() => setAssignmentForm({ ...assignmentForm, dueDate: '' })}
                     >
                       <X className="w-3 h-3 inline-block mr-1 align-middle" /> Clear deadline
@@ -2047,7 +2047,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                 </div>
 
                 <div className="space-y-3">
-                  <label className="text-sm font-medium">Attachment Type</label>
+                  <label className="text-sm font-semibold">Attachment Type</label>
                   <div className="grid grid-cols-2 gap-3">
                     <Button
                       variant={assignmentForm.type === 'text' ? 'default' : 'outline'}
@@ -2068,7 +2068,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
 
                 {assignmentForm.type === 'pdf' && (
                   <div className="space-y-2">
-                    <label className="text-sm font-medium">Upload PDF File</label>
+                    <label className="text-sm font-semibold">Upload PDF File</label>
                     <div className="relative">
                       <Input
                         type="file"
@@ -2189,7 +2189,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
               <div className="space-y-5 py-4">
                 {/* Title */}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Assignment Title</label>
+                  <label className="text-sm font-semibold">Assignment Title</label>
                   <Input
                     placeholder="e.g. Mid-term Research Paper"
                     value={editAssignmentForm.title}
@@ -2199,7 +2199,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
 
                 {/* Description */}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Question / Description</label>
+                  <label className="text-sm font-semibold">Question / Description</label>
                   <textarea
                     className="w-full min-h-[140px] p-3 rounded-xl border border-neutral-200 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-sm transition-all resize-none"
                     placeholder="Type your assignment details or questions here..."
@@ -2210,13 +2210,13 @@ export default function Classrooms({ profile }: ClassroomsProps) {
 
                 {/* Deadline */}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium flex items-center gap-2">
+                  <label className="text-sm font-semibold flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-neutral-400" /> Submission Deadline
-                    <span className="text-[10px] text-neutral-400 font-normal ml-auto">Optional</span>
+                    <span className="text-xs text-neutral-400 font-semibold ml-auto">Optional</span>
                   </label>
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <p className="text-[10px] text-neutral-400 uppercase font-mono tracking-widest">Date</p>
+                      <p className="text-xs text-neutral-400 uppercase font-mono tracking-widest">Date</p>
                       <Input
                         type="date"
                         value={editAssignmentForm.dueDate ? editAssignmentForm.dueDate.split('T')[0] : ''}
@@ -2228,7 +2228,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                       />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-[10px] text-neutral-400 uppercase font-mono tracking-widest">Time</p>
+                      <p className="text-xs text-neutral-400 uppercase font-mono tracking-widest">Time</p>
                       <Input
                         type="time"
                         value={editAssignmentForm.dueDate ? editAssignmentForm.dueDate.split('T')[1]?.slice(0,5) || '23:59' : '23:59'}
@@ -2244,7 +2244,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                   {editAssignmentForm.dueDate && (
                     <button
                       type="button"
-                      className="text-[10px] text-destructive font-bold hover:underline"
+                      className="text-xs text-destructive font-bold hover:underline"
                       onClick={() => setEditAssignmentForm({ ...editAssignmentForm, dueDate: '' })}
                     >
                       <X className="w-3 h-3 inline-block mr-1 align-middle" /> Clear deadline
@@ -2255,7 +2255,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                 {/* Replace PDF */}
                 {selectedAssignment?.type === 'pdf' && (
                   <div className="space-y-2">
-                    <label className="text-sm font-medium flex items-center gap-2">
+                    <label className="text-sm font-semibold flex items-center gap-2">
                       <FileText className="w-4 h-4 text-neutral-400" /> Replace PDF Attachment
                     </label>
                     {selectedAssignment.fileUrl && !editAssignmentFile && (
@@ -2305,7 +2305,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
               {!reportData ? (
                 <div className="py-20 flex flex-col items-center justify-center gap-4">
                   <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                  <p className="text-sm text-neutral-500 font-medium">Generating detailed report...</p>
+                  <p className="text-sm text-neutral-500 font-semibold">Generating detailed report...</p>
                 </div>
               ) : (
                 <div className="space-y-8 py-4">
@@ -2364,9 +2364,9 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                         {reportData.attendanceByStudent.map((s, i) => (
                           <div key={i} className="flex items-center justify-between px-3 py-3 bg-white rounded-xl border border-neutral-100 shadow-sm">
                             <div>
-                              <span className="text-sm font-medium text-neutral-700">{s.name}</span>
+                              <span className="text-sm font-semibold text-neutral-700">{s.name}</span>
                               {isTeacher && (s as any).phone && (
-                                <span className="text-[10px] text-primary font-semibold ml-2">📞 {(s as any).phone}</span>
+                                <span className="text-xs text-primary font-semibold ml-2">📞 {(s as any).phone}</span>
                               )}
                             </div>
                             <Badge className={cn(
@@ -2431,7 +2431,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
 
                         return (
                           <table className="w-full text-sm text-left border-collapse">
-                            <thead className="bg-neutral-50 text-neutral-500 uppercase text-[10px] font-bold">
+                            <thead className="bg-neutral-50 text-neutral-500 uppercase text-xs font-bold">
                               {/* Row 1 — date group headers */}
                               <tr>
                                 <th className="p-4 sticky left-0 z-10 bg-neutral-50 border-b border-neutral-200">Student</th>
@@ -2445,8 +2445,8 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                       className="p-2 text-center border-l border-neutral-100 border-b border-neutral-200 min-w-[52px]"
                                     >
                                       <div className="flex flex-col items-center leading-tight">
-                                        <span className="text-[9px] text-neutral-400">{d.toLocaleDateString([], { weekday: 'short' }).toUpperCase()}</span>
-                                        <span className="text-[10px] font-bold text-neutral-700">{d.toLocaleDateString([], { day: '2-digit', month: 'short' })}</span>
+                                        <span className="text-xs text-neutral-400">{d.toLocaleDateString([], { weekday: 'short' }).toUpperCase()}</span>
+                                        <span className="text-xs font-bold text-neutral-700">{d.toLocaleDateString([], { day: '2-digit', month: 'short' })}</span>
                                       </div>
                                     </th>
                                   );
@@ -2459,7 +2459,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                   <th className="sticky left-0 bg-neutral-50 border-r-2 border-neutral-200" />
                                   <th className="border-r border-neutral-200" />
                                   {gridCols.map((col, i) => (
-                                    <th key={i} className="p-1 text-center border-l border-neutral-100 text-[9px] text-neutral-400 font-bold">
+                                    <th key={i} className="p-1 text-center border-l border-neutral-100 text-xs text-neutral-400 font-bold">
                                       P{col.periodIdx + 1}
                                     </th>
                                   ))}
@@ -2479,7 +2479,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                   <tr key={grade.id} className="hover:bg-neutral-50/50 transition-colors">
                                     <td className="p-4 sticky left-0 z-10 bg-white border-r-2 border-neutral-200">
                                       <p className="font-bold text-neutral-900 whitespace-nowrap">{student?.name}</p>
-                                      <p className="text-[10px] text-neutral-400">{student?.studentId || 'No ID'}</p>
+                                      <p className="text-xs text-neutral-400">{student?.studentId || 'No ID'}</p>
                                     </td>
                                     <td className="p-4 text-center font-mono border-r border-neutral-200 bg-white">{att?.rate ?? '—'}%</td>
 
@@ -2524,7 +2524,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
             </DialogContent>
           </Dialog>
 
-          <Suspense fallback={<div className="fixed inset-0 flex items-center justify-center bg-black/20 z-50"><div className="bg-white rounded-2xl p-6 flex items-center gap-3 shadow-xl"><div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin"/><span className="text-sm font-medium text-neutral-600">Loading spreadsheet…</span></div></div>}>
+          <Suspense fallback={<div className="fixed inset-0 flex items-center justify-center bg-black/20 z-50"><div className="bg-white rounded-2xl p-6 flex items-center gap-3 shadow-xl"><div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin"/><span className="text-sm font-semibold text-neutral-600">Loading spreadsheet…</span></div></div>}>
             <SpreadsheetModal
               isOpen={isSpreadsheetModalOpen}
               onClose={() => setIsSpreadsheetModalOpen(false)}
@@ -2548,7 +2548,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                   <span className="font-semibold text-neutral-700">{selectedAssignment?.title}</span>
                   {(selectedAssignment as any)?.dueDate && (
                     <span className={cn(
-                      "text-[10px] font-bold px-2 py-0.5 rounded-full",
+                      "text-xs font-bold px-2 py-0.5 rounded-full",
                       new Date((selectedAssignment as any).dueDate) < new Date() ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-700"
                     )}>
                       Due: {new Date((selectedAssignment as any).dueDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
@@ -2611,7 +2611,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                 {submitError && (
                   <div className="flex items-start gap-2 p-3 bg-red-50 border border-red-200 rounded-xl">
                     <AlertCircle className="w-4 h-4 text-red-600 mt-0.5 shrink-0" />
-                    <p className="text-xs text-red-700 font-medium leading-relaxed">{submitError}</p>
+                    <p className="text-xs text-red-700 font-semibold leading-relaxed">{submitError}</p>
                   </div>
                 )}
               </div>
@@ -2653,7 +2653,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                             <p className="font-bold text-neutral-900">{student?.name || 'Unknown Student'}</p>
                             <p className="text-xs text-neutral-400 font-mono">{student?.studentId || ''} · {new Date(sub.submittedAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
                           </div>
-                          <Badge className={cn("text-[10px] font-bold uppercase tracking-widest px-3 border-none", sub.status === 'graded' ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700")}>
+                          <Badge className={cn("text-xs font-bold uppercase tracking-widest px-3 border-none", sub.status === 'graded' ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700")}>
                             {sub.status === 'graded' ? `Graded: ${sub.marks}` : 'Pending'}
                           </Badge>
                         </div>
@@ -2661,7 +2661,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                         {/* Text Answer */}
                         {(sub as any).textAnswer && (
                           <div className="bg-white rounded-xl border border-neutral-100 p-4">
-                            <p className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-2">Student's Answer</p>
+                            <p className="text-xs font-bold text-neutral-400 uppercase tracking-widest mb-2">Student's Answer</p>
                             <p className="text-sm text-neutral-700 leading-relaxed whitespace-pre-wrap">{(sub as any).textAnswer}</p>
                           </div>
                         )}
@@ -2743,7 +2743,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
 
                         <div className="max-w-xs mx-auto mb-6 p-4 bg-white rounded-2xl border border-neutral-200 space-y-4">
                           <div className="flex items-center justify-between">
-                            <label className="text-sm font-medium text-neutral-700">Enable Security PIN</label>
+                            <label className="text-sm font-semibold text-neutral-700">Enable Security PIN</label>
                             <input
                               type="checkbox"
                               checked={usePin}
@@ -2772,7 +2772,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                   Generate
                                 </Button>
                               </div>
-                              <p className="text-[10px] text-neutral-400 text-left">Students enter this on their phone to mark attendance.</p>
+                              <p className="text-xs text-neutral-400 text-left">Students enter this on their phone to mark attendance.</p>
                             </div>
                           )}
                           <div className="space-y-2">
@@ -2782,7 +2782,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                             <div className="bg-neutral-50 border border-neutral-200 rounded-lg px-3 py-2 text-center font-mono text-sm text-neutral-500">
                               Will be generated when you start the session
                             </div>
-                            <p className="text-[10px] text-neutral-400 text-left">A 5-digit Room ID is auto-generated and shown after session starts. Enter it on the ESP8266 device using the 2 buttons.</p>
+                            <p className="text-xs text-neutral-400 text-left">A 5-digit Room ID is auto-generated and shown after session starts. Enter it on the ESP8266 device using the 2 buttons.</p>
                           </div>
                         </div>
 
@@ -2810,9 +2810,9 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                       className="accent-violet-600"
                                     />
                                     <span className="text-xs font-bold text-neutral-800 flex-1">{res.name}</span>
-                                    <span className="text-[10px] text-neutral-400">{res.location}</span>
-                                    {isInUse && <span className="text-[10px] text-red-500 font-bold">IN USE</span>}
-                                    {!isInUse && isSelected && <span className="text-[10px] text-violet-600 font-bold">✓ Selected</span>}
+                                    <span className="text-xs text-neutral-400">{res.location}</span>
+                                    {isInUse && <span className="text-xs text-red-500 font-bold">IN USE</span>}
+                                    {!isInUse && isSelected && <span className="text-xs text-violet-600 font-bold">✓ Selected</span>}
                                   </label>
                                 );
                               })}
@@ -2857,7 +2857,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                 <span className="font-mono font-bold text-base bg-white px-2 py-0.5 rounded border-2 border-emerald-400 text-emerald-700">
                                   {activeSession.roomId || '—'}
                                 </span>
-                                <span className="text-[10px] text-emerald-500 ml-1">← Enter this on ESP8266</span>
+                                <span className="text-xs text-emerald-500 ml-1">← Enter this on ESP8266</span>
                               </span>
                               {activeSession.usePin && (
                                 <span className="block">
@@ -2865,7 +2865,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                   <span className="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-emerald-200">
                                     {activeSession.pin || 'None'}
                                   </span>
-                                  <span className="text-[10px] text-emerald-500 ml-1">← Students enter on phone</span>
+                                  <span className="text-xs text-emerald-500 ml-1">← Students enter on phone</span>
                                 </span>
                               )}
                             </p>
@@ -2912,9 +2912,9 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                                         </div>
                                         <div>
                                           <div className="flex items-center gap-1.5">
-                                            <span className="text-sm font-medium text-neutral-900">{student.name}</span>
+                                            <span className="text-sm font-semibold text-neutral-900">{student.name}</span>
                                             {rs && (
-                                              <span className={cn('inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold', rs.iconBg)}>
+                                              <span className={cn('inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-bold', rs.iconBg)}>
                                                 {rs.icon} {rs.label}
                                               </span>
                                             )}
@@ -2964,7 +2964,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
 
                           {activeSession.usePin && !sessionRecords.some(r => r.studentId === profile.uid) && (
                             <div className="mb-6 space-y-2 text-left">
-                              <label className="text-sm font-medium text-neutral-700">Enter Class PIN</label>
+                              <label className="text-sm font-semibold text-neutral-700">Enter Class PIN</label>
                               <Input
                                 placeholder="5-digit code"
                                 maxLength={5}
@@ -3002,7 +3002,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
 
                           {locationError && (
                             <div className="mt-6 p-4 bg-destructive/5 rounded-xl border border-destructive/10">
-                              <p className="text-xs text-destructive font-medium flex items-center gap-2">
+                              <p className="text-xs text-destructive font-semibold flex items-center gap-2">
                                 <AlertCircle className="w-4 h-4" /> {locationError}
                               </p>
                             </div>
@@ -3108,7 +3108,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                     <div className="space-y-4 py-4">
                       <p className="text-sm text-neutral-500">Enter the unique 6-digit code shared by your teacher to join their class.</p>
                       <div className="space-y-2">
-                        <label className="text-sm font-medium">Class Code</label>
+                        <label className="text-sm font-semibold">Class Code</label>
                         <Input
                           placeholder="e.g. AB12CD"
                           value={joinCodeInput}
@@ -3116,7 +3116,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                           className="text-center text-2xl font-bold tracking-widest uppercase"
                           maxLength={6}
                         />
-                        {joinError && <p className="text-xs text-destructive font-medium">{joinError}</p>}
+                        {joinError && <p className="text-xs text-destructive font-semibold">{joinError}</p>}
                       </div>
                     </div>
                     <DialogFooter>
@@ -3145,7 +3145,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                     <div className="space-y-4 py-4">
                       {/* 1. Course Name */}
                       <div className="space-y-2">
-                        <label className="text-sm font-medium">Course Name</label>
+                        <label className="text-sm font-semibold">Course Name</label>
                         <Select
                           value={newCourse.name}
                           onValueChange={(v) => setNewCourse({ ...newCourse, name: v, subjectName: '' })}
@@ -3166,7 +3166,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
 
                       {/* 2. Semester */}
                       <div className="space-y-2">
-                        <label className="text-sm font-medium">Semester</label>
+                        <label className="text-sm font-semibold">Semester</label>
                         <Select
                           value={newCourse.semester}
                           onValueChange={(v) => setNewCourse({ ...newCourse, semester: v, subjectName: '' })}
@@ -3184,7 +3184,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
 
                       {/* 3. Subject — auto-populated from course + semester */}
                       <div className="space-y-2">
-                        <label className="text-sm font-medium">Subject</label>
+                        <label className="text-sm font-semibold">Subject</label>
                         {(() => {
                           const subjectList = getClassroomSubjects(newCourse.name, newCourse.semester);
                           const allSubjects = (newCourse.subjectName && !subjectList.includes(newCourse.subjectName))
@@ -3214,13 +3214,13 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                           );
                         })()}
                         {newCourse.name && newCourse.semester && getClassroomSubjects(newCourse.name, newCourse.semester).length === 0 && (
-                          <p className="text-[10px] text-amber-500">No subjects registered for this course/semester in Admin Panel.</p>
+                          <p className="text-xs text-amber-500">No subjects registered for this course/semester in Admin Panel.</p>
                         )}
                       </div>
 
                       {/* 4. Course Code */}
                       <div className="space-y-2">
-                        <label className="text-sm font-medium">Course Code</label>
+                        <label className="text-sm font-semibold">Course Code</label>
                         <Input
                           placeholder="e.g. MATH-301"
                           value={newCourse.code}
@@ -3230,7 +3230,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
 
                       {/* 5. Description */}
                       <div className="space-y-2">
-                        <label className="text-sm font-medium">Description</label>
+                        <label className="text-sm font-semibold">Description</label>
                         <Input
                           placeholder="e.g. Introduction to Calculus and Linear Algebra"
                           value={newCourse.description}
@@ -3238,7 +3238,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-sm font-medium">Student Capacity Limit (Max Students)</label>
+                        <label className="text-sm font-semibold">Student Capacity Limit (Max Students)</label>
                         <Input
                           type="number"
                           min={1}
@@ -3247,14 +3247,14 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                           value={newCourse.maxStudents || ''}
                           onChange={(e) => setNewCourse({ ...newCourse, maxStudents: parseInt(e.target.value) || 0 })}
                         />
-                        <p className="text-[10px] text-neutral-400">Maximum number of students allowed to join/enroll in this classroom.</p>
+                        <p className="text-xs text-neutral-400">Maximum number of students allowed to join/enroll in this classroom.</p>
                       </div>
 
                       {/* Enrollment Open/Close toggle */}
                       <div className="flex items-center justify-between rounded-xl border border-neutral-100 p-3 bg-neutral-50">
                         <div>
-                          <p className="text-sm font-medium text-neutral-800">Enrollment Open</p>
-                          <p className="text-[10px] text-neutral-400 mt-0.5">Allow students to join via class code</p>
+                          <p className="text-sm font-semibold text-neutral-800">Enrollment Open</p>
+                          <p className="text-xs text-neutral-400 mt-0.5">Allow students to join via class code</p>
                         </div>
                         <button
                           type="button"
@@ -3274,8 +3274,8 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                       {/* Roll No Required toggle */}
                       <div className="flex items-center justify-between rounded-xl border border-neutral-100 p-3 bg-neutral-50">
                         <div>
-                          <p className="text-sm font-medium text-neutral-800">Require Roll Number</p>
-                          <p className="text-[10px] text-neutral-400 mt-0.5">Students must have a Roll No to join or be enrolled</p>
+                          <p className="text-sm font-semibold text-neutral-800">Require Roll Number</p>
+                          <p className="text-xs text-neutral-400 mt-0.5">Students must have a Roll No to join or be enrolled</p>
                         </div>
                         <button
                           type="button"
@@ -3328,11 +3328,11 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                 <CardHeader className="p-8 pb-4">
                   <div className="flex justify-between items-start mb-4">
                     <div className="flex items-center gap-2">
-                    <Badge className="bg-neutral-100 text-neutral-600 border-none px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-widest">
+                    <Badge className="bg-neutral-100 text-neutral-600 border-none px-3 py-1 rounded-full font-mono text-xs uppercase tracking-widest">
                       Semester {course.semester}
                     </Badge>
                     {course.adminCreated && (
-                      <Badge className="bg-violet-100 text-violet-700 border-none px-2 py-1 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1">
+                      <Badge className="bg-violet-100 text-violet-700 border-none px-2 py-1 rounded-full text-xs font-black uppercase tracking-widest flex items-center gap-1">
                         <span>🏛️</span> HOD Assigned
                       </Badge>
                     )}
@@ -3342,7 +3342,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                     </div>
                   </div>
                   <CardTitle className="text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">{course.name}</CardTitle>
-                  <CardDescription className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 mt-1">{course.code}</CardDescription>
+                  <CardDescription className="font-mono text-xs uppercase tracking-widest text-neutral-400 mt-1">{course.code}</CardDescription>
                   {course.description && (
                     <p className="text-sm text-neutral-500 mt-4 line-clamp-2 font-serif italic leading-relaxed">{course.description}</p>
                   )}
@@ -3350,7 +3350,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                 <CardContent className="p-8 pt-0 mt-auto space-y-6">
                   {isTeacher && (
                     <div className="p-5 bg-neutral-50 rounded-3xl border border-neutral-100 group-hover:border-primary/20 transition-colors">
-                      <p className="text-[10px] uppercase font-bold text-neutral-400 mb-2 tracking-widest font-mono">Join Code</p>
+                      <p className="text-xs uppercase font-bold text-neutral-400 mb-2 tracking-widest font-mono">Join Code</p>
                       <div className="flex items-center justify-between">
                         <code className="text-2xl font-bold tracking-[0.2em] font-mono text-primary">
                           {course.joinCode}
@@ -3375,14 +3375,14 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                       <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center">
                         <Users className="w-4 h-4 text-blue-500" />
                       </div>
-                      <span className="text-sm font-medium text-neutral-500">Enrolled Students</span>
+                      <span className="text-sm font-semibold text-neutral-500">Enrolled Students</span>
                     </div>
                     <div className="text-right flex items-center gap-2">
                       <span className="text-lg font-bold text-neutral-900 font-mono">
                         {courseStudentCounts[course.id] ?? '…'} / {course.maxStudents ?? 60}
                       </span>
                       {(courseStudentCounts[course.id] ?? 0) >= (course.maxStudents ?? 60) && (courseStudentCounts[course.id] !== undefined) && (
-                        <Badge className="bg-amber-100 text-amber-800 text-[9px] font-bold border-none">FULL</Badge>
+                        <Badge className="bg-amber-100 text-amber-800 text-xs font-bold border-none">FULL</Badge>
                       )}
                     </div>
                   </div>
@@ -3443,7 +3443,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
 
           <div className="p-4 space-y-4 flex-1 overflow-hidden flex flex-col">
             {selectedCourse && allStudents.filter(s => s.courses?.includes(selectedCourse.id)).length >= (selectedCourse.maxStudents ?? 60) && (
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-xs font-medium flex items-center gap-2">
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-xs font-semibold flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>Classroom capacity limit reached ({allStudents.filter(s => s.courses?.includes(selectedCourse.id)).length}/{selectedCourse.maxStudents ?? 60}). Increase limit in Edit Class settings to enroll more students.</span>
               </div>
@@ -3519,7 +3519,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <label className="text-sm font-medium">Course Name</label>
+              <label className="text-sm font-semibold">Course Name</label>
               <Input
                 placeholder="e.g. Advanced Mathematics"
                 value={editCourse.name}
@@ -3527,7 +3527,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium">Course Code</label>
+              <label className="text-sm font-semibold">Course Code</label>
               <Input
                 placeholder="e.g. MATH-301"
                 value={editCourse.code}
@@ -3535,7 +3535,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium">Description</label>
+              <label className="text-sm font-semibold">Description</label>
               <Input
                 placeholder="e.g. Introduction to Calculus"
                 value={editCourse.description}
@@ -3543,7 +3543,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium">Semester</label>
+              <label className="text-sm font-semibold">Semester</label>
               <Select
                 value={editCourse.semester}
                 onValueChange={(v) => setEditCourse({ ...editCourse, semester: v })}
@@ -3559,7 +3559,7 @@ export default function Classrooms({ profile }: ClassroomsProps) {
               </Select>
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium">Student Capacity Limit (Max Students)</label>
+              <label className="text-sm font-semibold">Student Capacity Limit (Max Students)</label>
               <Input
                 type="number"
                 min={1}
@@ -3568,14 +3568,14 @@ export default function Classrooms({ profile }: ClassroomsProps) {
                 value={editCourse.maxStudents || ''}
                 onChange={(e) => setEditCourse({ ...editCourse, maxStudents: parseInt(e.target.value) || 0 })}
               />
-              <p className="text-[10px] text-neutral-400">Increase or decrease the maximum allowed enrolled students.</p>
+              <p className="text-xs text-neutral-400">Increase or decrease the maximum allowed enrolled students.</p>
             </div>
 
             {/* Enrollment Open/Close toggle */}
             <div className="flex items-center justify-between rounded-xl border border-neutral-100 p-3 bg-neutral-50">
               <div>
-                <p className="text-sm font-medium text-neutral-800">Enrollment Open</p>
-                <p className="text-[10px] text-neutral-400 mt-0.5">Allow students to join via class code</p>
+                <p className="text-sm font-semibold text-neutral-800">Enrollment Open</p>
+                <p className="text-xs text-neutral-400 mt-0.5">Allow students to join via class code</p>
               </div>
               <button
                 type="button"
@@ -3595,8 +3595,8 @@ export default function Classrooms({ profile }: ClassroomsProps) {
             {/* Roll No Required toggle */}
             <div className="flex items-center justify-between rounded-xl border border-neutral-100 p-3 bg-neutral-50">
               <div>
-                <p className="text-sm font-medium text-neutral-800">Require Roll Number</p>
-                <p className="text-[10px] text-neutral-400 mt-0.5">Students must have a Roll No to join or be enrolled</p>
+                <p className="text-sm font-semibold text-neutral-800">Require Roll Number</p>
+                <p className="text-xs text-neutral-400 mt-0.5">Students must have a Roll No to join or be enrolled</p>
               </div>
               <button
                 type="button"

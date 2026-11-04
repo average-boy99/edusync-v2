@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+﻿import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { UserProfile, Course } from '../types';
 import { db } from '../lib/firebase';
 import {
@@ -110,7 +110,7 @@ function PreviewModal({ item, onClose }: { item: ResourceDoc; onClose: () => voi
             <div className="min-w-0">
               <p className="font-bold text-neutral-900 truncate text-base">{item.title}</p>
               <div className="flex items-center gap-2 text-xs text-neutral-400">
-                <span className="capitalize font-medium">{item.category?.replace('_', ' ') || item.type}</span>
+                <span className="capitalize font-semibold">{item.category?.replace('_', ' ') || item.type}</span>
                 {item.fileSize ? <span>• {fmtSize(item.fileSize)}</span> : null}
                 <span>• Uploaded by {item.uploaderName}</span>
               </div>
@@ -169,7 +169,7 @@ function PreviewModal({ item, onClose }: { item: ResourceDoc; onClose: () => voi
                 className="max-w-full max-h-[72vh] rounded-2xl object-contain shadow-md bg-white border border-neutral-200"
               />
               {item.description && (
-                <p className="text-sm text-neutral-600 mt-4 text-center max-w-xl font-medium">{item.description}</p>
+                <p className="text-sm text-neutral-600 mt-4 text-center max-w-xl font-semibold">{item.description}</p>
               )}
             </div>
           )}
@@ -314,7 +314,7 @@ function UploadResourceModal({
         <div className="flex items-center justify-between px-6 py-5 border-b border-neutral-100 bg-neutral-50/50">
           <div>
             <h3 className="font-bold text-neutral-900 text-lg">Upload Study Resource</h3>
-            <p className="text-xs text-neutral-500 font-medium">{courseName}</p>
+            <p className="text-xs text-neutral-500 font-semibold">{courseName}</p>
           </div>
           {!uploading && (
             <button onClick={onClose} className="w-8 h-8 rounded-xl flex items-center justify-center text-neutral-400 hover:bg-neutral-200/60">
@@ -448,7 +448,7 @@ function UploadResourceModal({
                 className="w-full flex flex-col items-center gap-2 px-4 py-6 rounded-2xl border-2 border-dashed border-neutral-200 hover:border-primary/40 hover:bg-primary/5 transition-all text-neutral-400 hover:text-primary"
               >
                 <Upload className="w-7 h-7" />
-                <span className="text-sm font-medium">
+                <span className="text-sm font-semibold">
                   {file ? file.name : `Click to select ${type === 'pdf' ? 'PDF document' : 'image file'}`}
                 </span>
                 {file && <span className="text-xs text-neutral-400">{fmtSize(file.size)}</span>}
@@ -459,7 +459,7 @@ function UploadResourceModal({
           {/* Progress bar */}
           {uploading && (type === 'pdf' || type === 'image') && (
             <div>
-              <div className="flex justify-between text-xs text-neutral-500 mb-1 font-medium">
+              <div className="flex justify-between text-xs text-neutral-500 mb-1 font-semibold">
                 <span>Uploading…</span>
                 <span>{progress}%</span>
               </div>
@@ -472,7 +472,7 @@ function UploadResourceModal({
             </div>
           )}
 
-          {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
+          {error && <p className="text-xs text-red-500 font-semibold">{error}</p>}
 
           <button
             type="submit"
@@ -653,7 +653,7 @@ export default function ResourcesPage({ profile }: ResourcesPageProps) {
               Select Subject ({courses.length})
             </p>
             {activeCourse && (
-              <span className="text-xs font-medium text-neutral-500">
+              <span className="text-xs font-semibold text-neutral-500">
                 Active: <span className="font-bold text-neutral-800">{activeCourse.name}</span>
               </span>
             )}
@@ -686,7 +686,7 @@ export default function ResourcesPage({ profile }: ResourcesPageProps) {
                     <p className={cn('text-sm font-bold truncate max-w-[160px]', isSelected ? 'text-white' : 'text-neutral-900')}>
                       {course.name}
                     </p>
-                    <p className={cn('text-[11px] font-mono', isSelected ? 'text-neutral-300' : 'text-neutral-400')}>
+                    <p className={cn('text-xs font-mono', isSelected ? 'text-neutral-300' : 'text-neutral-400')}>
                       {course.code || `Sem ${course.semester}`}
                     </p>
                   </div>
@@ -731,7 +731,7 @@ export default function ResourcesPage({ profile }: ResourcesPageProps) {
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search in materials…"
-              className="w-full pl-9 pr-4 py-2 rounded-xl border border-neutral-200/80 bg-white text-xs font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
+              className="w-full pl-9 pr-4 py-2 rounded-xl border border-neutral-200/80 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
             />
             {searchQuery && (
               <button
@@ -787,7 +787,7 @@ export default function ResourcesPage({ profile }: ResourcesPageProps) {
                         <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${theme.bg} ${theme.text}`}>
                           <IconComp className="w-5 h-5" />
                         </div>
-                        <span className={`px-2.5 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider ${theme.badge}`}>
+                        <span className={`px-2.5 py-1 rounded-xl text-xs font-bold uppercase tracking-wider ${theme.badge}`}>
                           {item.category?.replace('_', ' ') || item.type}
                         </span>
                       </div>
@@ -802,7 +802,7 @@ export default function ResourcesPage({ profile }: ResourcesPageProps) {
                         </p>
                       )}
 
-                      <div className="flex items-center gap-2 text-[11px] text-neutral-400 mt-2 font-medium">
+                      <div className="flex items-center gap-2 text-xs text-neutral-400 mt-2 font-semibold">
                         {item.fileSize ? <span>{fmtSize(item.fileSize)}</span> : null}
                         {item.fileSize ? <span>•</span> : null}
                         <span>{format(new Date(item.createdAt), 'dd MMM yyyy')}</span>
@@ -812,7 +812,7 @@ export default function ResourcesPage({ profile }: ResourcesPageProps) {
                     {/* Footer with Uploader & Actions */}
                     <div className="px-5 py-3.5 border-t border-neutral-50 bg-neutral-50/40 flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-[10px] text-neutral-400 leading-none">Uploaded by</p>
+                        <p className="text-xs text-neutral-400 leading-none">Uploaded by</p>
                         <p className="text-xs font-bold text-neutral-700 truncate">{item.uploaderName}</p>
                       </div>
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef, ChangeEvent } from 'react';
+﻿import React, { useState, useEffect, useCallback, useMemo, useRef, ChangeEvent } from 'react';
 import { UserProfile, Course, LibraryBook, BookIssue, LibraryNotification, Batch } from '../types';
 import { auth, db, handleFirestoreError, OperationType } from '../lib/firebase';
 import {
@@ -103,12 +103,12 @@ function getStatusColor(daysLeft: number): string {
 }
 
 function StatusBadge({ status, daysLeft }: { status: BookIssue['status']; daysLeft?: number }) {
-  if (status === 'returned') return <Badge className="bg-neutral-100 text-neutral-600 text-[10px]">Returned</Badge>;
+  if (status === 'returned') return <Badge className="bg-neutral-100 text-neutral-600 text-xs">Returned</Badge>;
   if (status === 'overdue' || (daysLeft !== undefined && daysLeft <= 0))
-    return <Badge className="bg-red-100 text-red-700 text-[10px]">Overdue</Badge>;
-  if (status === 'reissued') return <Badge className="bg-blue-100 text-blue-700 text-[10px]">Reissued</Badge>;
-  if (daysLeft !== undefined && daysLeft <= 2) return <Badge className="bg-amber-100 text-amber-700 text-[10px]">Due Soon</Badge>;
-  return <Badge className="bg-emerald-100 text-emerald-700 text-[10px]">Issued</Badge>;
+    return <Badge className="bg-red-100 text-red-700 text-xs">Overdue</Badge>;
+  if (status === 'reissued') return <Badge className="bg-blue-100 text-blue-700 text-xs">Reissued</Badge>;
+  if (daysLeft !== undefined && daysLeft <= 2) return <Badge className="bg-amber-100 text-amber-700 text-xs">Due Soon</Badge>;
+  return <Badge className="bg-emerald-100 text-emerald-700 text-xs">Issued</Badge>;
 }
 
 // ─── Main Component ──────────────────────────────────────────────────────────
@@ -313,7 +313,7 @@ function IssueBookTab({ profile, setToast }: { profile: UserProfile; setToast: a
       <div className="flex items-center gap-1 sm:gap-2 text-xs font-bold overflow-x-auto pb-1">
         {['Batch', 'Student', 'Book', 'Confirm'].map((label, i) => (
           <div key={i} className="flex items-center gap-1 shrink-0">
-            <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[9px] sm:text-[10px] font-black ${step > i + 1 ? 'bg-emerald-500 text-white' : step === i + 1 ? 'bg-primary text-white' : 'bg-neutral-200 text-neutral-400'}`}>{i + 1}</div>
+            <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-xs sm:text-xs font-black ${step > i + 1 ? 'bg-emerald-500 text-white' : step === i + 1 ? 'bg-primary text-white' : 'bg-neutral-200 text-neutral-400'}`}>{i + 1}</div>
             <span className={`hidden sm:inline ${step === i + 1 ? 'text-primary' : 'text-neutral-400'}`}>{label}</span>
             {i < 3 && <ArrowRight className="w-2.5 h-2.5 text-neutral-300 mx-0.5" />}
           </div>
@@ -372,7 +372,7 @@ function IssueBookTab({ profile, setToast }: { profile: UserProfile; setToast: a
                     <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-xs font-black text-primary">{s.name?.charAt(0)}</div>
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-neutral-900 truncate">{s.name}</p>
-                      <p className="text-[10px] text-neutral-400 font-mono">{s.studentId || s.email}</p>
+                      <p className="text-xs text-neutral-400 font-mono">{s.studentId || s.email}</p>
                     </div>
                   </button>
                 ))}
@@ -404,10 +404,10 @@ function IssueBookTab({ profile, setToast }: { profile: UserProfile; setToast: a
                   )}
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold text-neutral-900 truncate">{b.title}</p>
-                    <p className="text-[10px] text-neutral-500">{(b.authors || []).join(', ')}</p>
-                    <p className="text-[10px] text-neutral-400 font-mono">#{b.sessionNumber}</p>
+                    <p className="text-xs text-neutral-500">{(b.authors || []).join(', ')}</p>
+                    <p className="text-xs text-neutral-400 font-mono">#{b.sessionNumber}</p>
                   </div>
-                  <Badge className="bg-emerald-100 text-emerald-700 text-[10px] shrink-0">Available</Badge>
+                  <Badge className="bg-emerald-100 text-emerald-700 text-xs shrink-0">Available</Badge>
                 </button>
               ))}
             </div>
@@ -562,7 +562,7 @@ function IssueToTeacherTab({ profile, setToast }: { profile: UserProfile; setToa
       <div className="flex items-center gap-1 sm:gap-2 text-xs font-bold overflow-x-auto pb-1">
         {['Teacher', 'Book', 'Confirm'].map((label, i) => (
           <div key={i} className="flex items-center gap-1 shrink-0">
-            <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[9px] sm:text-[10px] font-black ${step > i + 1 ? 'bg-emerald-500 text-white' : step === i + 1 ? 'bg-indigo-600 text-white' : 'bg-neutral-200 text-neutral-400'}`}>{i + 1}</div>
+            <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-xs sm:text-xs font-black ${step > i + 1 ? 'bg-emerald-500 text-white' : step === i + 1 ? 'bg-indigo-600 text-white' : 'bg-neutral-200 text-neutral-400'}`}>{i + 1}</div>
             <span className={`hidden sm:inline ${step === i + 1 ? 'text-indigo-600' : 'text-neutral-400'}`}>{label}</span>
             {i < 2 && <ArrowRight className="w-2.5 h-2.5 text-neutral-300 mx-0.5" />}
           </div>
@@ -594,9 +594,9 @@ function IssueToTeacherTab({ profile, setToast }: { profile: UserProfile; setToa
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-neutral-900 truncate">{t.name}</p>
-                    <p className="text-[10px] text-neutral-400 truncate">{t.email}</p>
+                    <p className="text-xs text-neutral-400 truncate">{t.email}</p>
                     {(t.department || t.stream) && (
-                      <p className="text-[10px] text-indigo-600 font-medium truncate">{t.department || t.stream}</p>
+                      <p className="text-xs text-indigo-600 font-semibold truncate">{t.department || t.stream}</p>
                     )}
                   </div>
                 </button>
@@ -628,10 +628,10 @@ function IssueToTeacherTab({ profile, setToast }: { profile: UserProfile; setToa
                   )}
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold text-neutral-900 truncate">{b.title}</p>
-                    <p className="text-[10px] text-neutral-500">{(b.authors || []).join(', ')}</p>
-                    <p className="text-[10px] text-neutral-400 font-mono">#{b.sessionNumber}</p>
+                    <p className="text-xs text-neutral-500">{(b.authors || []).join(', ')}</p>
+                    <p className="text-xs text-neutral-400 font-mono">#{b.sessionNumber}</p>
                   </div>
-                  <Badge className="bg-emerald-100 text-emerald-700 text-[10px] shrink-0">Available</Badge>
+                  <Badge className="bg-emerald-100 text-emerald-700 text-xs shrink-0">Available</Badge>
                 </button>
               ))}
             </div>
@@ -668,7 +668,7 @@ function IssueToTeacherTab({ profile, setToast }: { profile: UserProfile; setToa
                   {dueDays} days
                 </span>
               </div>
-              <p className="text-[10px] text-neutral-400">
+              <p className="text-xs text-neutral-400">
                 Due date: <strong className="text-emerald-700">{format(addDays(new Date(), dueDays), 'dd MMM yyyy')}</strong>
               </p>
             </div>
@@ -742,10 +742,10 @@ function CatalogTab({ profile, setToast }: { profile: UserProfile; setToast: any
                     <div className="w-12 h-16 rounded-lg bg-neutral-100 flex items-center justify-center shrink-0"><BookOpen className="w-5 h-5 text-neutral-300" /></div>}
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold text-neutral-900 truncate">{b.title}</p>
-                    <p className="text-[10px] text-neutral-500 truncate">{(b.authors || []).join(', ')}</p>
-                    <p className="text-[10px] text-neutral-400 font-mono">#{b.sessionNumber}</p>
-                    {(b.almiraNumber || b.shelfNumber) && <p className="text-[10px] text-neutral-400">Almira: {b.almiraNumber || '—'} · Shelf: {b.shelfNumber || '—'}</p>}
-                    <Badge className={`mt-1 text-[10px] ${b.availableCopies > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>{b.availableCopies > 0 ? 'Available' : 'Issued'}</Badge>
+                    <p className="text-xs text-neutral-500 truncate">{(b.authors || []).join(', ')}</p>
+                    <p className="text-xs text-neutral-400 font-mono">#{b.sessionNumber}</p>
+                    {(b.almiraNumber || b.shelfNumber) && <p className="text-xs text-neutral-400">Almira: {b.almiraNumber || '—'} · Shelf: {b.shelfNumber || '—'}</p>}
+                    <Badge className={`mt-1 text-xs ${b.availableCopies > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>{b.availableCopies > 0 ? 'Available' : 'Issued'}</Badge>
                   </div>
                 </div>
                 <div className="flex gap-2 mt-3">
@@ -758,7 +758,7 @@ function CatalogTab({ profile, setToast }: { profile: UserProfile; setToast: any
         </div>
       )}
       {botStats && (
-        <div className="flex items-center gap-2 text-[10px] text-neutral-400 pt-2 border-t">
+        <div className="flex items-center gap-2 text-xs text-neutral-400 pt-2 border-t">
           <Brain className="w-3 h-3" />
           <span>Local bot: <strong>{botStats.totalLearned}</strong> books learned · Hit rate: <strong>{botStats.hitRate}</strong> · <strong>{botStats.localHits}</strong> API calls saved</span>
           <button onClick={() => { resetLocalBot().then(() => getBotStats().then(setBotStats)); }} className="text-red-400 hover:text-red-600 underline ml-auto">Reset</button>
@@ -899,7 +899,7 @@ function AddBookModal({ profile, editBook, onClose, setToast }: { profile: UserP
             {photos.length < 4 && (
               <button onClick={() => fileInputRef.current?.click()} disabled={uploading}
                 className="aspect-[3/4] rounded-lg border-2 border-dashed border-neutral-200 flex flex-col items-center justify-center text-neutral-400 hover:border-primary hover:text-primary transition-colors">
-                {uploading ? <Loader2 className="w-5 h-5 animate-spin" /> : <><Camera className="w-5 h-5" /><span className="text-[9px] mt-1">Add</span></>}
+                {uploading ? <Loader2 className="w-5 h-5 animate-spin" /> : <><Camera className="w-5 h-5" /><span className="text-xs mt-1">Add</span></>}
               </button>
             )}
           </div>
@@ -917,14 +917,14 @@ function AddBookModal({ profile, editBook, onClose, setToast }: { profile: UserP
             </div>
           )}
           {aiResult && (aiResult.data?.title || aiResult.data?.sessionNumber) ? (
-            <div className={`mt-2 px-3 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 ${aiResult.source === 'local' ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'}`}>
+            <div className={`mt-2 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 ${aiResult.source === 'local' ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'}`}>
               {aiResult.source === 'local' ? '🟢 Local Match' : '🔵 Gemini AI'} ({aiResult.confidence}% confidence)
               {aiResult.source === 'local' && (!title || !sessionNumber) && <span className="ml-1 text-amber-600">(click Re-scan to use Gemini)</span>}
             </div>
           ) : aiResult && !extracting ? (
-            <div className="mt-2 px-3 py-1.5 rounded-lg text-[10px] font-medium bg-amber-50 text-amber-700 flex items-center justify-between">
+            <div className="mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 flex items-center justify-between">
               <span>⚠️ Could not detect details in photos</span>
-              <button onClick={() => handleAutoFill(true)} className="text-[10px] font-bold text-amber-800 underline hover:no-underline">
+              <button onClick={() => handleAutoFill(true)} className="text-xs font-bold text-amber-800 underline hover:no-underline">
                 Retry
               </button>
             </div>
@@ -1044,7 +1044,7 @@ function BulkUploadModal({ profile, onClose, setToast }: { profile: UserProfile;
           <>
             <p className="text-xs font-bold text-neutral-600">{rows.length} books found</p>
             <div className="max-h-40 overflow-auto border rounded-lg">
-              <table className="w-full text-[10px]">
+              <table className="w-full text-xs">
                 <thead className="bg-neutral-50 sticky top-0"><tr>
                   {Object.keys(rows[0]).slice(0, 4).map(k => <th key={k} className="px-2 py-1 text-left font-bold">{k}</th>)}
                 </tr></thead>
@@ -1103,7 +1103,7 @@ function ReturnBookModal({
               <h3 className="text-base font-black text-neutral-900">
                 {isOverdue ? 'Overdue Return & Fine' : 'Confirm Book Return'}
               </h3>
-              <p className="text-[11px] text-neutral-500">
+              <p className="text-xs text-neutral-500">
                 {isOverdue ? 'Collect late return fee before marking returned' : 'Confirm receipt of returned library book'}
               </p>
             </div>
@@ -1118,24 +1118,24 @@ function ReturnBookModal({
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="font-bold text-neutral-900 text-sm truncate">{issue.bookTitle}</p>
-              <p className="text-[11px] text-neutral-500 truncate">{issue.bookAuthors?.join(', ')}</p>
+              <p className="text-xs text-neutral-500 truncate">{issue.bookAuthors?.join(', ')}</p>
             </div>
-            <Badge className="bg-neutral-200 text-neutral-700 text-[10px] font-mono shrink-0">
+            <Badge className="bg-neutral-200 text-neutral-700 text-xs font-mono shrink-0">
               #{issue.sessionNumber}
             </Badge>
           </div>
-          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-neutral-200/60 text-[11px]">
+          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-neutral-200/60 text-xs">
             <div>
-              <span className="text-neutral-400 block text-[10px]">Student</span>
+              <span className="text-neutral-400 block text-xs">Student</span>
               <span className="font-bold text-neutral-800">{issue.studentName}</span>
-              {issue.studentRollNo && <span className="block text-neutral-400 text-[10px] font-mono">{issue.studentRollNo}</span>}
+              {issue.studentRollNo && <span className="block text-neutral-400 text-xs font-mono">{issue.studentRollNo}</span>}
             </div>
             <div>
-              <span className="text-neutral-400 block text-[10px]">Due Date</span>
+              <span className="text-neutral-400 block text-xs">Due Date</span>
               <span className={`font-bold ${isOverdue ? 'text-red-600' : 'text-neutral-800'}`}>
                 {format(new Date(issue.dueDate), 'dd MMM yyyy')}
               </span>
-              <span className="block text-neutral-400 text-[10px]">
+              <span className="block text-neutral-400 text-xs">
                 {isOverdue ? `${overdueDays} day(s) overdue` : `${daysLeft} day(s) left`}
               </span>
             </div>
@@ -1152,7 +1152,7 @@ function ReturnBookModal({
                   Overdue Fine Applicable
                 </span>
               </div>
-              <Badge className="bg-red-600 text-white text-[10px] font-bold">
+              <Badge className="bg-red-600 text-white text-xs font-bold">
                 {overdueDays} Day{overdueDays > 1 ? 's' : ''} Late
               </Badge>
             </div>
@@ -1173,7 +1173,7 @@ function ReturnBookModal({
                 <label className="text-xs font-bold text-neutral-700">
                   Total Fine Amount to Collect:
                 </label>
-                <span className="text-[10px] text-neutral-500 font-medium">₹2 / day rule</span>
+                <span className="text-xs text-neutral-500 font-semibold">₹2 / day rule</span>
               </div>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base font-black text-neutral-600">₹</span>
@@ -1186,7 +1186,7 @@ function ReturnBookModal({
                   placeholder="0"
                 />
               </div>
-              <div className="flex gap-2 text-[10px] pt-1">
+              <div className="flex gap-2 text-xs pt-1">
                 <button
                   type="button"
                   onClick={() => setFineAmount(standardFine)}
@@ -1224,7 +1224,7 @@ function ReturnBookModal({
             <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             <div className="text-xs text-emerald-900">
               <p className="font-bold">Returned on schedule!</p>
-              <p className="text-[11px] text-emerald-700">No overdue fine applies (0 extra days). Total charge: ₹0.</p>
+              <p className="text-xs text-emerald-700">No overdue fine applies (0 extra days). Total charge: ₹0.</p>
             </div>
           </div>
         )}
@@ -1353,7 +1353,7 @@ function ActiveIssuesTab({ profile, setToast }: { profile: UserProfile; setToast
             <AlertTriangle className="w-5 h-5 text-red-600 shrink-0" />
             <div>
               <p className="text-sm font-bold text-red-800">⚠ {overdueCount} book{overdueCount > 1 ? 's are' : ' is'} overdue</p>
-              <p className="text-[11px] text-red-600 font-medium">Fine rule: ₹2 per day extra for overdue books</p>
+              <p className="text-xs text-red-600 font-semibold">Fine rule: ₹2 per day extra for overdue books</p>
             </div>
           </div>
           <Badge className="bg-red-600 text-white font-bold text-xs px-3 py-1">
@@ -1379,11 +1379,11 @@ function ActiveIssuesTab({ profile, setToast }: { profile: UserProfile; setToast
                         <p className="text-sm font-bold text-neutral-900 truncate">{issue.studentName}</p>
                         <StatusBadge status={issue.status} daysLeft={daysLeft} />
                         {issue.issuedToTeacher && (
-                          <Badge className="bg-indigo-100 text-indigo-700 text-[10px]">👩‍🏫 Teacher</Badge>
+                          <Badge className="bg-indigo-100 text-indigo-700 text-xs">👩‍🏫 Teacher</Badge>
                         )}
                       </div>
                       <p className="text-xs text-neutral-600">{issue.bookTitle} — <span className="text-neutral-400">{issue.bookAuthors?.join(', ')}</span></p>
-                      <div className="flex gap-4 mt-1 text-[10px] text-neutral-400 font-mono flex-wrap">
+                      <div className="flex gap-4 mt-1 text-xs text-neutral-400 font-mono flex-wrap">
                         <span>#{issue.sessionNumber}</span>
                         <span>Issued: {format(new Date(issue.issuedAt), 'dd MMM')}</span>
                         <span>Due: {format(new Date(issue.dueDate), 'dd MMM')}</span>
@@ -1393,10 +1393,10 @@ function ActiveIssuesTab({ profile, setToast }: { profile: UserProfile; setToast
                       </div>
                       {isOverdue && (
                         <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
-                          <Badge className="bg-red-600 text-white font-bold text-[10px]">
+                          <Badge className="bg-red-600 text-white font-bold text-xs">
                             Fine: ₹{currentFine}
                           </Badge>
-                          <span className="text-[10px] text-red-600 font-semibold">
+                          <span className="text-xs text-red-600 font-semibold">
                             ({overdueDays} extra day{overdueDays > 1 ? 's' : ''} @ ₹2/day)
                           </span>
                         </div>
@@ -1562,22 +1562,22 @@ function HistoryTab({ profile, setToast }: { profile: UserProfile; setToast: any
                         <p className="text-sm font-bold text-neutral-900 truncate">{issue.studentName}</p>
                         <StatusBadge status={issue.status} daysLeft={issue.status !== 'returned' ? daysLeft : undefined} />
                         {issue.issuedToTeacher && (
-                          <Badge className="bg-indigo-100 text-indigo-700 text-[10px]">👩‍🏫 Teacher</Badge>
+                          <Badge className="bg-indigo-100 text-indigo-700 text-xs">👩‍🏫 Teacher</Badge>
                         )}
                         {issue.fineAmount !== undefined && issue.fineAmount > 0 && (
-                          <Badge className="bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold">
+                          <Badge className="bg-red-50 text-red-700 border border-red-200 text-xs font-bold">
                             Fine: ₹{issue.fineAmount}
                           </Badge>
                         )}
                       </div>
                       <p className="text-xs text-neutral-500">{issue.bookTitle} · #{issue.sessionNumber}</p>
-                      <div className="flex gap-3 text-[10px] text-neutral-400 mt-0.5 flex-wrap">
+                      <div className="flex gap-3 text-xs text-neutral-400 mt-0.5 flex-wrap">
                         <span>Issued: {format(new Date(issue.issuedAt), 'dd MMM yy')}</span>
                         <span>Due: {format(new Date(issue.dueDate), 'dd MMM yy')}</span>
-                        {issue.returnedAt && <span className="text-emerald-600 font-medium">Returned: {format(new Date(issue.returnedAt), 'dd MMM yy')}</span>}
-                        {issue.reissuedAt && <span className="text-blue-600 font-medium">Reissued ✓</span>}
+                        {issue.returnedAt && <span className="text-emerald-600 font-semibold">Returned: {format(new Date(issue.returnedAt), 'dd MMM yy')}</span>}
+                        {issue.reissuedAt && <span className="text-blue-600 font-semibold">Reissued ✓</span>}
                         {issue.overdueDays !== undefined && issue.overdueDays > 0 && (
-                          <span className="text-red-500 font-medium">{issue.overdueDays}d overdue</span>
+                          <span className="text-red-500 font-semibold">{issue.overdueDays}d overdue</span>
                         )}
                       </div>
                     </div>
@@ -1620,7 +1620,7 @@ function NotificationsPanel({ notifications, unreadCount, studentId }: {
           <Bell className="w-4 h-4 text-amber-500" />
           <span className="text-sm font-bold text-neutral-900">📢 Notifications</span>
           {unreadCount > 0 && (
-            <Badge className="bg-red-500 text-white text-[10px]">{unreadCount} unread</Badge>
+            <Badge className="bg-red-500 text-white text-xs">{unreadCount} unread</Badge>
           )}
         </div>
         {open
@@ -1655,13 +1655,13 @@ function NotificationsPanel({ notifications, unreadCount, studentId }: {
                 {n.message}
               </p>
               <div className="flex items-center justify-between mt-1.5">
-                <span className="text-[10px] text-neutral-400">
+                <span className="text-xs text-neutral-400">
                   {format(new Date(n.createdAt), 'dd MMM yyyy, h:mm a')}
                 </span>
                 {!n.read && (
                   <button
                     onClick={() => markNotificationRead(n.id)}
-                    className="text-[10px] text-primary font-bold hover:underline"
+                    className="text-xs text-primary font-bold hover:underline"
                   >
                     Mark read
                   </button>
@@ -1785,18 +1785,18 @@ function StudentView({ profile, setToast }: { profile: UserProfile; setToast: an
                     <div className="flex items-start justify-between">
                       <div>
                         <p className="text-sm font-bold text-neutral-900">{issue.bookTitle}</p>
-                        <p className="text-[10px] text-neutral-500">{issue.bookAuthors?.join(', ')}</p>
+                        <p className="text-xs text-neutral-500">{issue.bookAuthors?.join(', ')}</p>
                       </div>
                       <StatusBadge status={issue.status} daysLeft={daysLeft} />
                     </div>
-                    <div className="flex gap-4 text-[10px] text-neutral-400 font-mono flex-wrap">
+                    <div className="flex gap-4 text-xs text-neutral-400 font-mono flex-wrap">
                       <span>#{issue.sessionNumber}</span>
                       <span>Due: {format(new Date(issue.dueDate), 'dd MMM')}</span>
                     </div>
 
                     {/* Almira & Shelf Location */}
                     {(book?.almiraNumber || book?.shelfNumber) && (
-                      <div className="text-[11px] text-neutral-700 font-medium flex items-center gap-1.5 bg-white/80 px-2.5 py-1 rounded-xl border border-neutral-200/60 shadow-xs">
+                      <div className="text-xs text-neutral-700 font-semibold flex items-center gap-1.5 bg-white/80 px-2.5 py-1 rounded-xl border border-neutral-200/60 shadow-xs">
                         <span>📍 Location:</span>
                         <span className="font-bold text-neutral-900">Almira: {book.almiraNumber || '—'}</span>
                         <span className="text-neutral-300">·</span>
@@ -1807,7 +1807,7 @@ function StudentView({ profile, setToast }: { profile: UserProfile; setToast: an
                     {isOverdue ? (
                       <div className="p-2.5 rounded-xl bg-red-100/70 border border-red-200 flex items-center justify-between text-xs">
                         <span className="font-bold text-red-700">⚠ Overdue by {overdueDays} day{overdueDays > 1 ? 's' : ''}</span>
-                        <span className="font-black text-red-800 bg-red-200/80 px-2.5 py-0.5 rounded-md text-[11px]">
+                        <span className="font-black text-red-800 bg-red-200/80 px-2.5 py-0.5 rounded-md text-xs">
                           Late Fine: ₹{currentFine} (₹2/day)
                         </span>
                       </div>
@@ -1835,7 +1835,7 @@ function StudentView({ profile, setToast }: { profile: UserProfile; setToast: an
           <EmptyState icon={BookOpen} title="No books found" />
         ) : (
           <>
-            <p className="text-[11px] text-neutral-400 mb-1">
+            <p className="text-xs text-neutral-400 mb-1">
               Showing {booksToShow.length} of {filteredBooks.length} book{filteredBooks.length !== 1 ? 's' : ''}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -1847,23 +1847,23 @@ function StudentView({ profile, setToast }: { profile: UserProfile; setToast: an
                         <div className="w-12 h-16 rounded-lg bg-neutral-100 flex items-center justify-center shrink-0"><BookOpen className="w-5 h-5 text-neutral-300" /></div>}
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-bold text-neutral-900 truncate">{b.title}</p>
-                        <p className="text-[10px] text-neutral-500 truncate">{(b.authors || []).join(', ')}</p>
-                        <p className="text-[10px] text-neutral-400 font-mono">#{b.sessionNumber}</p>
+                        <p className="text-xs text-neutral-500 truncate">{(b.authors || []).join(', ')}</p>
+                        <p className="text-xs text-neutral-400 font-mono">#{b.sessionNumber}</p>
 
                         {/* Almira & Shelf Badges */}
                         <div className="mt-1 flex items-center gap-1.5 flex-wrap">
                           {(b.almiraNumber || b.shelfNumber) ? (
-                            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-neutral-100 border border-neutral-200/80 text-[10px] text-neutral-700">
+                            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-neutral-100 border border-neutral-200/80 text-xs text-neutral-700">
                               <span>📍 Almira: <strong className="text-neutral-900 font-bold">{b.almiraNumber || '—'}</strong></span>
                               <span className="text-neutral-300">·</span>
                               <span>Shelf: <strong className="text-neutral-900 font-bold">{b.shelfNumber || '—'}</strong></span>
                             </div>
                           ) : (
-                            <span className="text-[10px] text-neutral-400">Location: —</span>
+                            <span className="text-xs text-neutral-400">Location: —</span>
                           )}
                         </div>
 
-                        <Badge className={`mt-1.5 text-[10px] ${b.availableCopies > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
+                        <Badge className={`mt-1.5 text-xs ${b.availableCopies > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}`}>
                           {b.availableCopies > 0 ? '✅ Available' : '❌ Issued'}
                         </Badge>
                       </div>
@@ -1900,25 +1900,25 @@ function StudentView({ profile, setToast }: { profile: UserProfile; setToast: an
                   <CardContent className="p-3 flex items-center justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-bold text-neutral-900 truncate">{issue.bookTitle}</p>
-                      <p className="text-[10px] text-neutral-500 truncate">{issue.bookAuthors?.join(', ')}</p>
+                      <p className="text-xs text-neutral-500 truncate">{issue.bookAuthors?.join(', ')}</p>
                       {(book?.almiraNumber || book?.shelfNumber) && (
-                        <p className="text-[10px] text-neutral-500 mt-0.5">
+                        <p className="text-xs text-neutral-500 mt-0.5">
                           📍 Almira: <strong className="text-neutral-800">{book.almiraNumber || '—'}</strong> · Shelf: <strong className="text-neutral-800">{book.shelfNumber || '—'}</strong>
                         </p>
                       )}
-                      <div className="flex gap-3 text-[10px] text-neutral-400 mt-0.5 flex-wrap">
+                      <div className="flex gap-3 text-xs text-neutral-400 mt-0.5 flex-wrap">
                         <span>Issued: {format(new Date(issue.issuedAt), 'dd MMM yy')}</span>
                         <span>Returned: {format(new Date(issue.returnedAt!), 'dd MMM yy')}</span>
-                        {issue.reissuedAt && <span className="text-blue-500 font-medium">Reissued ✓</span>}
+                        {issue.reissuedAt && <span className="text-blue-500 font-semibold">Reissued ✓</span>}
                         {issue.fineAmount !== undefined && issue.fineAmount > 0 && (
                           <span className="text-red-600 font-bold">Fine Paid: ₹{issue.fineAmount}</span>
                         )}
                       </div>
                     </div>
                     <div className="flex flex-col items-end gap-1 shrink-0">
-                      <Badge className="bg-neutral-100 text-neutral-500 text-[10px]">Returned</Badge>
+                      <Badge className="bg-neutral-100 text-neutral-500 text-xs">Returned</Badge>
                       {issue.fineAmount !== undefined && issue.fineAmount > 0 && (
-                        <Badge className="bg-red-50 text-red-700 border border-red-200 text-[9px] font-bold">
+                        <Badge className="bg-red-50 text-red-700 border border-red-200 text-xs font-bold">
                           ₹{issue.fineAmount} Fine
                         </Badge>
                       )}

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, ChangeEvent } from 'react';
+﻿import { useState, useRef, useEffect, ChangeEvent } from 'react';
 import { doc, updateDoc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { getAcademicPrograms } from '../lib/programsCache';
@@ -41,7 +41,7 @@ function StepBar({ current }: { current: number }) {
               {i < current ? <CheckCircle2 className="w-4 h-4" /> : i + 1}
             </div>
             <span
-              className={`mt-1 text-[10px] font-semibold uppercase tracking-wider ${
+              className={`mt-1 text-xs font-semibold uppercase tracking-wider ${
                 i === current ? 'text-primary' : i < current ? 'text-emerald-500' : 'text-neutral-400'
               }`}
             >
@@ -362,7 +362,7 @@ export default function CompleteProfile({ profile }: CompleteProfileProps) {
                         </button>
                       </div>
                       {role === 'teacher' && (
-                        <p className="text-[11px] text-blue-500 font-semibold flex items-center gap-1 pl-1">
+                        <p className="text-xs text-blue-500 font-semibold flex items-center gap-1 pl-1">
                           <span className="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block" />
                           Your account will be <strong>pending HOD approval</strong> before you can access the system.
                         </p>
@@ -415,7 +415,7 @@ export default function CompleteProfile({ profile }: CompleteProfileProps) {
                     <div className="space-y-1.5">
                       <label className="text-sm font-semibold flex items-center gap-2 text-neutral-700">
                         <Hash className="w-4 h-4 text-primary" /> Roll No
-                        <span className="text-neutral-400 font-normal text-xs">(optional)</span>
+                        <span className="text-neutral-400 font-semibold text-xs">(optional)</span>
                       </label>
                       <Input
                         id="cp-rollno"
@@ -440,7 +440,7 @@ export default function CompleteProfile({ profile }: CompleteProfileProps) {
                         className="bg-neutral-50 border-neutral-200 focus:bg-white h-11"
                       />
                       {phone.length > 0 && phone.length < 10 && (
-                        <p className="text-xs text-amber-600 font-medium">{10 - phone.length} more digits needed</p>
+                        <p className="text-xs text-amber-600 font-semibold">{10 - phone.length} more digits needed</p>
                       )}
                     </div>
 
@@ -493,17 +493,17 @@ export default function CompleteProfile({ profile }: CompleteProfileProps) {
                       {/* Upload state badge */}
                       <div className="h-5">
                         {photoUploadState === 'uploading' && (
-                          <p className="text-[11px] text-primary font-bold uppercase tracking-widest flex items-center gap-1.5">
+                          <p className="text-xs text-primary font-bold uppercase tracking-widest flex items-center gap-1.5">
                             <Loader2 className="w-3 h-3 animate-spin" /> Uploading…
                           </p>
                         )}
                         {photoUploadState === 'done' && (
-                          <p className="text-[11px] text-emerald-600 font-bold uppercase tracking-widest flex items-center gap-1.5">
+                          <p className="text-xs text-emerald-600 font-bold uppercase tracking-widest flex items-center gap-1.5">
                             <CheckCircle2 className="w-3 h-3" /> Photo ready!
                           </p>
                         )}
                         {photoUploadState === 'error' && (
-                          <p className="text-[11px] text-red-500 font-bold uppercase tracking-widest">Upload failed — will retry on save</p>
+                          <p className="text-xs text-red-500 font-bold uppercase tracking-widest">Upload failed — will retry on save</p>
                         )}
                       </div>
 
@@ -554,7 +554,7 @@ export default function CompleteProfile({ profile }: CompleteProfileProps) {
                     </div>
 
                     {error && (
-                      <div className="p-3 bg-red-50 text-red-600 text-xs rounded-lg border border-red-100 font-medium">
+                      <div className="p-3 bg-red-50 text-red-600 text-xs rounded-lg border border-red-100 font-semibold">
                         {error}
                       </div>
                     )}
@@ -580,7 +580,7 @@ export default function CompleteProfile({ profile }: CompleteProfileProps) {
                       </Button>
                     </div>
                     {!capturedImage && (
-                      <p className="text-center text-[11px] text-neutral-400">
+                      <p className="text-center text-xs text-neutral-400">
                         A photo is recommended but not required to proceed.
                       </p>
                     )}
@@ -621,7 +621,7 @@ export default function CompleteProfile({ profile }: CompleteProfileProps) {
 
           {/* Footer */}
           <div className="px-8 py-3 bg-neutral-50 border-t border-neutral-100 text-center">
-            <p className="text-[10px] text-neutral-400 uppercase font-bold tracking-widest">
+            <p className="text-xs text-neutral-400 uppercase font-bold tracking-widest">
               {config.instituteName} {config.instituteSubtitle}
             </p>
           </div>

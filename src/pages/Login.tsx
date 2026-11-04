@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { signInWithGoogle, signInWithEmailAndPassword, createUserWithEmailAndPassword, db, storage, auth } from '../lib/firebase';
 import { getAcademicPrograms } from '../lib/programsCache';
 import { doc, setDoc } from 'firebase/firestore';
@@ -391,7 +391,7 @@ export default function Login() {
                   >
                     {/* ── Profile Photo ─────────────────────────────────── */}
                     <div className="space-y-2">
-                      <label className="text-xs font-black uppercase tracking-widest text-neutral-500">Profile Photo <span className="text-neutral-400 font-normal normal-case">(optional)</span></label>
+                      <label className="text-xs font-black uppercase tracking-widest text-neutral-500">Profile Photo <span className="text-neutral-400 font-semibold normal-case">(optional)</span></label>
 
                       <div className="flex flex-col items-center gap-3">
                         {/* Avatar preview / camera feed */}
@@ -486,7 +486,7 @@ export default function Login() {
                           </SelectContent>
                         </Select>
                         {role === 'teacher' && (
-                          <p className="text-[10px] text-blue-500 pl-1 flex items-center gap-1 mt-1">
+                          <p className="text-xs text-blue-500 pl-1 flex items-center gap-1 mt-1">
                             <Clock className="w-3 h-3" />
                             Account will be <strong>Pending</strong> — HOD must approve before you can log in.
                           </p>

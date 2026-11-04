@@ -134,7 +134,7 @@ export async function extractFromGemini(photoUrls: string[]): Promise<ExtractedB
       })
     );
 
-    const modelsToTry = ['gemini-2.5-flash', 'gemini-3.6-flash', 'gemini-flash-latest'];
+    const modelsToTry = ['gemini-2.5-flash'];
     let text = '';
     for (const model of modelsToTry) {
       try {
@@ -220,7 +220,7 @@ export async function extractFromFiles(files: File[]): Promise<ExtractedBookInfo
       }))
     );
 
-    const modelsToTry = ['gemini-2.5-flash', 'gemini-3.6-flash', 'gemini-flash-latest'];
+    const modelsToTry = ['gemini-2.5-flash'];
     let text = '';
     let lastError: any = null;
 

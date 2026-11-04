@@ -223,7 +223,7 @@ export default function Dashboard({ profile }: DashboardProps) {
         <div className="flex items-center gap-2 bg-white px-2 py-1.5 rounded-2xl border border-neutral-100 shadow-sm max-w-xs">
           <BookOpen className="w-4 h-4 text-neutral-400 shrink-0 ml-1" />
           <Select value={selectedCourse} onValueChange={setSelectedCourse}>
-            <SelectTrigger className="border-none focus:ring-0 shadow-none bg-transparent font-medium text-sm">
+            <SelectTrigger className="border-none focus:ring-0 shadow-none bg-transparent font-semibold text-sm">
               <SelectValue placeholder="All Classrooms">
                 {selectedCourse === 'all' ? 'All Classrooms' : courses.find(c=>c.id===selectedCourse)?.name ?? 'All Classrooms'}
               </SelectValue>
@@ -247,8 +247,8 @@ export default function Dashboard({ profile }: DashboardProps) {
       {/* Quick Access Panels */}
       <section>
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono">Quick Access</h3>
-          <span className="text-[10px] text-neutral-300 font-mono">{visiblePanels.length} panels</span>
+          <h3 className="text-sm font-extrabold text-neutral-500 uppercase tracking-widest flex items-center gap-2">Quick Access</h3>
+          <span className="text-xs text-neutral-400 font-bold">{visiblePanels.length} panels</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4">
           {visiblePanels.map((panel, idx) => {
@@ -287,8 +287,8 @@ export default function Dashboard({ profile }: DashboardProps) {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-bold text-neutral-900 text-sm truncate">{a.title}</p>
-                    <p className="text-[10px] text-neutral-400 font-mono mt-0.5">{course?.name}</p>
-                    <span className={cn('text-[10px] font-black px-1.5 py-0.5 rounded-full mt-1 inline-block', submitted?'bg-emerald-200 text-emerald-800':daysLeft<=0?'bg-red-200 text-red-800 animate-pulse':daysLeft===1?'bg-amber-200 text-amber-800':'bg-neutral-200 text-neutral-600')}>
+                    <p className="text-xs text-neutral-400 font-mono mt-0.5">{course?.name}</p>
+                    <span className={cn('text-xs font-black px-1.5 py-0.5 rounded-full mt-1 inline-block', submitted?'bg-emerald-200 text-emerald-800':daysLeft<=0?'bg-red-200 text-red-800 animate-pulse':daysLeft===1?'bg-amber-200 text-amber-800':'bg-neutral-200 text-neutral-600')}>
                       {submitted?'Done ✓':daysLeft<=0?'Overdue':daysLeft===1?'Tomorrow':`${daysLeft}d left`}
                     </span>
                   </div>
@@ -305,7 +305,7 @@ export default function Dashboard({ profile }: DashboardProps) {
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-xs font-black text-neutral-400 uppercase tracking-widest font-mono flex items-center gap-2">
               <BookMarked className="w-3 h-3" /> My Library Books
-              {studentOverdueCount>0 && <span className="text-[10px] bg-red-100 text-red-700 font-black px-2 py-0.5 rounded-full animate-pulse">{studentOverdueCount} OVERDUE</span>}
+              {studentOverdueCount>0 && <span className="text-xs bg-red-100 text-red-700 font-black px-2 py-0.5 rounded-full animate-pulse">{studentOverdueCount} OVERDUE</span>}
             </h3>
             <Link to="/library" className="text-xs font-bold text-primary hover:underline flex items-center gap-1">View All <ArrowRight className="w-3 h-3" /></Link>
           </div>
@@ -317,8 +317,8 @@ export default function Dashboard({ profile }: DashboardProps) {
                 <Link key={issue.id} to="/library" className={cn('shrink-0 w-44 p-3 rounded-2xl border text-xs transition-all hover:shadow-md', isPast?'bg-red-50 border-red-200':daysLeft<=2?'bg-amber-50 border-amber-200':'bg-neutral-50 border-neutral-100')}>
                   <BookMarked className="w-4 h-4 text-primary mb-1.5" />
                   <p className="font-bold text-neutral-900 truncate">{issue.bookTitle}</p>
-                  <p className="text-[10px] text-neutral-400 font-mono mt-0.5">Due: {due.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</p>
-                  <span className={cn('text-[10px] font-black px-1.5 py-0.5 rounded-full mt-1 inline-block', isPast?'bg-red-200 text-red-800':daysLeft<=2?'bg-amber-200 text-amber-800':'bg-emerald-100 text-emerald-800')}>
+                  <p className="text-xs text-neutral-400 font-mono mt-0.5">Due: {due.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</p>
+                  <span className={cn('text-xs font-black px-1.5 py-0.5 rounded-full mt-1 inline-block', isPast?'bg-red-200 text-red-800':daysLeft<=2?'bg-amber-200 text-amber-800':'bg-emerald-100 text-emerald-800')}>
                     {isPast?'Overdue':`${daysLeft}d left`}
                   </span>
                 </Link>
@@ -342,9 +342,9 @@ function StatCard({ title, value, sub, icon: Icon, iconBg, iconColor, alert, ale
           <CardContent className="p-4 md:p-5 flex flex-col justify-between h-full">
             <div className="flex items-start justify-between">
               <div className="min-w-0 flex-1 pr-2">
-                <p className="text-[10px] font-black text-neutral-400 uppercase tracking-widest font-mono">{title}</p>
-                <h3 className={cn('text-2xl md:text-3xl font-bold tracking-tighter mt-1', alert?'text-red-600':'text-neutral-900')}>{value}</h3>
-                <p className={cn('text-[11px] font-medium mt-1 truncate', alert?'text-red-500 font-bold':'text-neutral-400')}>{alert&&alertMsg?alertMsg:sub}</p>
+                <p className="text-xs font-extrabold text-neutral-900 uppercase tracking-widest">{title}</p>
+                <h3 className={cn('text-2xl md:text-3xl font-black tracking-tighter mt-1', alert?'text-red-600':'text-neutral-900')}>{value}</h3>
+                <p className={cn('text-xs font-bold mt-1 truncate', alert?'text-red-500':'text-neutral-700')}>{alert&&alertMsg?alertMsg:sub}</p>
               </div>
               <div className={cn('p-2.5 md:p-3 rounded-2xl shrink-0 transition-transform group-hover:scale-110 duration-200', iconBg)}>
                 <Icon className={cn('w-5 h-5 md:w-6 md:h-6', iconColor)} />
@@ -359,44 +359,73 @@ function StatCard({ title, value, sub, icon: Icon, iconBg, iconColor, alert, ale
 
 function PanelCard({ panel, idx, extraBadge, extraBadgeColor }: { key?: string | number; panel: NavPanel; idx: number; extraBadge?: string; extraBadgeColor?: string; }) {
   const Icon = panel.icon;
+  const hasTabs = panel.tabs && panel.tabs.length > 0;
+  const [expanded, setExpanded] = useState(false);
+
   return (
     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: idx*0.04 }}>
-      <Card className="border border-neutral-100 shadow-sm bg-white overflow-hidden group hover:shadow-lg hover:-translate-y-1 transition-all duration-200">
-        <Link to={panel.path} className={cn('block p-4 pb-3 bg-gradient-to-br', panel.gradient)}>
+      <Card className={cn(
+        'border shadow-sm bg-white overflow-hidden transition-all duration-200',
+        expanded ? 'border-primary/30 shadow-lg' : 'border-neutral-100 hover:shadow-md hover:-translate-y-0.5'
+      )}>
+        {/* ── Clickable header ── */}
+        <div
+          className={cn('block p-4 pb-3 bg-gradient-to-br cursor-pointer select-none', panel.gradient)}
+          onClick={() => hasTabs ? setExpanded(prev => !prev) : undefined}
+        >
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
-              <div className={cn('p-2.5 rounded-2xl shrink-0 transition-transform group-hover:scale-110', panel.iconBg)}>
+              <div className={cn('p-2.5 rounded-2xl shrink-0 transition-transform duration-200', panel.iconBg, expanded && 'scale-110')}>
                 <Icon className={cn('w-5 h-5', panel.iconColor)} />
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="font-bold text-neutral-900 text-sm">{panel.title}</h4>
-                  {panel.highlight && <span className="flex items-center gap-0.5 text-[9px] font-black bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse inline-block mr-0.5" />LIVE</span>}
-                  {extraBadge && <span className={cn('text-[9px] font-black px-1.5 py-0.5 rounded-full', extraBadgeColor||'bg-amber-100 text-amber-700')}>{extraBadge}</span>}
+                  {/* Title navigates directly */}
+                  <Link
+                    to={panel.path}
+                    onClick={e => e.stopPropagation()}
+                    className="font-bold text-neutral-900 text-sm hover:text-primary transition-colors"
+                  >
+                    {panel.title}
+                  </Link>
+                  {panel.highlight && <span className="flex items-center gap-0.5 text-xs font-black bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse inline-block mr-0.5" />LIVE</span>}
+                  {extraBadge && <span className={cn('text-xs font-black px-1.5 py-0.5 rounded-full', extraBadgeColor||'bg-amber-100 text-amber-700')}>{extraBadge}</span>}
                 </div>
-                <p className="text-[11px] text-neutral-500 mt-0.5">{panel.subtitle}</p>
+                <p className="text-xs text-neutral-600 font-semibold mt-0.5">{panel.subtitle}</p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-neutral-300 group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0 mt-0.5" />
+            {/* Arrow — rotates when expanded */}
+            <motion.div animate={{ rotate: expanded ? 90 : 0 }} transition={{ duration: 0.2 }}>
+              <ArrowRight className={cn('w-4 h-4 transition-colors shrink-0 mt-0.5', expanded ? 'text-primary' : 'text-neutral-300')} />
+            </motion.div>
           </div>
-        </Link>
-        {panel.tabs && panel.tabs.length > 0
-          ? <div className="border-t border-neutral-100 divide-y divide-neutral-50">
-              {panel.tabs.map((tab, ti) => (
-                <Link key={ti} to={tab.path} className="flex items-center justify-between px-4 py-2.5 hover:bg-neutral-50 transition-colors group/tab">
-                  <span className="text-xs font-semibold text-neutral-600 group-hover/tab:text-primary transition-colors">{tab.label}</span>
-                  <div className="flex items-center gap-2">
-                    {tab.badge && <span className={cn('text-[9px] font-black px-1.5 py-0.5 rounded-full', tab.badgeColor||'bg-neutral-100 text-neutral-500')}>{tab.badge}</span>}
-                    <ChevronRight className="w-3.5 h-3.5 text-neutral-300 group-hover/tab:text-primary transition-all" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          : <Link to={panel.path} className="flex items-center justify-between px-4 py-2.5 hover:bg-neutral-50 transition-colors group/tab border-t border-neutral-50">
-              <span className="text-xs font-semibold text-neutral-400 group-hover/tab:text-primary transition-colors">Open {panel.title}</span>
-              <ChevronRight className="w-3.5 h-3.5 text-neutral-300 group-hover/tab:text-primary transition-colors" />
-            </Link>
-        }
+        </div>
+
+        {/* ── Expandable tabs — only shown after click ── */}
+        <motion.div
+          initial={false}
+          animate={expanded ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
+          transition={{ duration: 0.22, ease: 'easeInOut' }}
+          style={{ overflow: 'hidden' }}
+        >
+          {hasTabs
+            ? <div className="border-t border-neutral-100 divide-y divide-neutral-50">
+                {panel.tabs!.map((tab, ti) => (
+                  <Link key={ti} to={tab.path} className="flex items-center justify-between px-4 py-2.5 hover:bg-neutral-50 transition-colors group/tab">
+                    <span className="text-xs font-semibold text-neutral-700 group-hover/tab:text-primary transition-colors">{tab.label}</span>
+                    <div className="flex items-center gap-2">
+                      {tab.badge && <span className={cn('text-xs font-black px-1.5 py-0.5 rounded-full', tab.badgeColor||'bg-neutral-100 text-neutral-500')}>{tab.badge}</span>}
+                      <ChevronRight className="w-3.5 h-3.5 text-neutral-300 group-hover/tab:text-primary transition-all" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            : <Link to={panel.path} className="flex items-center justify-between px-4 py-2.5 hover:bg-neutral-50 transition-colors group/tab border-t border-neutral-50">
+                <span className="text-xs font-semibold text-neutral-400 group-hover/tab:text-primary transition-colors">Open {panel.title}</span>
+                <ChevronRight className="w-3.5 h-3.5 text-neutral-300 group-hover/tab:text-primary transition-colors" />
+              </Link>
+          }
+        </motion.div>
       </Card>
     </motion.div>
   );

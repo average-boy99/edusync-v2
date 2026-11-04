@@ -2,7 +2,7 @@
 # IKGPTU Attendance System Pro (EduSync) — Project Documentation Guide & Index
 
 > **Status:** Active Reference & Sitemapper  
-> **Last Updated:** 2026-10-07  
+> **Last Updated:** 2026-10-13  
 > This file serves as the primary master directory and navigational roadmap for all system documentation in the project.
 
 ---
@@ -17,7 +17,7 @@ All foundational project documentation files reside in the canonical [`docs/`](f
 | **[architecture.md](file:///c:/Users/sabri786/Downloads/Edusync-main%20%281%29/IKGPTU_Attendance_System-main/docs/architecture.md)** | `docs/architecture.md` | **System Architecture & Structure**: Explains application topology, routing hierarchy, data flow, serverless micro-APIs, full directory map, and Firestore collection schemas. | 1. App Flow & Diagrams<br>2. Complete Folder & File Tree<br>3. Tech Stack (Vite, React 19, Gemini 2.5 Flash, ESP32)<br>4. Firestore Collections (14 collections) |
 | **[rules.md](file:///c:/Users/sabri786/Downloads/Edusync-main%20%281%29/IKGPTU_Attendance_System-main/docs/rules.md)** | `docs/rules.md` | **Development & AI Rules**: Strict standards governing developer and AI actions, approved library whitelist, fail-closed verification policies, and anti-patterns. | 1. Approved Whitelist (React 19, Tailwind 4, SheetJS)<br>2. Core Patterns (Service layer abstraction, pre-flight HEAD)<br>3. AI Boundaries (No PII, no unapproved writes)<br>4. What to Avoid (Forbidden packages, shell anti-patterns) |
 | **[phases.md](file:///c:/Users/sabri786/Downloads/Edusync-main%20%281%29/IKGPTU_Attendance_System-main/docs/phases.md)** | `docs/phases.md` | **Project Phases & Roadmap**: Comprehensive tracking of completed phases (0–7), active phase (Phase 8 Hardware at 90%), and forward roadmap (Phases 9–12). | 1. Phase Overview Matrix<br>2. Detailed Completed Phase Checklists<br>3. Active Phase 8 (ESP32 + RC522 + Room ID)<br>4. Forward Roadmap (Phases 9–12) |
-| **[design.md](file:///c:/Users/sabri786/Downloads/Edusync-main%20%281%29/IKGPTU_Attendance_System-main/docs/design.md)** | `docs/design.md` | **Design System & UI Specs**: Single source of truth for visual tokens, OKLCH color palettes, Google Fonts, typography scales, and specialized UI components. | 1. OKLCH Theme Colors (Light & Dark mode)<br>2. Typography Scale & Fonts (Inter, Space Grotesk, JetBrains Mono)<br>3. Specialized Components (MST 2-card, Room ID badge)<br>4. Responsive Rules (44px touch targets) |
+| **[design.md](file:///c:/Users/sabri786/Downloads/Edusync-main%20%281%29/IKGPTU_Attendance_System-main/docs/design.md)** | `docs/design.md` | **Design System & UI Specs**: Single source of truth for visual tokens, OKLCH color palettes, Google Fonts, typography scales, and specialized UI components. | 1. OKLCH Theme Colors (Light & Dark mode)<br>2. Typography Scale & Fonts (**Inter only** — unified; JetBrains Mono for codes)<br>3. Specialized Components (MST 2-card, Room ID badge)<br>4. Responsive Rules (44px touch targets) |
 | **[memory.md](file:///c:/Users/sabri786/Downloads/Edusync-main%20%281%29/IKGPTU_Attendance_System-main/docs/memory.md)** | `docs/memory.md` | **Session Memory & Progress Log**: Persistent state bridge between sessions. Tracks active files, historical changelogs, configuration parameters, and open technical debt. | 1. Current Focus & Active Phase<br>2. Historical Changelog & Commits<br>3. Active & Monitored Files<br>4. Known Issues & Tech Debt<br>5. Key Config & Facts |
 | **[ASSESSMENT_SYSTEM_SPEC.md](file:///c:/Users/sabri786/Downloads/Edusync-main%20%281%29/IKGPTU_Attendance_System-main/docs/ASSESSMENT_SYSTEM_SPEC.md)** | `docs/ASSESSMENT_SYSTEM_SPEC.md` | **Academic Assessment Specifications**: In-depth specification of IKGPTU evaluation formulas, internal grading weights, MST scaling, and assignment computations. | 1. IKGPTU Grading Policies<br>2. Internal Assessment Weightage (40 marks)<br>3. External Exam Formula (60 marks)<br>4. Pass/Fail Thresholds |
 | **[HOD_CONTROL_PANEL_SPEC.md](file:///c:/Users/sabri786/Downloads/Edusync-main%20%281%29/IKGPTU_Attendance_System-main/docs/HOD_CONTROL_PANEL_SPEC.md)** | `docs/HOD_CONTROL_PANEL_SPEC.md` | **HOD Control Panel & Multi-Stream Specifications**: Multi-department architecture, stream-scoped batches/students, and unified "Assign Role" tab (Library, RFID, Labs). | 1. Stream Ownership Architecture<br>2. Dedicated "Assign Role" Tab<br>3. Batch Creation & Student Routing<br>4. Lab Allotment Schema |
@@ -618,4 +618,106 @@ Added interactive difficulty level selector to AI paper generation UI:
 - When major UI/UX changes or page restructuring happens
 - When mobile responsiveness or layout changes are made
 
+---
+
+## 8. Session Changelog — 2026-10-13
+
+> Typography & font consistency overhaul across the entire application.
+
+### 8.1 Global Typography Overhaul — Unified Font + Bold Weights
+
+**Goal:** Make all text use the same font (Inter), be bold/semi-bold everywhere, and increase base font size from ~14px to ~17px for readability.
+
+**Root Causes Identified (3 separate problems):**
+1. `@layer utilities` always wins over `@layer base` in CSS cascade — CSS layer priority, not specificity.
+2. Arbitrary px classes (`text-[10px]`, `text-[9px]`) baked into JSX cannot be overridden by CSS at all.
+3. 162+ `font-medium` (weight 500) class instances were never upgraded.
+
+**Files Modified:** `src/index.css` + 28 component/page `.tsx` files.
+
+#### `src/index.css` Changes
+
+| Setting | Before | After |
+|---------|--------|-------|
+| Google Fonts | Inter, Space Grotesk, JetBrains Mono, Playfair Display | **Inter** + JetBrains Mono only |
+| `--font-display`, `--font-serif`, `--font-heading` | Space Grotesk / Playfair | All → **Inter** |
+| Base font size (`html`) | `87.5%` (~14px) | **`106.25%` (~17px)** |
+| Global font-weight | default 400 | **600 Semi-Bold** (unlayered CSS — highest cascade priority) |
+| Heading weight | varies | **700 Bold** |
+| Mobile headings | shrunk to 1.25rem | **1.4rem + Bold** (readable, not compressed) |
+
+> **Critical fix:** Font overrides placed **outside any `@layer` block** at the bottom of `index.css`. Unlayered CSS is the highest priority tier in the CSS cascade and always beats Tailwind `@layer utilities`.
+
+#### Bulk JSX Component Updates
+
+| Pattern Replaced | Files Affected | Replacement |
+|-----------------|---------------|-------------|
+| `text-[9px]`, `text-[10px]`, `text-[11px]`, `text-[12px]` | 22 files | → `text-xs` |
+| `text-[13px]`, `text-[14px]` | 22 files | → `text-sm` |
+| `font-normal`, `font-light`, `font-thin`, `font-extralight` | 10 files | → `font-semibold` |
+| `font-medium` | 28 files | → `font-semibold` |
+| `StatCard` title/sub labels (`Dashboard.tsx`) | 1 file | `text-[10px] font-mono` → `text-xs font-extrabold` |
+| Section headings (`Dashboard.tsx`) | 1 file | `text-xs font-mono` → `text-sm font-extrabold` |
+
+#### Active Typography Standard (from 2026-10-13)
+
+| Font Family | Usage | Minimum Weight |
+|-------------|-------|----------------|
+| **Inter** | ALL text — body, headings, labels, buttons, nav, tables, inputs | 600 (body) / 700 (h1–h6) |
+| **JetBrains Mono** | Room IDs, RFID UIDs, join codes, timestamps ONLY | 600 |
+
+> **Rule for all future development:**
+> - ❌ Never use `text-[Npx]` arbitrary sizes — use Tailwind scale: `text-xs`, `text-sm`, `text-base`, etc.
+> - ❌ Never use `font-normal`, `font-light`, `font-thin`, or `font-medium` for visible UI text.
+> - ✅ Use `font-semibold` (600) minimum for all UI text, `font-bold`/`font-extrabold` for labels/headings.
+
+---
+
+### 8.2 StatCard Text Contrast & Label Styling (`src/pages/Dashboard.tsx`)
+
+**Goal:** Provide maximum contrast and legibility for stat card headers and metrics.
+
+| Element | Previous Style | New Style | Rationale |
+|---------|----------------|-----------|-----------|
+| **StatCard Title** (`ATTENDANCE`, `ACTIVE CLASSES`, `AVG. INTERNAL`, `DEADLINES`) | `text-xs font-extrabold text-neutral-500 uppercase tracking-widest` | `text-xs font-extrabold text-neutral-900 uppercase tracking-widest` | High-contrast pure black text (`text-neutral-900`) for instant visual hierarchy |
+| **StatCard Metric Value** | `text-2xl md:text-3xl font-bold` | `text-2xl md:text-3xl font-black tracking-tighter` | `font-black` (900 weight) for clear prominence |
+| **StatCard Subtitle/Alert** | `text-xs font-medium text-neutral-400` | `text-xs font-bold text-neutral-700` (`text-red-500` on alert) | Enhanced visibility over light gray |
+
+---
+
+### 8.3 Dashboard Quick Access Interactive Accordion Panels (`src/pages/Dashboard.tsx`)
+
+**Goal:** Equalize uneven card heights ("ye box uper neche hai") across quick access cards and provide an intuitive on-demand drawer for nested navigation.
+
+**Problem:**
+Previously, quick access cards containing sub-tabs (such as Attendance, MST, Classrooms) rendered their tabs permanently expanded below the header. Cards without sub-tabs were much shorter, resulting in an uneven, jagged grid layout.
+
+**Solution & Implementation:**
+1. **Interactive Toggle Header:**
+   - Wrapped card headers in a clickable container with `expanded` state (`useState(false)`).
+   - Clicking the header gradient opens/collapses the sub-tab tray (`onClick={() => hasTabs ? setExpanded(prev => !prev) : undefined}`).
+   - Direct link navigation on the panel title is preserved via `e.stopPropagation()` on the `<Link>` tag.
+
+2. **Animated Indicator Arrow:**
+   - The purple/primary arrow icon (`ArrowRight`) smoothly rotates 90 degrees downward when expanded using Framer Motion:
+     ```tsx
+     <motion.div animate={{ rotate: expanded ? 90 : 0 }} transition={{ duration: 0.2 }}>
+       <ArrowRight className={cn('w-4 h-4 transition-colors shrink-0 mt-0.5', expanded ? 'text-primary' : 'text-neutral-300')} />
+     </motion.div>
+     ```
+
+3. **Smooth Accordion Expansion:**
+   - Nested sub-tabs are animated using `framer-motion`:
+     ```tsx
+     <motion.div
+       initial={false}
+       animate={expanded ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
+       transition={{ duration: 0.22, ease: 'easeInOut' }}
+       style={{ overflow: 'hidden' }}
+     >
+     ```
+
+4. **Grid Alignment & Visual Feedback:**
+   - All quick access cards now share uniform, equal initial heights in the grid.
+   - When expanded, the card highlights with `border-primary/30 shadow-lg` and scales the icon (`scale-110`), giving clear tactile focus to the user.
 

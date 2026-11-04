@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef, useCallback, memo } from 'react';
+﻿import { useState, useEffect, useMemo, useRef, useCallback, memo } from 'react';
 import { UserProfile, AttendanceRecord, Course } from '../types';
 import { db } from '../lib/firebase';
 import {
@@ -356,7 +356,7 @@ export default function Attendance({ profile }: AttendanceProps) {
       <div className="bg-white rounded-2xl border border-neutral-100 shadow-sm p-4 flex items-center gap-3">
         <GraduationCap className="w-5 h-5 text-neutral-400 shrink-0" />
         <Select value={selectedCourse} onValueChange={v => setSelectedCourse(v)}>
-          <SelectTrigger className="flex-1 border-neutral-200 bg-neutral-50 rounded-xl h-11 font-medium">
+          <SelectTrigger className="flex-1 border-neutral-200 bg-neutral-50 rounded-xl h-11 font-semibold">
             <SelectValue placeholder={isTeacher ? 'Select a classroom…' : 'Select Course'}>
               {selectedCourse
                 ? courses.find(c => c.id === selectedCourse)?.name ?? 'Select Course'

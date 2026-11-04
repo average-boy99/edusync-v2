@@ -241,7 +241,7 @@ function RenderLine({ line, idx }: { key?: React.Key; line: string; idx: number 
   if (numMatch) {
     return (
       <div key={idx} className="flex items-start gap-3 py-1">
-        <span className="min-w-[22px] h-[22px] rounded-full bg-current/10 text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">
+        <span className="min-w-[22px] h-[22px] rounded-full bg-current/10 text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
           {numMatch[1]}
         </span>
         <span className="text-sm leading-relaxed flex-1"><InlineText text={numMatch[2]} /></span>
@@ -346,9 +346,13 @@ function ChatBubbleText({ text }: { text: string }) {
 
 /* ──────────────────── Main Component ─────────────────────────────────────── */
 
-interface Props { profile: { uid: string; name: string } | null; language: LanguageMode; }
+interface Props {
+  profile: { uid: string; name: string } | null;
+  language: LanguageMode;
+  onApiQuotaExceeded?: () => void;
+}
 
-export default function SyllabusStudyMode({ profile, language }: Props) {
+export default function SyllabusStudyMode({ profile, language, onApiQuotaExceeded }: Props) {
   const isH = language === 'hinglish';
   const uid = profile?.uid || '';
 
@@ -613,7 +617,7 @@ Keep answer SHORT and CLEAR (100-220 words). Be direct and helpful.`;
             <label className="text-xs font-bold text-neutral-600 block mb-1.5">Subject Name *</label>
             <input type="text" value={subjectInput} onChange={e => setSubjectInput(e.target.value)}
               placeholder="e.g. Data Structures & Algorithms"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-neutral-50 text-sm font-medium focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10" />
+              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-neutral-50 text-sm font-semibold focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10" />
           </div>
           <div onClick={() => fileInputRef.current?.click()}
             className={cn('border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all',
@@ -642,7 +646,7 @@ Keep answer SHORT and CLEAR (100-220 words). Be direct and helpful.`;
             <label className="text-xs font-bold text-neutral-600 block mb-1.5">Or Paste Syllabus Text</label>
             <textarea value={syllabusText} onChange={e => setSyllabusText(e.target.value)} rows={5}
               placeholder="Unit 1: Arrays, Linked Lists, Stacks, Queues\nUnit 2: Trees, Binary Search Trees\nUnit 3: Graphs, Shortest Paths..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-neutral-50 text-xs font-medium focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 resize-none" />
+              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 bg-neutral-50 text-xs font-semibold focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 resize-none" />
           </div>
           {uploadError && (
             <div className="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
@@ -674,7 +678,7 @@ Keep answer SHORT and CLEAR (100-220 words). Be direct and helpful.`;
       {/* Top Bar */}
       <div className="flex items-center justify-between gap-2">
         <div>
-          <p className="text-[10px] font-mono font-bold text-purple-500 uppercase tracking-widest">{isH ? 'Padhna Jari Hai' : 'Study in Progress'}</p>
+          <p className="text-xs font-mono font-bold text-purple-500 uppercase tracking-widest">{isH ? 'Padhna Jari Hai' : 'Study in Progress'}</p>
           <h2 className="text-base sm:text-lg font-black text-neutral-900 tracking-tight">{session.subjectName}</h2>
         </div>
         <div className="flex items-center gap-3">
@@ -698,7 +702,7 @@ Keep answer SHORT and CLEAR (100-220 words). Be direct and helpful.`;
                 ui === cu ? 'bg-purple-600 text-white border-purple-600 shadow-sm' : 'bg-white text-neutral-600 border-neutral-200 hover:border-purple-300')}>
               <span>Unit {ui + 1}</span>
               {done > 0 && (
-                <span className={cn('text-[9px] px-1.5 py-0.5 rounded-full font-mono', ui === cu ? 'bg-white/25 text-white' : 'bg-purple-100 text-purple-700')}>
+                <span className={cn('text-xs px-1.5 py-0.5 rounded-full font-mono', ui === cu ? 'bg-white/25 text-white' : 'bg-purple-100 text-purple-700')}>
                   {done}/{u.topics.length}
                 </span>
               )}
@@ -711,7 +715,7 @@ Keep answer SHORT and CLEAR (100-220 words). Be direct and helpful.`;
       <div className="flex gap-1.5 overflow-x-auto scrollbar-hide pb-0.5">
         {unit?.topics.map((t, ti) => (
           <button key={ti} onClick={() => navTo(cu, ti)}
-            className={cn('flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap shrink-0 transition-all border max-w-[160px]',
+            className={cn('flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all border max-w-[160px]',
               ti === ct ? 'bg-indigo-100 text-indigo-700 border-indigo-300 shadow-sm'
                 : t.done ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                   : 'bg-white text-neutral-500 border-neutral-200 hover:border-purple-200')}>
@@ -726,13 +730,13 @@ Keep answer SHORT and CLEAR (100-220 words). Be direct and helpful.`;
         {/* Card header */}
         <div className="px-5 py-4 bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-900 text-white flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-mono text-purple-300 uppercase tracking-widest mb-0.5">{unit?.name}</p>
+            <p className="text-xs font-mono text-purple-300 uppercase tracking-widest mb-0.5">{unit?.name}</p>
             <h3 className="text-sm sm:text-base font-black text-white leading-snug">{curTopic?.name || 'Loading...'}</h3>
           </div>
           <div className="flex flex-col items-end gap-1">
-            <span className="text-[10px] font-mono text-purple-300">{flatIdx + 1} / {totalTopics}</span>
+            <span className="text-xs font-mono text-purple-300">{flatIdx + 1} / {totalTopics}</span>
             {curTopic?.done && (
-              <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-bold">
+              <span className="flex items-center gap-1 text-xs text-emerald-400 font-bold">
                 <CheckCircle2 className="w-3 h-3" /> Done
               </span>
             )}
@@ -785,7 +789,7 @@ Keep answer SHORT and CLEAR (100-220 words). Be direct and helpful.`;
                       <div key={i} className="w-2 h-2 rounded-full bg-purple-400 animate-bounce" style={{ animationDelay: `${i*0.18}s` }} />
                     ))}
                   </div>
-                  <span className="text-xs text-purple-500 font-medium">{isH ? 'Samjha raha hoon...' : 'Generating...'}</span>
+                  <span className="text-xs text-purple-500 font-semibold">{isH ? 'Samjha raha hoon...' : 'Generating...'}</span>
                 </div>
               )}
             </div>
@@ -806,7 +810,7 @@ Keep answer SHORT and CLEAR (100-220 words). Be direct and helpful.`;
               <MessageSquare className="w-3.5 h-3.5" />
               {isH ? 'Doubt Poochho' : 'Ask Doubt'}
               {curChat.length > 0 && (
-                <span className={cn('w-5 h-5 rounded-full text-[10px] font-black flex items-center justify-center', showChat ? 'bg-white/20 text-white' : 'bg-indigo-600 text-white')}>
+                <span className={cn('w-5 h-5 rounded-full text-xs font-black flex items-center justify-center', showChat ? 'bg-white/20 text-white' : 'bg-indigo-600 text-white')}>
                   {curChat.filter(m => m.role === 'user').length}
                 </span>
               )}
@@ -830,11 +834,11 @@ Keep answer SHORT and CLEAR (100-220 words). Be direct and helpful.`;
               <MessageSquare className="w-4 h-4 text-white" />
               <div>
                 <p className="text-xs font-black text-white">Doubt Chat</p>
-                <p className="text-[10px] text-indigo-200 truncate max-w-[180px]">{curTopic?.name}</p>
+                <p className="text-xs text-indigo-200 truncate max-w-[180px]">{curTopic?.name}</p>
               </div>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] text-indigo-200">{isH ? 'Photo bhi bhej sakte ho' : 'Photos supported'}</span>
+              <span className="text-xs text-indigo-200">{isH ? 'Photo bhi bhej sakte ho' : 'Photos supported'}</span>
               <button onClick={() => setShowChat(false)} className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
                 <X className="w-3.5 h-3.5 text-white" />
               </button>
@@ -949,7 +953,7 @@ Keep answer SHORT and CLEAR (100-220 words). Be direct and helpful.`;
                     {t.done
                       ? <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                       : <BookMarked className={cn('w-4 h-4 shrink-0', ui === cu && ti === ct ? 'text-purple-500' : 'text-neutral-300')} />}
-                    <span className="font-medium">{t.name}</span>
+                    <span className="font-semibold">{t.name}</span>
                   </button>
                 ))}
               </div>

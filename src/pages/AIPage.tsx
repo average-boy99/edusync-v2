@@ -103,7 +103,7 @@ export function renderInlineMarkdown(content: string): React.ReactNode[] {
       // Inline code
       const code = fullMatch.slice(1, -1);
       tokens.push(
-        <code key={match.index} className="px-1.5 py-0.5 rounded-md bg-neutral-100/90 font-mono text-[11px] text-purple-700 font-semibold border border-neutral-200">
+        <code key={match.index} className="px-1.5 py-0.5 rounded-md bg-neutral-100/90 font-mono text-xs text-purple-700 font-semibold border border-neutral-200">
           {code}
         </code>
       );
@@ -332,7 +332,7 @@ function HonestConfidenceBadge({
     >
       <span className={cn('w-2 h-2 rounded-full animate-pulse', config.dot)} />
       <span>{config.label}</span>
-      {reason && <span className="text-[10px] font-normal opacity-80 hidden sm:inline">({reason})</span>}
+      {reason && <span className="text-xs font-semibold opacity-80 hidden sm:inline">({reason})</span>}
     </div>
   );
 }
@@ -368,7 +368,7 @@ function FormulaCard({
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
           }}
-          className="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-[11px] text-neutral-300 font-bold transition-all flex items-center gap-1 shrink-0"
+          className="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-xs text-neutral-300 font-bold transition-all flex items-center gap-1 shrink-0"
         >
           {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
           <span>{copied ? 'Copied' : 'Copy Formula'}</span>
@@ -385,10 +385,10 @@ function FormulaCard({
         <div className="pt-2 border-t border-neutral-800/60 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
           {formula.variables.map((v, i) => (
             <div key={i} className="flex items-center gap-2 bg-neutral-900/60 p-2 rounded-xl border border-neutral-800/50">
-              <span className="font-mono font-bold text-purple-300 bg-purple-950 px-1.5 py-0.5 rounded text-[11px] shrink-0">
+              <span className="font-mono font-bold text-purple-300 bg-purple-950 px-1.5 py-0.5 rounded text-xs shrink-0">
                 {v.symbol}
               </span>
-              <span className="text-neutral-300 text-[11px] leading-tight break-words">{v.meaning}</span>
+              <span className="text-neutral-300 text-xs leading-tight break-words">{v.meaning}</span>
             </div>
           ))}
         </div>
@@ -414,7 +414,7 @@ function VisualConceptPipeline({
           <Layers className="w-4 h-4 text-purple-600 shrink-0" />
           <span className="truncate">{isH ? 'Visual Concept Pipeline' : 'Visual Concept Pipeline'}</span>
         </div>
-        <span className="text-[10px] font-mono text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full font-bold shrink-0">
+        <span className="text-xs font-mono text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full font-bold shrink-0">
           4-Stage Flow
         </span>
       </div>
@@ -426,7 +426,7 @@ function VisualConceptPipeline({
               className="p-3.5 rounded-xl bg-white border border-purple-100 shadow-2xs space-y-1.5 relative group hover:border-purple-300 transition-all"
             >
               <div className="flex items-center justify-between">
-                <span className="px-2 py-0.5 rounded-md bg-purple-600 text-white font-mono font-bold text-[10px]">
+                <span className="px-2 py-0.5 rounded-md bg-purple-600 text-white font-mono font-bold text-xs">
                   {st.badge || `Stage ${st.stageNumber || idx + 1}`}
                 </span>
                 {idx < stages.length - 1 && (
@@ -436,7 +436,7 @@ function VisualConceptPipeline({
               <h5 className="text-xs font-bold text-neutral-900 leading-tight">
                 {st.stageTitle}
               </h5>
-              <p className="text-[11px] text-neutral-600 leading-snug">
+              <p className="text-xs text-neutral-600 leading-snug">
                 {st.description}
               </p>
             </div>
@@ -471,24 +471,24 @@ function VisualDoAndDontTable({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 text-xs">
         <div className="p-3 sm:p-3.5 rounded-xl bg-rose-50/80 border border-rose-200 text-rose-950 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-rose-800 font-bold uppercase text-[11px] font-mono">
+          <div className="flex items-center gap-1.5 text-rose-800 font-bold uppercase text-xs font-mono">
             <span className="w-2 h-2 rounded-full bg-rose-500" />
             <span>❌ {isH ? 'Galti Yaha Hoti Hai' : 'Common Mistake'}</span>
           </div>
           <FormattedMarkdown text={doAndDont.commonMistake} className="font-bold text-rose-900 leading-snug" />
-          <div className="text-[11px] text-rose-700 leading-snug">
+          <div className="text-xs text-rose-700 leading-snug">
             <strong className="text-rose-900">Reason: </strong>
             <FormattedMarkdown text={doAndDont.whyWrong} className="inline" />
           </div>
         </div>
 
         <div className="p-3 sm:p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-emerald-950 space-y-1.5">
-          <div className="flex items-center gap-1.5 text-emerald-800 font-bold uppercase text-[11px] font-mono">
+          <div className="flex items-center gap-1.5 text-emerald-800 font-bold uppercase text-xs font-mono">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
             <span>✅ {isH ? 'Sahi Tarika (100% Marks)' : 'Examiner-Approved Method'}</span>
           </div>
           <FormattedMarkdown text={doAndDont.correctMethod} className="font-bold text-emerald-900 leading-snug" />
-          <div className="text-[11px] text-emerald-800 leading-snug font-medium">
+          <div className="text-xs text-emerald-800 leading-snug font-semibold">
             <strong className="text-emerald-950">💡 Pro Tip: </strong>
             <FormattedMarkdown text={doAndDont.proTip} className="inline" />
           </div>
@@ -517,33 +517,33 @@ function ExamCopyNotebookCard({
           </div>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-300 bg-indigo-950/80 px-2 py-0.5 rounded-full border border-indigo-500/40">
+              <span className="text-xs sm:text-xs font-mono font-bold uppercase tracking-wider text-indigo-300 bg-indigo-950/80 px-2 py-0.5 rounded-full border border-indigo-500/40">
                 📝 University Exam Copy
               </span>
-              <span className="text-[9px] sm:text-[10px] text-neutral-300 font-mono">Exact Presentation</span>
+              <span className="text-xs sm:text-xs text-neutral-300 font-mono">Exact Presentation</span>
             </div>
             <h4 className="text-xs sm:text-sm font-black text-white mt-0.5 leading-snug">
               {notebook.problemHeading}
             </h4>
           </div>
         </div>
-        <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-mono font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 self-start sm:self-auto">
+        <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-xs sm:text-xs font-mono font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 self-start sm:self-auto">
           Full Marks Scheme
         </span>
       </div>
 
       <div className="p-3 sm:p-6 space-y-3.5 sm:space-y-4 relative border-l-4 sm:border-l-8 border-rose-300/80 bg-white">
-        <span className="text-[8px] sm:text-[9px] font-mono font-bold uppercase text-rose-400 tracking-wider block">
+        <span className="text-[8px] sm:text-xs font-mono font-bold uppercase text-rose-400 tracking-wider block">
           ── Margin: Student Answer Sheet ─────────────────────────────────────────
         </span>
 
         {notebook.givenData && notebook.givenData.length > 0 && (
           <div className="space-y-1">
-            <h5 className="text-[11px] sm:text-xs font-mono font-black text-indigo-900 uppercase flex items-center gap-1.5">
+            <h5 className="text-xs sm:text-xs font-mono font-black text-indigo-900 uppercase flex items-center gap-1.5">
               <span>📌</span>
               <span>{isH ? 'GIVEN / PROBLEM STATEMENT:' : 'GIVEN DATA / CONSTRAINTS:'}</span>
             </h5>
-            <ul className="text-xs font-medium text-neutral-800 space-y-1 pl-4 list-disc marker:text-indigo-500">
+            <ul className="text-xs font-semibold text-neutral-800 space-y-1 pl-4 list-disc marker:text-indigo-500">
               {notebook.givenData.map((g, i) => (
                 <li key={i}>{renderInlineMarkdown(g)}</li>
               ))}
@@ -553,12 +553,12 @@ function ExamCopyNotebookCard({
 
         {notebook.formulaUsed && (
           <div className="space-y-1">
-            <h5 className="text-[11px] sm:text-xs font-mono font-black text-indigo-900 uppercase flex items-center gap-1.5">
+            <h5 className="text-xs sm:text-xs font-mono font-black text-indigo-900 uppercase flex items-center gap-1.5">
               <span>📐</span>
               <span>{isH ? 'FORMULA / THEOREM USED:' : 'GOVERNING FORMULA / THEOREM:'}</span>
             </h5>
             <div className="p-2.5 sm:p-3 rounded-xl bg-slate-900 text-white font-mono text-xs sm:text-sm font-bold border border-slate-700 overflow-x-auto shadow-inner">
-              <span className="text-[10px] text-indigo-300 block mb-0.5 font-normal">
+              <span className="text-xs text-indigo-300 block mb-0.5 font-semibold">
                 {notebook.formulaUsed.name}
               </span>
               <p className="text-purple-200">{notebook.formulaUsed.equation}</p>
@@ -568,7 +568,7 @@ function ExamCopyNotebookCard({
 
         {notebook.stepByStepWorking && notebook.stepByStepWorking.length > 0 && (
           <div className="space-y-2.5 sm:space-y-3 pt-1">
-            <h5 className="text-[11px] sm:text-xs font-mono font-black text-indigo-900 uppercase flex items-center gap-1.5">
+            <h5 className="text-xs sm:text-xs font-mono font-black text-indigo-900 uppercase flex items-center gap-1.5">
               <span>✍️</span>
               <span>{isH ? 'STEP-BY-STEP CALCULATION WORKING:' : 'STEP-BY-STEP DERIVATION WORKING:'}</span>
             </h5>
@@ -579,13 +579,13 @@ function ExamCopyNotebookCard({
                   className="p-2.5 sm:p-3 rounded-xl bg-neutral-50/80 border border-neutral-200 text-xs space-y-1.5 font-sans"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-indigo-600 text-white font-mono font-bold text-[10px] flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-indigo-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">
                       {st.stepNum || i + 1}
                     </span>
                     <strong className="text-neutral-900 font-bold text-xs sm:text-sm">{renderInlineMarkdown(st.stepTitle)}</strong>
                   </div>
-                  <FormattedMarkdown text={st.explanation} className="text-neutral-600 pl-0 sm:pl-7 text-[11px] sm:text-xs leading-relaxed" />
-                  <pre className="ml-0 sm:ml-7 p-2 sm:p-2.5 rounded-lg bg-white border border-neutral-200 font-mono text-[11px] sm:text-xs text-indigo-950 font-bold overflow-x-auto whitespace-pre-wrap leading-relaxed">
+                  <FormattedMarkdown text={st.explanation} className="text-neutral-600 pl-0 sm:pl-7 text-xs sm:text-xs leading-relaxed" />
+                  <pre className="ml-0 sm:ml-7 p-2 sm:p-2.5 rounded-lg bg-white border border-neutral-200 font-mono text-xs sm:text-xs text-indigo-950 font-bold overflow-x-auto whitespace-pre-wrap leading-relaxed">
                     {st.calculation}
                   </pre>
                 </div>
@@ -596,18 +596,18 @@ function ExamCopyNotebookCard({
 
         {notebook.verificationCheck && (
           <div className="p-2.5 sm:p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-xs font-mono text-emerald-950 space-y-0.5">
-            <strong className="text-emerald-800 flex items-center gap-1 font-bold text-[11px] sm:text-xs">
+            <strong className="text-emerald-800 flex items-center gap-1 font-bold text-xs sm:text-xs">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
               <span>{isH ? 'VERIFICATION CHECK (LHS = RHS):' : 'VERIFICATION CHECK (LHS = RHS):'}</span>
             </strong>
-            <FormattedMarkdown text={notebook.verificationCheck} className="text-[11px] leading-relaxed" />
+            <FormattedMarkdown text={notebook.verificationCheck} className="text-xs leading-relaxed" />
           </div>
         )}
 
         {notebook.finalBoxedAnswer && (
           <div className="pt-1 sm:pt-2">
             <div className="p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-purple-50 via-indigo-50 to-pink-50 border-2 border-indigo-600 shadow-sm text-center space-y-1">
-              <span className="text-[9px] sm:text-[10px] font-mono font-black uppercase text-indigo-700 tracking-widest block">
+              <span className="text-xs sm:text-xs font-mono font-black uppercase text-indigo-700 tracking-widest block">
                 🎯 FINAL BOXED ANSWER (FOR 100% MARKS)
               </span>
               <div className="font-mono text-sm sm:text-base font-black text-indigo-950 break-words">
@@ -618,7 +618,7 @@ function ExamCopyNotebookCard({
         )}
 
         {notebook.copyPresentationTip && (
-          <div className="text-[10px] sm:text-[11px] text-neutral-500 font-mono italic pt-0.5">
+          <div className="text-xs sm:text-xs text-neutral-500 font-mono italic pt-0.5">
             💡 {renderInlineMarkdown(notebook.copyPresentationTip)}
           </div>
         )}
@@ -635,7 +635,8 @@ interface AIPageProps {
   profile: UserProfile | null;
 }
 
-type MainViewTab = 'solver' | 'history' | 'flashcards' | 'plan' | 'chatbot' | 'syllabus';
+type MainViewTab = 'solver' | 'history' | 'toolkit' | 'syllabus';
+type ToolkitSubTab = 'flashcards' | 'plan' | 'chatbot';
 
 export default function AIPage({ profile }: AIPageProps) {
   const [searchParams] = useSearchParams();
@@ -643,6 +644,7 @@ export default function AIPage({ profile }: AIPageProps) {
 
   // Navigation Sub-view
   const [activeView, setActiveView] = useState<MainViewTab>('solver');
+  const [toolkitSubTab, setToolkitSubTab] = useState<ToolkitSubTab>('chatbot');
 
   // Language Mode: 'hinglish' | 'english'
   const [language, setLanguage] = useState<LanguageMode>(() => {
@@ -1149,11 +1151,11 @@ export default function AIPage({ profile }: AIPageProps) {
                 <h1 className="text-base sm:text-xl font-black text-neutral-900 tracking-tight">
                   AI Study Copilot
                 </h1>
-                <span className="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-purple-100 text-purple-700 font-mono shrink-0">
+                <span className="px-2 py-0.5 rounded-full text-xs sm:text-xs font-black uppercase tracking-wider bg-purple-100 text-purple-700 font-mono shrink-0">
                   v3.0 Fast
                 </span>
               </div>
-              <p className="text-[11px] sm:text-xs text-neutral-500 font-medium line-clamp-1">
+              <p className="text-xs sm:text-xs text-neutral-500 font-semibold line-clamp-1">
                 {isH ? 'Fast Progressive Solving, Step Derivations & Socratic Practice' : 'Fast Progressive Solving, Step Derivations & Socratic Practice'}
               </p>
             </div>
@@ -1161,14 +1163,12 @@ export default function AIPage({ profile }: AIPageProps) {
 
           {/* Navigation Sub-Tabs & Controls */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full md:w-auto">
-            {/* View Switcher Tabs - Swipable horizontal pill bar with touch-pan-x */}
+            {/* View Switcher Tabs — 4 merged tabs */}
             <div className="flex items-center p-1 bg-neutral-100 rounded-2xl border border-neutral-200 text-xs font-bold overflow-x-auto scrollbar-hide touch-pan-x w-full sm:w-auto -mx-1 px-1 sm:mx-0 sm:px-1">
               {[
                 { id: 'solver' as MainViewTab, label: 'Solver', icon: Sparkles },
                 { id: 'history' as MainViewTab, label: 'History', icon: RotateCcw },
-                { id: 'flashcards' as MainViewTab, label: 'Cards', icon: Layers },
-                { id: 'plan' as MainViewTab, label: '7-Day Plan', icon: Calendar },
-                { id: 'chatbot' as MainViewTab, label: 'Chatbot', icon: MessageSquare },
+                { id: 'toolkit' as MainViewTab, label: 'Toolkit', icon: Layers },
                 { id: 'syllabus' as MainViewTab, label: '📖 Learn', icon: BookOpen },
               ].map(tab => (
                 <button
@@ -1225,23 +1225,37 @@ export default function AIPage({ profile }: AIPageProps) {
         </div>
       </div>
 
-      {/* Quota Banner */}
+      {/* API Quota / Failure Fallback Banner */}
       {quotaBanner.show && (
-        <div className="bg-amber-500 text-white px-4 py-2 text-xs shadow-md">
-          <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
-            <span className="font-medium">
-              ⚡ {quotaBanner.message}
-            </span>
-            <div className="flex items-center gap-2">
+        <div className="bg-gradient-to-r from-rose-600 via-orange-600 to-amber-500 text-white shadow-lg">
+          <div className="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 animate-pulse" />
+              <div className="space-y-0.5">
+                <p className="text-xs font-black uppercase tracking-wide">API Key Quota Reached — Offline Mode Active</p>
+                <p className="text-xs opacity-90 font-semibold">
+                  {quotaBanner.message}
+                </p>
+                <p className="text-xs opacity-80">
+                  {isH
+                    ? '➡ Free Gemini key add karein: aistudio.google.com/app/apikey → key copy karein → neeche button dabayein'
+                    : '➡ Get your free key at aistudio.google.com/app/apikey, then paste it below to restore AI answers'}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
               <Button
                 size="sm"
-                variant="secondary"
-                onClick={() => setShowKeyModal(true)}
-                className="h-6 text-[11px] rounded-md font-bold bg-white text-amber-900"
+                onClick={() => { setShowKeyModal(true); }}
+                className="h-8 px-3 text-xs rounded-xl font-black bg-white text-rose-700 hover:bg-neutral-100 flex items-center gap-1.5 shadow-md"
               >
-                Paste Key
+                <KeyRound className="w-3.5 h-3.5" />
+                {isH ? 'Key Lagao' : 'Add API Key'}
               </Button>
-              <button onClick={() => setQuotaBanner({ show: false, message: '' })}>
+              <button
+                onClick={() => setQuotaBanner({ show: false, message: '' })}
+                className="p-1.5 rounded-lg hover:bg-white/20 transition-colors"
+              >
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -1282,10 +1296,10 @@ export default function AIPage({ profile }: AIPageProps) {
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="px-2 py-0.5 rounded-full bg-purple-500/30 text-purple-200 text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider">
+                      <span className="px-2 py-0.5 rounded-full bg-purple-500/30 text-purple-200 text-xs sm:text-xs font-mono font-bold uppercase tracking-wider">
                         📑 Selected Paper
                       </span>
-                      <span className="text-[10px] sm:text-[11px] font-mono text-purple-300 font-bold">
+                      <span className="text-xs sm:text-xs font-mono text-purple-300 font-bold">
                         {selectedPaper.type || 'Final'} {selectedPaper.year || '2024'} • Sem {selectedPaper.semester || '1'}
                       </span>
                     </div>
@@ -1316,7 +1330,7 @@ export default function AIPage({ profile }: AIPageProps) {
 
               {/* Paper Questions Quick Solve Palette */}
               <div className="space-y-1.5">
-                <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-purple-300 block">
+                <span className="text-xs sm:text-xs font-mono font-bold uppercase tracking-wider text-purple-300 block">
                   ⚡ Click question to solve in Exam Copy Format:
                 </span>
                 <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide touch-pan-x py-1 -mx-1 px-1">
@@ -1326,7 +1340,7 @@ export default function AIPage({ profile }: AIPageProps) {
                       onClick={() => handleSelectPaperQuestion(selectedPaper, q)}
                       className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-purple-600/80 border border-purple-400/30 text-xs font-bold text-white transition-all flex items-center gap-1.5 shrink-0 hover:scale-105"
                     >
-                      <span className="w-4 h-4 rounded-full bg-purple-400/40 text-[10px] flex items-center justify-center font-mono shrink-0">
+                      <span className="w-4 h-4 rounded-full bg-purple-400/40 text-xs flex items-center justify-center font-mono shrink-0">
                         {q.qNum}
                       </span>
                       <span className="truncate max-w-[140px] sm:max-w-[200px]">{q.topic}</span>
@@ -1342,8 +1356,8 @@ export default function AIPage({ profile }: AIPageProps) {
             <CardHeader className="px-3.5 sm:px-5 py-2.5 sm:py-3 bg-gradient-to-r from-purple-50/70 via-white to-indigo-50/40 border-b border-neutral-100 flex flex-row items-center justify-between">
               {/* Depth Selector */}
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Depth:</span>
-                <div className="flex items-center p-0.5 bg-neutral-100 rounded-xl text-[11px] font-bold border border-neutral-200">
+                <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Depth:</span>
+                <div className="flex items-center p-0.5 bg-neutral-100 rounded-xl text-xs font-bold border border-neutral-200">
                   {(['short', 'balanced', 'detailed'] as AnswerDepth[]).map(d => (
                     <button
                       key={d}
@@ -1377,7 +1391,7 @@ export default function AIPage({ profile }: AIPageProps) {
                       ? 'Equation likhein (e.g. 2x^2 + 5x - 3 = 0), concept poochein, ya photo scan karein...'
                       : 'Type an equation (e.g. 2x^2 + 5x - 3 = 0), ask a concept, or scan a photo...'
                   }
-                  className="w-full p-3 sm:p-3.5 pr-20 rounded-2xl border border-neutral-200 bg-neutral-50/60 focus:bg-white focus:border-purple-600 focus:ring-4 focus:ring-purple-500/10 text-xs sm:text-sm font-medium text-neutral-900 placeholder:text-neutral-400 resize-none transition-all"
+                  className="w-full p-3 sm:p-3.5 pr-20 rounded-2xl border border-neutral-200 bg-neutral-50/60 focus:bg-white focus:border-purple-600 focus:ring-4 focus:ring-purple-500/10 text-xs sm:text-sm font-semibold text-neutral-900 placeholder:text-neutral-400 resize-none transition-all"
                 />
 
                 <div className="absolute right-3 top-3 flex items-center gap-1.5">
@@ -1409,7 +1423,7 @@ export default function AIPage({ profile }: AIPageProps) {
 
               {/* Compression Notice if image compressed */}
               {compressionNotice && (
-                <div className="text-[11px] font-mono font-medium text-purple-700 bg-purple-50 px-3 py-1 rounded-xl border border-purple-200 animate-in fade-in">
+                <div className="text-xs font-mono font-semibold text-purple-700 bg-purple-50 px-3 py-1 rounded-xl border border-purple-200 animate-in fade-in">
                   ⚡ Client-Side Fast Compress: {compressionNotice}
                 </div>
               )}
@@ -1456,7 +1470,7 @@ export default function AIPage({ profile }: AIPageProps) {
                   >
                     <BookMarked className="w-3.5 h-3.5 text-purple-600 shrink-0" />
                     <span className="truncate">{isH ? 'Papers' : 'Papers'}</span>
-                    <span className="px-1.5 py-0.2 rounded-full bg-purple-200 text-[10px] font-bold">
+                    <span className="px-1.5 py-0.2 rounded-full bg-purple-200 text-xs font-bold">
                       {allPapers.length}
                     </span>
                   </Button>
@@ -1502,7 +1516,7 @@ export default function AIPage({ profile }: AIPageProps) {
 
               {/* 1-Tap Quick Prompt Chips */}
               <div className="pt-2 border-t border-neutral-100 flex items-center gap-1.5 overflow-x-auto scrollbar-hide touch-pan-x -mx-1 px-1">
-                <span className="text-[10px] font-mono font-bold text-neutral-400 uppercase shrink-0">
+                <span className="text-xs font-mono font-bold text-neutral-400 uppercase shrink-0">
                   Quick:
                 </span>
                 {[
@@ -1519,7 +1533,7 @@ export default function AIPage({ profile }: AIPageProps) {
                       setCopilotMode(chip.mode);
                       handleRunSolve(chip.text, chip.mode);
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-purple-50 hover:text-purple-700 text-neutral-600 text-[11px] font-medium transition-colors whitespace-nowrap shrink-0"
+                    className="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-purple-50 hover:text-purple-700 text-neutral-600 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
                   >
                     {chip.text}
                   </button>
@@ -1541,7 +1555,7 @@ export default function AIPage({ profile }: AIPageProps) {
                   </div>
                   <div>
                     <h3 className="text-sm font-black text-white">{smartResult.detectedTopic}</h3>
-                    <p className="text-[11px] text-neutral-300">
+                    <p className="text-xs text-neutral-300">
                       Difficulty: <span className="capitalize text-purple-300">{smartResult.difficulty}</span>
                     </p>
                   </div>
@@ -1582,9 +1596,9 @@ export default function AIPage({ profile }: AIPageProps) {
                       <Lightbulb className="w-4 h-4 text-purple-600" />
                       <span>{isH ? 'Concept Breakdown & Kya Hai' : 'Concept Breakdown & Intuition'}</span>
                     </div>
-                    <FormattedMarkdown text={smartResult.deepConcept.concept} className="text-xs sm:text-sm text-neutral-800 leading-relaxed font-medium" />
+                    <FormattedMarkdown text={smartResult.deepConcept.concept} className="text-xs sm:text-sm text-neutral-800 leading-relaxed font-semibold" />
                     {smartResult.deepConcept.analogy && (
-                      <div className="p-3 rounded-xl bg-white border border-purple-200 text-xs text-purple-950 font-medium space-y-1">
+                      <div className="p-3 rounded-xl bg-white border border-purple-200 text-xs text-purple-950 font-semibold space-y-1">
                         <strong className="text-purple-700 block font-bold">💡 Real-World Everyday Analogy:</strong>
                         <FormattedMarkdown text={smartResult.deepConcept.analogy} className="leading-relaxed" />
                       </div>
@@ -1610,7 +1624,7 @@ export default function AIPage({ profile }: AIPageProps) {
                         <Layers className="w-4 h-4 text-purple-600" />
                         <span>{isH ? 'Step-by-Step Complete Working & Derivation' : 'Step-by-Step Solution & Working'}</span>
                       </h4>
-                      <span className="text-[10px] font-mono text-neutral-400">
+                      <span className="text-xs font-mono text-neutral-400">
                         {smartResult.steps.length} Steps Solved
                       </span>
                     </div>
@@ -1619,7 +1633,7 @@ export default function AIPage({ profile }: AIPageProps) {
                       {smartResult.steps.map((st, idx) => (
                         <div key={idx} className="p-3 sm:p-4 rounded-2xl bg-neutral-50/90 border border-neutral-200 space-y-1.5">
                           <div className="flex items-center gap-2">
-                            <span className="w-5 h-5 rounded-full bg-purple-600 text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">
+                            <span className="w-5 h-5 rounded-full bg-purple-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">
                               {st.stepNumber || idx + 1}
                             </span>
                             <span className="text-xs font-bold text-neutral-900 leading-snug">
@@ -1628,7 +1642,7 @@ export default function AIPage({ profile }: AIPageProps) {
                           </div>
                           <FormattedMarkdown text={st.detail} className="text-xs text-neutral-700 leading-relaxed pl-0 sm:pl-7" />
                           {st.formulaOrSnippet && (
-                            <div className="ml-0 sm:ml-7 p-2 sm:p-2.5 rounded-xl bg-white border border-neutral-200 font-mono text-[11px] sm:text-xs text-purple-950 font-bold overflow-x-auto">
+                            <div className="ml-0 sm:ml-7 p-2 sm:p-2.5 rounded-xl bg-white border border-neutral-200 font-mono text-xs sm:text-xs text-purple-950 font-bold overflow-x-auto">
                               {st.formulaOrSnippet}
                             </div>
                           )}
@@ -1649,9 +1663,9 @@ export default function AIPage({ profile }: AIPageProps) {
                       {smartResult.commonPitfalls.map((item, idx) => (
                         <div key={idx} className="p-3 sm:p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs space-y-1">
                           <div className="font-bold text-rose-900">⚠️ {renderInlineMarkdown(item.mistake)}</div>
-                          <FormattedMarkdown text={item.consequence} className="text-rose-700 text-[11px]" />
-                          <div className="text-emerald-800 text-[11px] font-bold mt-1">
-                            ✓ Fix: <FormattedMarkdown text={item.fix} className="inline font-normal text-emerald-900" />
+                          <FormattedMarkdown text={item.consequence} className="text-rose-700 text-xs" />
+                          <div className="text-emerald-800 text-xs font-bold mt-1">
+                            ✓ Fix: <FormattedMarkdown text={item.fix} className="inline font-semibold text-emerald-900" />
                           </div>
                         </div>
                       ))}
@@ -1667,7 +1681,7 @@ export default function AIPage({ profile }: AIPageProps) {
                       <span>{isH ? 'Similar Practice Challenge' : 'Similar Practice Problem'}</span>
                     </div>
                     <FormattedMarkdown text={smartResult.practiceQuestion.question} className="text-xs sm:text-sm font-bold text-neutral-900 leading-snug" />
-                    <div className="text-xs text-pink-800 font-medium">
+                    <div className="text-xs text-pink-800 font-semibold">
                       💡 Hint: <FormattedMarkdown text={smartResult.practiceQuestion.hint} className="inline text-pink-900" />
                     </div>
                     <div className="p-2 sm:p-2.5 rounded-xl bg-white border border-pink-200 text-xs text-neutral-700 break-words flex items-start gap-1">
@@ -1716,13 +1730,14 @@ export default function AIPage({ profile }: AIPageProps) {
                     size="sm"
                     variant="outline"
                     onClick={() => {
-                      setActiveView('chatbot');
+                      setActiveView('toolkit');
+                      setToolkitSubTab('chatbot');
                       setChatInput(`Mujhe "${smartResult.detectedTopic}" me yeh doubt clear kijiye: `);
                     }}
                     className="rounded-xl text-xs font-bold border-purple-200 bg-purple-50 text-purple-700 hover:bg-purple-100 flex items-center justify-center gap-1.5 sm:ml-auto h-9 col-span-2 sm:col-span-1"
                   >
                     <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">Ask Tutor Chatbot</span>
+                    <span className="truncate">Ask Tutor</span>
                   </Button>
                 </div>
               </CardContent>
@@ -1820,14 +1835,14 @@ export default function AIPage({ profile }: AIPageProps) {
                         <div className="space-y-2">
                           <div className="flex items-center justify-between gap-2 flex-wrap">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-100 text-purple-700 font-mono">
+                              <span className="px-2 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-purple-100 text-purple-700 font-mono">
                                 {q.topic}
                               </span>
-                              <span className="text-[10px] font-mono text-neutral-500 font-medium">
+                              <span className="text-xs font-mono text-neutral-500 font-semibold">
                                 {q.subject}
                               </span>
                             </div>
-                            <span className="text-[10px] text-neutral-400 font-mono">
+                            <span className="text-xs text-neutral-400 font-mono">
                               {new Date(q.timestamp).toLocaleDateString([], { month: 'short', day: 'numeric' })} • {new Date(q.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             </span>
                           </div>
@@ -1837,14 +1852,14 @@ export default function AIPage({ profile }: AIPageProps) {
                           </h4>
 
                           <div className="p-2.5 rounded-xl bg-neutral-50 border border-neutral-100 text-xs font-mono text-emerald-950">
-                            <span className="text-[9px] uppercase font-bold text-emerald-700 block mb-0.5">
+                            <span className="text-xs uppercase font-bold text-emerald-700 block mb-0.5">
                               Direct Answer:
                             </span>
                             <FormattedMarkdown text={q.directAnswer} />
                           </div>
 
                           {q.formulaEquation && (
-                            <div className="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-900 font-mono text-[11px] truncate">
+                            <div className="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-900 font-mono text-xs truncate">
                               Formula: {q.formulaEquation}
                             </div>
                           )}
@@ -1919,18 +1934,18 @@ export default function AIPage({ profile }: AIPageProps) {
                   <div
                     key={m.id || idx}
                     className={cn(
-                      'p-3.5 sm:p-4 rounded-2xl text-xs sm:text-sm font-medium leading-relaxed space-y-1',
+                      'p-3.5 sm:p-4 rounded-2xl text-xs sm:text-sm font-semibold leading-relaxed space-y-1',
                       m.role === 'user'
                         ? 'bg-purple-50 text-purple-950 border border-purple-200 ml-4 sm:ml-8'
                         : 'bg-neutral-50 text-neutral-900 border border-neutral-200/80 mr-4 sm:mr-8'
                     )}
                   >
                     <div className="flex items-center justify-between gap-2 border-b border-neutral-200/50 pb-1 mb-1">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-700">
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider text-purple-700">
                         {m.role === 'user' ? '👤 Student' : '🎓 Academic Tutor'}
                       </span>
                       {m.timestamp && (
-                        <span className="text-[9px] text-neutral-400 font-mono">
+                        <span className="text-xs text-neutral-400 font-mono">
                           {new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       )}
@@ -1945,267 +1960,379 @@ export default function AIPage({ profile }: AIPageProps) {
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          4. VIEW 3: INTERACTIVE FLASHCARDS & REVISION NOTES
+          4. VIEW 3: INTERACTIVE FLASHCARDS & REVISION NOTES (in toolkit)
+          5. VIEW 4: 7-DAY STUDY PLAN (in toolkit)
+          6. VIEW 5: CHATBOT (in toolkit)
           ───────────────────────────────────────────────────────────── */}
-      {activeView === 'flashcards' && (
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="text-base font-black text-neutral-900 flex items-center gap-2">
-                <Layers className="w-5 h-5 text-indigo-600" />
-                <span>Interactive Revision Flashcards</span>
-              </h3>
-              <p className="text-xs text-neutral-500">
-                Click any flashcard to flip between Question and Answer.
-              </p>
-            </div>
-            <Button
-              size="sm"
-              onClick={() => {
-                const front = prompt('Flashcard Front (Question or prompt):');
-                const back = prompt('Flashcard Back (Formula or answer):');
-                if (front && back) {
-                  saveFlashcard({ subject: selectedSubject, topic: 'Custom Concept', front, back });
-                  setFlashcards(getSavedFlashcards());
-                }
-              }}
-              className="rounded-xl text-xs font-bold bg-indigo-600 text-white"
-            >
-              + Add Card
-            </Button>
+      {activeView === 'toolkit' && (
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 space-y-4">
+          {/* Toolkit Sub-Tab Bar */}
+          <div className="flex items-center p-1 bg-neutral-100 rounded-2xl border border-neutral-200 text-xs font-bold w-full sm:w-auto self-start">
+            {[
+              { id: 'chatbot' as ToolkitSubTab, label: '💬 Tutor Chat', icon: MessageSquare },
+              { id: 'flashcards' as ToolkitSubTab, label: '🃏 Flashcards', icon: Layers },
+              { id: 'plan' as ToolkitSubTab, label: '📅 7-Day Plan', icon: Calendar },
+            ].map(sub => (
+              <button
+                key={sub.id}
+                onClick={() => setToolkitSubTab(sub.id)}
+                className={cn(
+                  'px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 whitespace-nowrap',
+                  toolkitSubTab === sub.id
+                    ? 'bg-white text-purple-700 shadow-xs'
+                    : 'text-neutral-500 hover:text-neutral-800'
+                )}
+              >
+                <sub.icon className="w-3.5 h-3.5 shrink-0" />
+                <span>{sub.label}</span>
+              </button>
+            ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {flashcards.map(card => {
-              const isFlipped = activeFlippedCards[card.id] || false;
-              return (
-                <div
-                  key={card.id}
-                  onClick={() =>
-                    setActiveFlippedCards(prev => ({ ...prev, [card.id]: !isFlipped }))
-                  }
-                  className={cn(
-                    'p-6 rounded-3xl border-2 cursor-pointer transition-all min-h-[180px] flex flex-col justify-between shadow-sm select-none',
-                    isFlipped
-                      ? 'bg-neutral-900 text-white border-purple-500 shadow-md'
-                      : 'bg-white text-neutral-900 border-neutral-200 hover:border-purple-300'
-                  )}
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold uppercase text-purple-400">
-                        {card.topic}
-                      </span>
-                      <span className="text-[10px] font-mono text-neutral-400">
-                        {isFlipped ? 'Back (Answer)' : 'Front (Click to flip)'}
-                      </span>
-                    </div>
-                    <div className="text-xs sm:text-sm font-bold leading-relaxed">
-                      {renderInlineMarkdown(isFlipped ? card.back : card.front)}
-                    </div>
+          {/* ── CHATBOT SUB-TAB ── */}
+          {toolkitSubTab === 'chatbot' && (
+            <Card className="rounded-3xl border border-neutral-200 bg-white shadow-xl overflow-hidden flex flex-col h-[calc(100vh-280px)] min-h-[440px] max-h-[640px] animate-in fade-in duration-200">
+              <CardHeader className="p-3.5 sm:p-4 bg-gradient-to-r from-purple-900 to-indigo-950 text-white border-b flex flex-row items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <MessageSquare className="w-5 h-5 text-purple-300 shrink-0" />
+                  <div>
+                    <h3 className="text-xs sm:text-sm font-black">AI Study Companion Chatbot</h3>
+                    <p className="text-xs text-neutral-300">Always available for doubts & step clarifications</p>
                   </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={handleClearChat}
+                    className="px-2.5 py-1 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-neutral-200 transition-colors flex items-center gap-1"
+                    title="Clear chat and start fresh"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>Clear</span>
+                  </button>
+                  <span className="px-2 py-0.5 rounded-full text-xs sm:text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold shrink-0">
+                    {chatMessages.length} msgs · Persisted
+                  </span>
+                </div>
+              </CardHeader>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-neutral-200/20 text-xs">
-                    <button
-                      type="button"
-                      onClick={e => {
-                        e.stopPropagation();
-                        toggleFlashcardMastery(card.id);
-                        setFlashcards(getSavedFlashcards());
-                      }}
+              <CardContent className="p-3 sm:p-4 flex-1 overflow-y-auto space-y-3">
+                {chatMessages.map((m, idx) => (
+                  <div
+                    key={m.id || idx}
+                    className={cn(
+                      'flex flex-col max-w-[88%] sm:max-w-[85%] rounded-2xl p-3 sm:p-3.5 text-xs sm:text-sm font-semibold leading-relaxed',
+                      m.role === 'user'
+                        ? 'ml-auto bg-purple-600 text-white shadow-sm'
+                        : 'mr-auto bg-neutral-100 text-neutral-900 border border-neutral-200/80 shadow-xs'
+                    )}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="text-xs font-mono opacity-80 font-bold">
+                        {m.role === 'user' ? 'You' : '🎓 Academic Tutor'}
+                      </span>
+                      {m.timestamp && (
+                        <span className="text-xs opacity-60 font-mono">
+                          {new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        </span>
+                      )}
+                    </div>
+                    <FormattedMarkdown
+                      text={m.content}
+                      className={m.role === 'user' ? 'text-white' : 'text-neutral-900'}
+                    />
+                  </div>
+                ))}
+                <div ref={chatBottomRef} />
+              </CardContent>
+
+              <div className="p-2.5 sm:p-3.5 border-t border-neutral-100 bg-neutral-50 flex items-center gap-2">
+                <input
+                  type="text"
+                  value={chatInput}
+                  onChange={e => setChatInput(e.target.value)}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter') handleSendChatMessage();
+                  }}
+                  placeholder={isH ? 'Apna doubt ya formula clarification yaha poochiye...' : 'Type your academic doubt or step question...'}
+                  className="flex-1 p-2 sm:p-2.5 rounded-xl border border-neutral-200 bg-white text-xs font-semibold focus:outline-purple-600"
+                />
+                <Button
+                  onClick={handleSendChatMessage}
+                  disabled={isChatSending || !chatInput.trim()}
+                  className="rounded-xl px-3.5 sm:px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shrink-0 h-9"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                </Button>
+              </div>
+            </Card>
+          )}
+
+          {/* ── FLASHCARDS SUB-TAB ── */}
+          {toolkitSubTab === 'flashcards' && (
+            <div className="space-y-6 animate-in fade-in duration-200">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-base font-black text-neutral-900 flex items-center gap-2">
+                    <Layers className="w-5 h-5 text-indigo-600" />
+                    <span>Interactive Revision Flashcards</span>
+                  </h3>
+                  <p className="text-xs text-neutral-500">
+                    Click any flashcard to flip between Question and Answer.
+                  </p>
+                </div>
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    const front = prompt('Flashcard Front (Question or prompt):');
+                    const back = prompt('Flashcard Back (Formula or answer):');
+                    if (front && back) {
+                      saveFlashcard({ subject: selectedSubject, topic: 'Custom Concept', front, back });
+                      setFlashcards(getSavedFlashcards());
+                    }
+                  }}
+                  className="rounded-xl text-xs font-bold bg-indigo-600 text-white"
+                >
+                  + Add Card
+                </Button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {flashcards.map(card => {
+                  const isFlipped = activeFlippedCards[card.id] || false;
+                  return (
+                    <div
+                      key={card.id}
+                      onClick={() =>
+                        setActiveFlippedCards(prev => ({ ...prev, [card.id]: !isFlipped }))
+                      }
                       className={cn(
-                        'px-2.5 py-1 rounded-lg font-bold text-[11px]',
-                        card.mastered
-                          ? 'bg-emerald-500 text-white'
-                          : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
+                        'p-6 rounded-3xl border-2 cursor-pointer transition-all min-h-[180px] flex flex-col justify-between shadow-sm select-none',
+                        isFlipped
+                          ? 'bg-neutral-900 text-white border-purple-500 shadow-md'
+                          : 'bg-white text-neutral-900 border-neutral-200 hover:border-purple-300'
                       )}
                     >
-                      {card.mastered ? '✓ Mastered' : 'Mark Mastered'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={e => {
-                        e.stopPropagation();
-                        deleteFlashcard(card.id);
-                        setFlashcards(getSavedFlashcards());
-                      }}
-                      className="text-neutral-400 hover:text-rose-500"
-                    >
-                      Delete
-                    </button>
-                  </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-mono font-bold uppercase text-purple-400">
+                            {card.topic}
+                          </span>
+                          <span className="text-xs font-mono text-neutral-400">
+                            {isFlipped ? 'Back (Answer)' : 'Front (Click to flip)'}
+                          </span>
+                        </div>
+                        <div className="text-xs sm:text-sm font-bold leading-relaxed">
+                          {renderInlineMarkdown(isFlipped ? card.back : card.front)}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-4 border-t border-neutral-200/20 text-xs">
+                        <button
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            toggleFlashcardMastery(card.id);
+                            setFlashcards(getSavedFlashcards());
+                          }}
+                          className={cn(
+                            'px-2.5 py-1 rounded-lg font-bold text-xs',
+                            card.mastered
+                              ? 'bg-emerald-500 text-white'
+                              : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
+                          )}
+                        >
+                          {card.mastered ? '✓ Mastered' : 'Mark Mastered'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            deleteFlashcard(card.id);
+                            setFlashcards(getSavedFlashcards());
+                          }}
+                          className="text-neutral-400 hover:text-rose-500"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              {flashcards.length === 0 && (
+                <div className="p-10 text-center bg-white rounded-3xl border border-neutral-200 text-neutral-500 text-xs space-y-2">
+                  <Layers className="w-8 h-8 text-indigo-300 mx-auto" />
+                  <p className="font-bold text-neutral-700">No flashcards yet</p>
+                  <p>Solve questions in the Solver tab, then click <strong>Add Flashcard</strong> to save them here.</p>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* ─────────────────────────────────────────────────────────────
-          5. VIEW 4: 7-DAY STUDY PLAN FROM PAPER (PERSISTED & RELIABLE)
-          ───────────────────────────────────────────────────────────── */}
-      {activeView === 'plan' && (
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 space-y-6">
-          <Card className="rounded-3xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-md space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div>
-                <h3 className="text-base font-black text-neutral-900 flex items-center gap-2">
-                  <Calendar className="w-5 h-5 text-purple-600" />
-                  <span>University Exam 7-Day Study Blueprint</span>
-                </h3>
-                <p className="text-xs text-neutral-500">
-                  Day-by-day exam revision plan with syllabus priorities, derivations, and practice checklist.
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-                <select
-                  value={selectedPaper?.id || ''}
-                  onChange={e => setSelectedPaper(allPapers.find(p => p.id === e.target.value) || null)}
-                  className="px-3 py-2 rounded-xl bg-neutral-100 border text-xs font-bold text-neutral-800 max-w-xs truncate"
-                >
-                  <option value="">-- Choose University Question Paper --</option>
-                  {allPapers.map(p => (
-                    <option key={p.id} value={p.id}>
-                      {formatPaperDisplayName(p)}
-                    </option>
-                  ))}
-                </select>
-
-                <Button
-                  onClick={() => handleGenerateStudyPlan()}
-                  disabled={!selectedPaper || generatingPlan}
-                  className="rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white shrink-0 h-9"
-                >
-                  {generatingPlan ? (
-                    <>
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin mr-1" />
-                      Generating...
-                    </>
-                  ) : (
-                    <>
-                      <Calendar className="w-3.5 h-3.5 mr-1" />
-                      {studyPlanResult ? 'Regenerate Plan' : 'Create 7-Day Plan'}
-                    </>
-                  )}
-                </Button>
-
-                {studyPlanResult && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      clearSavedStudyPlan();
-                      setStudyPlanResult(null);
-                    }}
-                    className="rounded-xl text-xs font-bold text-neutral-600 border-neutral-200 h-9"
-                  >
-                    Reset
-                  </Button>
-                )}
-              </div>
+              )}
             </div>
+          )}
 
-            {studyPlanResult ? (
-              <div className="space-y-4 pt-3 border-t border-neutral-100 animate-in fade-in">
-                <div className="p-4 rounded-2xl bg-purple-50/80 border border-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                  <div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-700 block">
-                      Active Exam Plan
-                    </span>
-                    <h4 className="text-sm font-black text-purple-950">
-                      {studyPlanResult.paperTitle} • {studyPlanResult.totalDays} Days Schedule
-                    </h4>
+          {/* ── 7-DAY PLAN SUB-TAB ── */}
+          {toolkitSubTab === 'plan' && (
+            <Card className="rounded-3xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-md space-y-4 animate-in fade-in duration-200">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-base font-black text-neutral-900 flex items-center gap-2">
+                    <Calendar className="w-5 h-5 text-purple-600" />
+                    <span>University Exam 7-Day Study Blueprint</span>
+                  </h3>
+                  <p className="text-xs text-neutral-500">
+                    Day-by-day exam revision plan with syllabus priorities, derivations, and practice checklist.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                  <select
+                    value={selectedPaper?.id || ''}
+                    onChange={e => setSelectedPaper(allPapers.find(p => p.id === e.target.value) || null)}
+                    className="px-3 py-2 rounded-xl bg-neutral-100 border text-xs font-bold text-neutral-800 max-w-xs truncate"
+                  >
+                    <option value="">-- Choose University Question Paper --</option>
+                    {allPapers.map(p => (
+                      <option key={p.id} value={p.id}>
+                        {formatPaperDisplayName(p)}
+                      </option>
+                    ))}
+                  </select>
+
+                  <Button
+                    onClick={() => handleGenerateStudyPlan()}
+                    disabled={!selectedPaper || generatingPlan}
+                    className="rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white shrink-0 h-9"
+                  >
+                    {generatingPlan ? (
+                      <>
+                        <RefreshCw className="w-3.5 h-3.5 animate-spin mr-1" />
+                        Generating...
+                      </>
+                    ) : (
+                      <>
+                        <Calendar className="w-3.5 h-3.5 mr-1" />
+                        {studyPlanResult ? 'Regenerate Plan' : 'Create 7-Day Plan'}
+                      </>
+                    )}
+                  </Button>
+
+                  {studyPlanResult && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        clearSavedStudyPlan();
+                        setStudyPlanResult(null);
+                      }}
+                      className="rounded-xl text-xs font-bold text-neutral-600 border-neutral-200 h-9"
+                    >
+                      Reset
+                    </Button>
+                  )}
+                </div>
+              </div>
+
+              {studyPlanResult ? (
+                <div className="space-y-4 pt-3 border-t border-neutral-100 animate-in fade-in">
+                  <div className="p-4 rounded-2xl bg-purple-50/80 border border-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div>
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider text-purple-700 block">
+                        Active Exam Plan
+                      </span>
+                      <h4 className="text-sm font-black text-purple-950">
+                        {studyPlanResult.paperTitle} • {studyPlanResult.totalDays} Days Schedule
+                      </h4>
+                    </div>
+                    {studyPlanResult.weakAreaWarning && (
+                      <div className="text-xs text-amber-900 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200 flex items-center gap-1.5 font-semibold">
+                        <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                        <span>{studyPlanResult.weakAreaWarning}</span>
+                      </div>
+                    )}
                   </div>
-                  {studyPlanResult.weakAreaWarning && (
-                    <div className="text-[11px] text-amber-900 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200 flex items-center gap-1.5 font-medium">
-                      <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span>{studyPlanResult.weakAreaWarning}</span>
+
+                  {studyPlanResult.priorityTopics && studyPlanResult.priorityTopics.length > 0 && (
+                    <div className="space-y-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-neutral-600 font-mono block">
+                        🎯 High-Yield Exam Topics to Master First:
+                      </span>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        {studyPlanResult.priorityTopics.map((pt, idx) => (
+                          <div key={idx} className="p-2 rounded-xl bg-white border border-neutral-200 shadow-2xs flex items-center gap-2 text-xs">
+                            <span className={cn(
+                              "px-1.5 py-0.5 rounded text-xs font-bold font-mono",
+                              pt.weight?.toLowerCase() === 'high' ? 'bg-rose-100 text-rose-800' : 'bg-purple-100 text-purple-800'
+                            )}>
+                              {pt.weight || 'Core'}
+                            </span>
+                            <span className="font-bold text-neutral-900">{pt.topic}</span>
+                            {pt.whyImportant && (
+                              <span className="text-xs text-neutral-500 hidden sm:inline">({pt.whyImportant})</span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   )}
-                </div>
 
-                {/* Priority Topics */}
-                {studyPlanResult.priorityTopics && studyPlanResult.priorityTopics.length > 0 && (
-                  <div className="space-y-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-600 font-mono block">
-                      🎯 High-Yield Exam Topics to Master First:
-                    </span>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      {studyPlanResult.priorityTopics.map((pt, idx) => (
-                        <div key={idx} className="p-2 rounded-xl bg-white border border-neutral-200 shadow-2xs flex items-center gap-2 text-xs">
-                          <span className={cn(
-                            "px-1.5 py-0.5 rounded text-[10px] font-bold font-mono",
-                            pt.weight?.toLowerCase() === 'high' ? 'bg-rose-100 text-rose-800' : 'bg-purple-100 text-purple-800'
-                          )}>
-                            {pt.weight || 'Core'}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                    {studyPlanResult.days?.map((day, di) => (
+                      <div key={di} className="p-4 rounded-2xl bg-white border border-neutral-200 shadow-xs space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="px-2.5 py-0.5 rounded-xl bg-purple-100 text-purple-800 text-xs font-black font-mono">
+                            Day {day.dayNumber}
                           </span>
-                          <span className="font-bold text-neutral-900">{pt.topic}</span>
-                          {pt.whyImportant && (
-                            <span className="text-[10px] text-neutral-500 hidden sm:inline">({pt.whyImportant})</span>
+                          <span className="text-xs font-mono text-neutral-500 font-bold">{day.date}</span>
+                        </div>
+                        <div>
+                          <p className="text-xs font-black text-neutral-900">{day.focus}</p>
+                          {day.examRisk && (
+                            <span className={cn(
+                              "text-xs px-1.5 py-0.5 rounded font-bold",
+                              day.examRisk === 'HIGH' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700'
+                            )}>
+                              {day.examRisk} PRIORITY
+                            </span>
                           )}
                         </div>
-                      ))}
-                    </div>
+                        {day.checklist && day.checklist.length > 0 && (
+                          <ul className="space-y-1 text-xs">
+                            {day.checklist.map((c, i) => {
+                              const itemKey = `d${di}_c${i}`;
+                              const isChecked = !!planChecklist[itemKey];
+                              return (
+                                <li
+                                  key={i}
+                                  onClick={() => toggleChecklistItem(itemKey)}
+                                  className={cn(
+                                    "flex items-start gap-1.5 cursor-pointer transition-colors select-none",
+                                    isChecked ? "line-through text-neutral-400" : "text-neutral-700 hover:text-purple-700"
+                                  )}
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={isChecked}
+                                    onChange={() => toggleChecklistItem(itemKey)}
+                                    className="mt-0.5 rounded text-purple-600 focus:ring-purple-500 cursor-pointer"
+                                  />
+                                  <span className="flex-1 leading-tight">{renderInlineMarkdown(c)}</span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </div>
+                    ))}
                   </div>
-                )}
-
-                {/* Daily Schedule Grid with Interactive Progress Checkboxes */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
-                  {studyPlanResult.dailySchedule.map(day => (
-                    <div key={day.dayNumber} className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2.5 flex flex-col justify-between hover:border-purple-300 transition-all">
-                      <div className="space-y-1.5">
-                        <div className="flex items-center justify-between">
-                          <span className="w-6 h-6 rounded-lg bg-purple-600 text-white font-mono font-black text-xs flex items-center justify-center">
-                            D{day.dayNumber}
-                          </span>
-                          <span className="text-[10px] font-mono text-purple-600 font-bold">
-                            Day {day.dayNumber} of {studyPlanResult.totalDays}
-                          </span>
-                        </div>
-                        <h4 className="text-xs font-bold text-neutral-900">{day.dayTitle}</h4>
-                        <FormattedMarkdown text={day.practiceSequence} className="text-[11px] text-neutral-600 leading-snug" />
-                      </div>
-
-                      <div className="pt-2 border-t border-neutral-200/60 space-y-1">
-                        <span className="text-[10px] font-mono font-bold text-neutral-400 uppercase block">Checklist:</span>
-                        <ul className="text-[11px] space-y-1">
-                          {day.checklist.map((c, i) => {
-                            const itemKey = `plan_${day.dayNumber}_${i}`;
-                            const isChecked = !!planChecklist[itemKey];
-                            return (
-                              <li
-                                key={i}
-                                onClick={() => toggleChecklistItem(itemKey)}
-                                className={cn(
-                                  "flex items-start gap-1.5 cursor-pointer transition-colors select-none",
-                                  isChecked ? "line-through text-neutral-400" : "text-neutral-700 hover:text-purple-700"
-                                )}
-                              >
-                                <input
-                                  type="checkbox"
-                                  checked={isChecked}
-                                  onChange={() => toggleChecklistItem(itemKey)}
-                                  className="mt-0.5 rounded text-purple-600 focus:ring-purple-500 cursor-pointer"
-                                />
-                                <span className="flex-1 leading-tight">{renderInlineMarkdown(c)}</span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    </div>
-                  ))}
                 </div>
-              </div>
-            ) : (
-              <div className="p-8 text-center bg-neutral-50 rounded-2xl border border-neutral-200 space-y-2 text-xs text-neutral-500">
-                <Calendar className="w-8 h-8 text-purple-400 mx-auto" />
-                <p className="font-bold text-neutral-700">No active 7-Day Study Plan</p>
-                <p>Select any university question paper from the dropdown above and click <strong>Create 7-Day Plan</strong> to generate a day-by-day exam preparation schedule.</p>
-              </div>
-            )}
-          </Card>
+              ) : (
+                <div className="p-8 text-center bg-neutral-50 rounded-2xl border border-neutral-200 space-y-2 text-xs text-neutral-500">
+                  <Calendar className="w-8 h-8 text-purple-400 mx-auto" />
+                  <p className="font-bold text-neutral-700">No active 7-Day Study Plan</p>
+                  <p>Select any university question paper from the dropdown above and click <strong>Create 7-Day Plan</strong> to generate a day-by-day exam preparation schedule.</p>
+                </div>
+              )}
+            </Card>
+          )}
         </div>
       )}
 
@@ -2216,89 +2343,16 @@ export default function AIPage({ profile }: AIPageProps) {
         <SyllabusStudyMode
           profile={profile ? { uid: profile.uid, name: profile.name } : null}
           language={language}
+          onApiQuotaExceeded={() => {
+            setQuotaBanner({
+              show: true,
+              message: isH
+                ? 'Gemini API quota khatam ho gayi. Learn mode mein naya topic nahi load ho raha. Free key add karein!'
+                : 'Gemini API quota reached while loading a syllabus topic. Add a free key to continue.',
+            });
+            setShowKeyModal(true);
+          }}
         />
-      )}
-
-      {/* ─────────────────────────────────────────────────────────────
-          6. VIEW 5: ACADEMIC TUTOR CHATBOT (PERSISTED & BEAUTIFIED)
-          ───────────────────────────────────────────────────────────── */}
-      {activeView === 'chatbot' && (
-        <div className="max-w-4xl mx-auto px-2 sm:px-6 pt-3 sm:pt-6 space-y-4">
-          <Card className="rounded-3xl border border-neutral-200 bg-white shadow-xl overflow-hidden flex flex-col h-[calc(100vh-230px)] min-h-[440px] max-h-[640px]">
-            <CardHeader className="p-3.5 sm:p-4 bg-gradient-to-r from-purple-900 to-indigo-950 text-white border-b flex flex-row items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <MessageSquare className="w-5 h-5 text-purple-300 shrink-0" />
-                <div>
-                  <h3 className="text-xs sm:text-sm font-black">AI Study Companion Chatbot</h3>
-                  <p className="text-[10px] text-neutral-300">Always available for doubts & step clarifications</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={handleClearChat}
-                  className="px-2.5 py-1 rounded-xl text-[10px] font-bold bg-white/10 hover:bg-white/20 text-neutral-200 transition-colors flex items-center gap-1"
-                  title="Clear chat and start fresh"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                  <span>Clear</span>
-                </button>
-                <span className="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold shrink-0">
-                  Online Ready
-                </span>
-              </div>
-            </CardHeader>
-
-            <CardContent className="p-3 sm:p-4 flex-1 overflow-y-auto space-y-3">
-              {chatMessages.map((m, idx) => (
-                <div
-                  key={m.id || idx}
-                  className={cn(
-                    'flex flex-col max-w-[88%] sm:max-w-[85%] rounded-2xl p-3 sm:p-3.5 text-xs sm:text-sm font-medium leading-relaxed',
-                    m.role === 'user'
-                      ? 'ml-auto bg-purple-600 text-white shadow-sm'
-                      : 'mr-auto bg-neutral-100 text-neutral-900 border border-neutral-200/80 shadow-xs'
-                  )}
-                >
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[10px] font-mono opacity-80 font-bold">
-                      {m.role === 'user' ? 'You' : 'Academic Tutor'}
-                    </span>
-                    {m.timestamp && (
-                      <span className="text-[9px] opacity-60 font-mono">
-                        {new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                      </span>
-                    )}
-                  </div>
-                  <FormattedMarkdown
-                    text={m.content}
-                    className={m.role === 'user' ? 'text-white' : 'text-neutral-900'}
-                  />
-                </div>
-              ))}
-              <div ref={chatBottomRef} />
-            </CardContent>
-
-            <div className="p-2.5 sm:p-3.5 border-t border-neutral-100 bg-neutral-50 flex items-center gap-2">
-              <input
-                type="text"
-                value={chatInput}
-                onChange={e => setChatInput(e.target.value)}
-                onKeyDown={e => {
-                  if (e.key === 'Enter') handleSendChatMessage();
-                }}
-                placeholder={isH ? 'Apna doubt ya formula clarification yaha poochiye...' : 'Type your academic doubt or step question...'}
-                className="flex-1 p-2 sm:p-2.5 rounded-xl border border-neutral-200 bg-white text-xs font-medium focus:outline-purple-600"
-              />
-              <Button
-                onClick={handleSendChatMessage}
-                disabled={isChatSending || !chatInput.trim()}
-                className="rounded-xl px-3.5 sm:px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shrink-0 h-9"
-              >
-                <Send className="w-3.5 h-3.5" />
-              </Button>
-            </div>
-          </Card>
-        </div>
       )}
 
       {/* ─────────────────────────────────────────────────────────────
@@ -2319,7 +2373,7 @@ export default function AIPage({ profile }: AIPageProps) {
               </button>
             </div>
 
-            <p className="text-[11px] sm:text-xs text-neutral-500">
+            <p className="text-xs sm:text-xs text-neutral-500">
               {isH
                 ? 'Paper chunein questions instant solve karne ke liye ya 7-Day plan ke liye:'
                 : 'Select any paper to solve questions in Exam Copy Format or generate study plan:'}
@@ -2333,7 +2387,7 @@ export default function AIPage({ profile }: AIPageProps) {
                 placeholder={isH ? 'Subject search karein (Math, OS, DSA, Networks)...' : 'Search by subject name...'}
                 value={paperSearchQuery}
                 onChange={e => setPaperSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 sm:py-2.5 rounded-xl border border-neutral-200 bg-neutral-50 text-xs font-medium focus:outline-purple-600"
+                className="w-full pl-9 pr-4 py-2 sm:py-2.5 rounded-xl border border-neutral-200 bg-neutral-50 text-xs font-semibold focus:outline-purple-600"
               />
             </div>
 
@@ -2348,8 +2402,8 @@ export default function AIPage({ profile }: AIPageProps) {
                     <h4 className="text-xs sm:text-sm font-bold text-neutral-900 group-hover:text-purple-700 transition-colors">
                       {p.subjectName || p.title}
                     </h4>
-                    <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] text-neutral-500 font-medium flex-wrap">
-                      <span className="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 font-mono font-bold text-[10px]">
+                    <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-neutral-500 font-semibold flex-wrap">
+                      <span className="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 font-mono font-bold text-xs">
                         {p.type || 'Final'} {p.year || '2024'}
                       </span>
                       <span>{p.courseName || 'B.Tech'}</span>

@@ -89,5 +89,36 @@ export default defineConfig(({mode}) => {
       hmr: false,
       allowedHosts: true,
     },
+    build: {
+      // Raise the chunk-size warning threshold to 1000 KB so we see only real outliers.
+      chunkSizeWarningLimit: 1000,
+      rollupOptions: {
+        output: {
+          manualChunks: (id) => {
+            // ── Heavy third-party libs → their own cached chunks ──────────────────
+            // xlsx / jspdf / html2canvas are only used inside lazy-loaded pages
+            // so they already get their own async chunks from dynamic import().
+            // We still name them so they're long-term-cacheable across deploys.
+            if (id.includes('node_modules/xlsx'))             return 'xlsx';
+            if (id.includes('node_modules/jspdf'))            return 'jspdf';
+            if (id.includes('node_modules/html2canvas'))      return 'html2canvas';
+            if (id.includes('node_modules/recharts'))         return 'recharts';
+            // motion is used in Login.tsx (eagerly loaded) so it ends up in the
+            // initial bundle - split it so it downloads in parallel with the app.
+            if (id.includes('node_modules/motion'))           return 'motion';
+            if (id.includes('node_modules/dompurify'))        return 'dompurify';
+            // Split @google/genai away from the main Firebase chunk
+            if (id.includes('node_modules/@google/genai'))    return 'genai';
+            // Keep all Firebase modules together in one cacheable chunk
+            if (id.includes('node_modules/firebase') ||
+                id.includes('node_modules/@firebase'))        return 'firebase';
+            // React + router → tiny, stable chunk that rarely changes
+            if (id.includes('node_modules/react') ||
+                id.includes('node_modules/react-dom') ||
+                id.includes('node_modules/react-router'))     return 'react-vendor';
+          },
+        },
+      },
+    },
   };
 });

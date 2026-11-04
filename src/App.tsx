@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -72,7 +72,7 @@ function PendingApprovalScreen({ profile }: { profile: UserProfile }) {
 
             {/* Profile info card */}
             <div className="p-4 bg-blue-50 rounded-2xl border border-blue-100 text-left space-y-1">
-              <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest font-mono">Registered As</p>
+              <p className="text-xs font-black text-blue-400 uppercase tracking-widest font-mono">Registered As</p>
               <p className="font-bold text-neutral-900">{profile.name}</p>
               <p className="text-xs text-neutral-500 font-mono">{profile.email}</p>
               <p className="text-xs font-semibold text-blue-600 mt-1 flex items-center gap-1">
@@ -127,7 +127,7 @@ function RejectedScreen({ profile }: { profile: UserProfile }) {
 
             {/* Profile info card */}
             <div className="p-4 bg-red-50 rounded-2xl border border-red-100 text-left space-y-1">
-              <p className="text-[10px] font-black text-red-400 uppercase tracking-widest font-mono">Rejected Account</p>
+              <p className="text-xs font-black text-red-400 uppercase tracking-widest font-mono">Rejected Account</p>
               <p className="font-bold text-neutral-900">{profile.name}</p>
               <p className="text-xs text-neutral-500 font-mono">{profile.email}</p>
               <p className="text-xs font-semibold text-red-600 mt-1 flex items-center gap-1">

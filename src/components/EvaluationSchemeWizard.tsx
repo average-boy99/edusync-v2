@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import {
   Sparkles,
   BrainCircuit,
@@ -165,7 +165,7 @@ export default function EvaluationSchemeWizard({
                 <CardTitle className="text-lg font-black text-neutral-900 tracking-tight">
                   Academic Evaluation Walkthrough & Assistant
                 </CardTitle>
-                <Badge className="bg-purple-600/10 text-purple-700 border-purple-200 font-mono text-[10px] font-bold">
+                <Badge className="bg-purple-600/10 text-purple-700 border-purple-200 font-mono text-xs font-bold">
                   {parsedScheme?.source === 'local_learned'
                     ? '⚡ Local Learned Memory'
                     : parsedScheme?.source === 'gemini_learned'
@@ -215,7 +215,7 @@ export default function EvaluationSchemeWizard({
               <Sparkles className="w-3.5 h-3.5 text-purple-600" />
               Please tell me how 1 student is evaluated:
             </label>
-            <span className="text-[11px] text-neutral-400 font-medium">
+            <span className="text-xs text-neutral-400 font-semibold">
               Textbox remains open for real-time adjustments
             </span>
           </div>
@@ -226,7 +226,7 @@ export default function EvaluationSchemeWizard({
               onChange={e => setPromptInput(e.target.value)}
               placeholder="e.g. A student will have MST of 24 marks and then his attendance 6 marks, and 10 marks assignment, then same for MST2 then mean of all which makes it 40 marks then final of 60"
               rows={3}
-              className="w-full text-sm font-medium p-3.5 pr-28 rounded-xl border border-neutral-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none transition-all resize-none shadow-inner"
+              className="w-full text-sm font-semibold p-3.5 pr-28 rounded-xl border border-neutral-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 focus:outline-none transition-all resize-none shadow-inner"
             />
             <Button
               size="sm"
@@ -245,7 +245,7 @@ export default function EvaluationSchemeWizard({
 
           {/* Quick Pre-fill Prompt Chips */}
           <div className="space-y-1.5 pt-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 font-mono">
+            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 font-mono">
               Quick Suggestions (Click to Try):
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -257,7 +257,7 @@ export default function EvaluationSchemeWizard({
                     setPromptInput(qp.text);
                     handleRunAnalysis(qp.text, userAnswers);
                   }}
-                  className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200/60 transition-all text-left flex items-center gap-1.5 cursor-pointer"
+                  className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200/60 transition-all text-left flex items-center gap-1.5 cursor-pointer"
                 >
                   <Sparkles className="w-2.5 h-2.5 text-purple-500 shrink-0" />
                   {qp.label}
@@ -338,7 +338,7 @@ export default function EvaluationSchemeWizard({
               </button>
             </div>
 
-            <span className="text-[11px] text-neutral-500 font-medium hidden sm:inline">
+            <span className="text-xs text-neutral-500 font-semibold hidden sm:inline">
               Adjust numbers below to see instant formula calculation
             </span>
           </div>
@@ -356,13 +356,13 @@ export default function EvaluationSchemeWizard({
                     <h5 className="text-xs md:text-sm font-black text-emerald-400 font-mono tracking-wider uppercase">
                       Live Interactive Grade Simulator
                     </h5>
-                    <p className="text-[11px] text-neutral-400">
+                    <p className="text-xs text-neutral-400">
                       See how student marks flow through your rules in real-time. Try changing test values:
                     </p>
                   </div>
                 </div>
 
-                <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30 font-mono text-[10px] font-bold px-3 py-1">
+                <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30 font-mono text-xs font-bold px-3 py-1">
                   Formula Active
                 </Badge>
               </div>
@@ -374,7 +374,7 @@ export default function EvaluationSchemeWizard({
                     key={p.id}
                     className="bg-[#1c2024] p-3 rounded-2xl border border-neutral-700/60 text-center space-y-1.5 focus-within:border-purple-500 transition-colors"
                   >
-                    <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 px-1">
+                    <div className="flex items-center justify-between text-xs font-mono text-neutral-400 px-1">
                       <span className="font-bold text-neutral-200">{p.shortCode}</span>
                       <span>/{p.maxMarks}</span>
                     </div>
@@ -397,7 +397,7 @@ export default function EvaluationSchemeWizard({
 
                 {/* Assignment Input */}
                 <div className="bg-[#1c2024] p-3 rounded-2xl border border-neutral-700/60 text-center space-y-1.5 focus-within:border-blue-500 transition-colors">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 px-1">
+                  <div className="flex items-center justify-between text-xs font-mono text-neutral-400 px-1">
                     <span className="font-bold text-neutral-200">Assign</span>
                     <span>/{parsedScheme.maxAssignmentMarks}</span>
                   </div>
@@ -416,7 +416,7 @@ export default function EvaluationSchemeWizard({
 
                 {/* Attendance Input */}
                 <div className="bg-[#1c2024] p-3 rounded-2xl border border-neutral-700/60 text-center space-y-1.5 focus-within:border-amber-500 transition-colors">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 px-1">
+                  <div className="flex items-center justify-between text-xs font-mono text-neutral-400 px-1">
                     <span className="font-bold text-neutral-200">Att. %</span>
                     <span className="text-amber-400 font-bold">({dummyStudent.attendanceMarks}m)</span>
                   </div>
@@ -435,7 +435,7 @@ export default function EvaluationSchemeWizard({
 
                 {/* Final End-Sem Exam Input */}
                 <div className="bg-[#1c2024] p-3 rounded-2xl border border-neutral-700/60 text-center space-y-1.5 focus-within:border-cyan-500 transition-colors">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 px-1">
+                  <div className="flex items-center justify-between text-xs font-mono text-neutral-400 px-1">
                     <span className="font-bold text-neutral-200">Final</span>
                     <span>/{parsedScheme.maxFinalMarks}</span>
                   </div>
@@ -504,14 +504,14 @@ export default function EvaluationSchemeWizard({
                   <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
                   Class Grade Sheet Simulation (3 Dummy Students)
                 </span>
-                <span className="text-[11px] text-neutral-500">
+                <span className="text-xs text-neutral-500">
                   Showing how columns export to Excel and Classrooms
                 </span>
               </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs font-mono">
-                  <thead className="bg-neutral-100 text-neutral-600 text-[10px] uppercase font-bold border-b border-neutral-200">
+                  <thead className="bg-neutral-100 text-neutral-600 text-xs uppercase font-bold border-b border-neutral-200">
                     <tr>
                       <th className="p-2.5">Roll No</th>
                       <th className="p-2.5 font-sans">Student Name</th>
@@ -531,7 +531,7 @@ export default function EvaluationSchemeWizard({
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-100 font-medium">
+                  <tbody className="divide-y divide-neutral-100 font-semibold">
                     {dummyClass.map(s => (
                       <tr key={s.rollNo} className="hover:bg-neutral-50/80 transition-colors">
                         <td className="p-2.5 font-bold text-neutral-700">{s.rollNo}</td>
@@ -543,7 +543,7 @@ export default function EvaluationSchemeWizard({
                         ))}
                         <td className="p-2.5 text-center text-amber-700 font-bold">
                           {s.attendanceMarks}{' '}
-                          <span className="text-[10px] text-neutral-400">({s.attendancePct}%)</span>
+                          <span className="text-xs text-neutral-400">({s.attendancePct}%)</span>
                         </td>
                         <td className="p-2.5 text-center text-blue-700 font-bold">{s.assignmentScore}</td>
                         <td className="p-2.5 text-center font-black text-emerald-700 bg-emerald-50/50">
